@@ -1,0 +1,41 @@
+{
+  "name": "FiscoIA — Escritorio Contable con IA",
+  "short_name": "FiscoIA",
+  "description": "Procesá lotes de facturas, cruzá Mis Comprobantes de ARCA, verificá QR/CAE y controlá Monotributo desde tu celular o PC.",
+  "start_url": "./agente-contador.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070C17",
+  "theme_color": "#0A101C",
+  "lang": "es-AR",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Abrir Agente Contable",
+      "short_name": "Agente",
+      "url": "./agente-contador.html",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Guía Completa",
+      "short_name": "Guía",
+      "url": "./guia-completa.html",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

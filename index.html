@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://vps-6064485-x.dattaweb.com https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://vps-6064485-x.dattaweb.com https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; manifest-src 'self'; worker-src 'self'">
 <title>FiscoIA — Asistente Contable con IA para Argentina · LABStudio.pna</title>
 <meta name="description" content="Procesá hasta 50 facturas juntas, cruzá Mis Comprobantes de ARCA, verificá QR/CAE en vivo y exportá a Libro IVA Digital, Xubio, Colppy y Tango. 5 días gratis con API incluida.">
 <meta name="keywords" content="software contable IA argentina, libro IVA digital, cruce mis comprobantes ARCA, verificación QR CAE, recategorización monotributo, asistente contable estudios">
@@ -15,6 +15,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0A101C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FiscoIA">
 <link rel="shortcut icon" href="favicon.ico">
 
 <meta property="og:type" content="website">
@@ -75,6 +80,7 @@
       <li><a href="guia-completa.html">Guía Completa</a></li>
     </ul>
     <div class="nav-actions">
+      <button type="button" class="btn-install-nav" data-pwa-install onclick="window.FiscoPWA && window.FiscoPWA.install()" title="Instalar FiscoIA en tu celular o PC">📲 App</button>
       <a href="agente-contador.html" class="nav-cta" id="nav-cta-desktop">
         <span>Abrir Agente</span>
         <span class="arr">→</span>
@@ -94,6 +100,7 @@
   <a href="#faq" onclick="closeMobileMenu()">Preguntas frecuentes</a>
   <a href="#contacto" onclick="closeMobileMenu()">Contacto</a>
   <a href="guia-completa.html">Guía Completa</a>
+  <a href="javascript:void(0)" onclick="closeMobileMenu();window.FiscoPWA && window.FiscoPWA.install()">📲 Instalar como App (Android / iPhone)</a>
   <a href="agente-contador.html" class="nav-cta">Probar 5 días gratis →</a>
 </div>
 
@@ -1201,5 +1208,6 @@ if (contactForm) {
   });
 }
 </script>
+<script src="bot-widget.js" defer></script>
 </body>
 </html>
