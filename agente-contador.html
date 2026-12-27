@@ -1608,6 +1608,9 @@ function leerExcelYActualizarGraficos(file) {
   <button class="tab" data-panel="clientes" onclick="switchTab('clientes'); mostrarPanelClientes()">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" style="vertical-align:-3px;margin-right:4px;flex-shrink:0"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Clientes
   </button>
+  <button class="tab" data-panel="carpetas" onclick="switchTab('carpetas'); window.FiscoCarpetas && window.FiscoCarpetas.render()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" style="vertical-align:-3px;margin-right:4px;flex-shrink:0"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Carpetas
+  </button>
 </div>
 
 <div id="upsell-80-banner" style="display:none; background:rgba(245,158,11,0.14); border-bottom:1px solid rgba(245,158,11,0.45); padding:9px 20px; font-size:13px; color:var(--text); align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
@@ -1657,6 +1660,12 @@ function leerExcelYActualizarGraficos(file) {
       <div class="file-preview" id="file-preview">
         <span id="file-preview-name">archivo.pdf</span>
         <button class="remove-file" onclick="removeAttachment()">✕</button>
+      </div>
+      <div id="chat-cliente-activo-bar" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 10px;margin-bottom:8px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;font-size:12px;">
+        <span style="color:var(--text-dim);font-weight:600;white-space:nowrap;">📁 Sumar a carpeta:</span>
+        <select id="chat-cliente-activo-select" style="flex:1;min-width:180px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:5px 8px;font-size:12px;"></select>
+        <button type="button" id="chat-nueva-carpeta-btn" style="background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:5px 9px;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;">+ Carpeta</button>
+        <button type="button" id="chat-ver-carpeta-btn" style="display:none;background:rgba(16,185,129,.16);color:#34D399;border:1px solid rgba(52,211,153,.4);border-radius:7px;padding:5px 9px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;">Ver legajo →</button>
       </div>
       <div class="input-row">
         <div class="input-attach" onclick="document.getElementById('chat-file-input').click()" title="Adjuntar PDF o imagen">📎</div>
@@ -2072,6 +2081,9 @@ function leerExcelYActualizarGraficos(file) {
     </div>
 
   </div>
+
+  <!-- CARPETAS POR CLIENTE Y MES -->
+  <div class="panel" id="panel-carpetas" style="padding:24px; overflow-y:auto; flex-direction:column; gap:16px;"></div>
 
   <!-- CLIENTES - CRM -->
   <div class="panel" id="panel-clientes" style="padding:24px; overflow-y:auto; flex-direction:column; gap:16px;">
@@ -2591,6 +2603,10 @@ let fiscoArcaRows = [];
 let fiscoUltimoCruce = null;
 
 function poblarSelectClienteLote() {
+  if (window.FiscoCarpetas && typeof window.FiscoCarpetas.syncSelectoresCliente === 'function') {
+    window.FiscoCarpetas.syncSelectoresCliente();
+    return;
+  }
   const sel = document.getElementById('batch-cliente-select');
   if (!sel) return;
   let clientes = [];
@@ -2762,6 +2778,7 @@ Usá números con punto decimal. Si falta un dato numérico poné 0.`;
           observaciones: p.observaciones || '',
           error: null
         });
+        if (window.FiscoCarpetas) window.FiscoCarpetas.autoRegistrarDesdeLote(fiscoBatchResults[fiscoBatchResults.length - 1]);
       }
     } catch (err) {
       fiscoBatchResults.push({ archivo: file.name, error: err.message, neto: 0, iva: 0, percepciones: 0, retenciones: 0, total: 0 });
@@ -3185,7 +3202,8 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 
 <script src="tracker.js" defer></script>
-    <script src="bot-widget.js" defer></script>
+    <script src="carpetas-clientes.js" defer></script>
+<script src="bot-widget.js" defer></script>
 </body>
     </html>`;
 
@@ -4238,6 +4256,7 @@ function appendMsg(role, text, fileName) {
     
     // ✅ GUARDAR ANÁLISIS PARA CÁLCULO DINÁMICO DE IVA
     guardarAnalisisFactura(datos);
+    if (window.FiscoCarpetas) window.FiscoCarpetas.autoRegistrarDesdeChat(datos, fileName);
     
     // Actualizar vencimientos con datos reales
     renderVencimientos();

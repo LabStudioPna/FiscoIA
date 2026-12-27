@@ -1,5 +1,5 @@
 /* FiscoIA PWA Service Worker v2.5 — Privacy-First (never caches webhooks/APIs/invoices) */
-const CACHE_NAME = 'fiscoia-static-v2.5';
+const CACHE_NAME = 'fiscoia-static-v2.6';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const STATIC_ASSETS = [
   './terminos.html',
   './bento.css',
   './bot-widget.js',
+  './carpetas-clientes.js',
   './tracker.js',
   './manifest.json',
   './favicon.svg',
