@@ -84,7 +84,7 @@ footer a{color:var(--green);text-decoration:none}
 
 <div class="container">
   <h1>Términos de Uso y Política de Privacidad</h1>
-  <p class="subtitulo">Última actualización: 13 de julio de 2026</p>
+  <p class="subtitulo">Última actualización: diciembre de 2026</p>
 
   <div class="toc">
     <h3>Contenido</h3>
@@ -93,7 +93,7 @@ footer a{color:var(--green);text-decoration:none}
       <li><a href="#como-funciona">2. Cómo funciona técnicamente (importante)</a></li>
       <li><a href="#privacidad">3. Privacidad y tratamiento de datos</a></li>
       <li><a href="#cuenta">4. Tu cuenta</a></li>
-      <li><a href="#api-key">5. Tu API Key de Anthropic</a></li>
+      <li><a href="#api-key">5. Clave personal de acceso y cupo de uso</a></li>
       <li><a href="#responsabilidad">6. Responsabilidad profesional</a></li>
       <li><a href="#planes">7. Planes y pagos</a></li>
       <li><a href="#uso-aceptable">8. Uso aceptable</a></li>
@@ -113,7 +113,7 @@ footer a{color:var(--green);text-decoration:none}
     <p>Es importante que entiendas la arquitectura de FiscoIA antes de usarlo, porque determina qué datos tuyos (y de tus clientes) pasan por dónde:</p>
 
     <h3>2.1 Análisis de documentos e IA</h3>
-    <p>Cuando subís una factura, imagen o consultás al chat, esa información se envía <strong>directamente desde tu navegador a la API de Anthropic</strong> (la empresa que provee el modelo de inteligencia artificial), usando tu propia API Key personal. <strong>LABStudio no aloja ni tiene acceso a esos datos en ningún momento</strong> — no existe un servidor de LABStudio en el medio de ese flujo.</p>
+    <p>Cuando subís una factura, imagen o consultás al chat, la solicitud se envía cifrada por HTTPS a través del <strong>proxy privado de FiscoIA</strong> hacia la API comercial de Anthropic (Claude Haiku 4.5), usando la licencia institucional de LABStudio — <strong>no necesitás crear cuenta ni API key propia en Anthropic</strong>. El servidor proxy tiene <strong>desactivado el guardado de ejecuciones y registros</strong>, por lo que tus facturas y archivos nunca quedan almacenados en disco ni en logs.</p>
 
     <h3>2.2 Almacenamiento de tus análisis</h3>
     <p>Los resultados de tus análisis se guardan únicamente en la memoria de tu navegador durante la sesión, salvo que vos decidas conectar tu propia Google Sheets — en cuyo caso los datos van directo de tu navegador a tu propia cuenta de Google, tampoco a través de LABStudio.</p>
@@ -122,7 +122,7 @@ footer a{color:var(--green);text-decoration:none}
     <p>Para identificarte usamos "Iniciar sesión con Google". Esto sí implica un registro mínimo en nuestra infraestructura (ver sección 4).</p>
 
     <div class="highlight">
-      <p><strong>En resumen:</strong> tus facturas y datos fiscales nunca pasan por servidores de LABStudio. Solo guardamos tu email, nombre y plan de cuenta.</p>
+      <p><strong>En resumen:</strong> tus facturas se procesan en memoria y nunca se guardan en servidores de LABStudio. Solo guardamos tu email, nombre, clave personal, plan, vencimiento y contador de consultas.</p>
     </div>
   </section>
 
@@ -134,14 +134,14 @@ footer a{color:var(--green);text-decoration:none}
       <tr><th>Dato</th><th>Para qué</th><th>Dónde se guarda</th></tr>
       <tr><td>Email y nombre (de tu cuenta Google)</td><td>Identificarte, asociar tu plan</td><td>Base de datos de LABStudio (n8n)</td></tr>
       <tr><td>Fecha de alta y último ingreso</td><td>Estadísticas de uso</td><td>Base de datos de LABStudio (n8n)</td></tr>
-      <tr><td>Plan contratado</td><td>Saber qué soporte te corresponde</td><td>Base de datos de LABStudio (n8n)</td></tr>
+      <tr><td>Plan, vencimiento, clave personal y contador de consultas</td><td>Habilitar acceso y controlar cupo mensual</td><td>Base de datos de LABStudio (n8n)</td></tr>
     </table>
 
     <h3>3.2 Qué datos NO recolecta LABStudio</h3>
     <ul>
       <li>Contenido de tus facturas, comprobantes o documentos analizados</li>
       <li>CUITs, montos, nombres de tus clientes o de terceros</li>
-      <li>Tu API Key de Anthropic (queda solo en tu navegador, se borra al cerrar la pestaña)</li>
+      <li>Contraseña de tu cuenta de Google ni datos de tarjetas (los cobros se procesan íntegramente en Mercado Pago)</li>
       <li>El contenido de tus conversaciones con el chat de IA</li>
     </ul>
 
@@ -162,12 +162,12 @@ footer a{color:var(--green);text-decoration:none}
   </section>
 
   <section id="api-key">
-    <h2>5. Tu API Key de Anthropic</h2>
-    <p>Para usar las funciones de inteligencia artificial de FiscoIA necesitás tu propia API Key de Anthropic (console.anthropic.com), con su propio método de pago cargado ahí.</p>
+    <h2>5. Clave personal de acceso y cupo de uso</h2>
+    <p>El costo de la inteligencia artificial (Anthropic Claude) ya está incluido en tu acceso a FiscoIA. No necesitás API key propia.</p>
     <ul>
-      <li>El costo del uso de la IA lo pagás <strong>directamente a Anthropic</strong>, no a LABStudio</li>
-      <li>Tu API Key se guarda únicamente en el <code>sessionStorage</code> de tu navegador — se borra automáticamente al cerrar la pestaña</li>
-      <li>Sos responsable de la seguridad y el uso de tu propia API Key</li>
+      <li>Al registrarte con Google recibís una clave personal (<code style="font-family:var(--mono)">FIA-XXXX-XXXX-XXXX-XXXX</code>) vinculada exclusivamente a tu email de Google.</li>
+      <li>La clave es personal e intransferible: si se intenta usar con otro correo de Google, el sistema bloquea la solicitud automáticamente.</li>
+      <li>Para mantener un servicio rápido y estable, cada cuenta dispone de un tope de <strong>50 consultas IA durante los 5 días de prueba</strong> y <strong>1.000 consultas IA por mes</strong> en el Plan Estudio.</li>
     </ul>
   </section>
 
@@ -181,8 +181,8 @@ footer a{color:var(--green);text-decoration:none}
 
   <section id="planes">
     <h2>7. Planes y pagos</h2>
-    <p>FiscoIA ofrece un plan Gratuito (con acceso completo a las funciones, pagando solo tu propio consumo de API a Anthropic) y un Plan Estudio pago, que incluye acompañamiento, soporte prioritario y onboarding personalizado por parte de LABStudio.</p>
-    <p>Los pagos de planes se gestionan de forma directa con LABStudio. Los términos específicos de facturación se comunican al momento de la contratación.</p>
+    <p>FiscoIA ofrece una <strong>Prueba Gratuita de 5 días corridos</strong> (hasta 50 consultas IA, sin tarjeta) y un <strong>Plan Estudio mensual de USD 80/mes</strong> abonado en pesos argentinos mediante link de pago mensual de Mercado Pago (incluye hasta 1.000 consultas IA por período, soporte directo por WhatsApp y digesto normativo semanal).</p>
+    <p>No aplicamos débito automático sorpresa: si renovás antes del vencimiento, los 30 días nuevos se acumulan sobre tu fecha vigente; si no renovás, el acceso se pausa automáticamente el día 31 conservando intactos tus datos locales.</p>
   </section>
 
   <section id="uso-aceptable">
@@ -212,7 +212,7 @@ footer a{color:var(--green);text-decoration:none}
 </div>
 
 <footer>
-  <p>FiscoIA — Desarrollado por <a href="https://labstudiopna.github.io" target="_blank">LABStudio.pna</a> · Paraná, Entre Ríos, Argentina</p>
+  <p>FiscoIA — Desarrollado por <a href="https://labstudiopna.github.io/" target="_blank" rel="noopener">LABStudio.pna</a> · Paraná, Entre Ríos, Argentina</p>
 </footer>
 
 <script>

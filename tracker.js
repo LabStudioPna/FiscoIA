@@ -3,7 +3,7 @@
   const getLandingName = () => {
     const path = window.location.pathname.split('/')[1].toLowerCase();
     if (path === 'constructoria') return 'ConstructorIA';
-    if (path === 'fiscoia') return 'FiscoIA';
+    if (path === 'fiscoia' || path === '' || path.endsWith('.html')) return 'FiscoIA';
     if (path === 'campoia') return 'CampoIA';
     if (path === 'mipropia') return 'MiPropIA';
     if (!path) return 'LABStudio';

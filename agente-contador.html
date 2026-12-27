@@ -1506,19 +1506,32 @@ function leerExcelYActualizarGraficos(file) {
     </div>
 
     <div id="trial-expirado-screen" style="display:none; text-align:center; background:var(--surface2); border:1px solid var(--border); border-radius:12px; padding:24px; margin-bottom:16px;">
-      <div style="font-size:32px; margin-bottom:10px;">⏰</div>
-      <div style="font-size:16px; font-weight:700; color:var(--text); margin-bottom:8px;">Tu prueba gratuita de 5 días terminó</div>
-      <div style="font-size:13px; color:var(--text-dim); margin-bottom:18px; line-height:1.5;">
-        Esperamos que te haya servido. Para seguir usando FiscoIA, contratá el Plan Estudio — soporte directo, onboarding y acompañamiento continuo.
+      <div id="paywall-icon" style="font-size:32px; margin-bottom:10px;">⏰</div>
+      <div id="paywall-titulo" style="font-size:16px; font-weight:700; color:var(--text); margin-bottom:8px;">Tu período de acceso finalizó</div>
+      <div data-motivo-habilitacion id="paywall-detalle" style="font-size:13px; color:var(--text-dim); margin-bottom:18px; line-height:1.55;">
+        Activá el Plan Estudio mensual (USD 80/mes · 1.000 consultas IA, sin API key ni débito automático) para seguir usando FiscoIA.
       </div>
-      <a href="https://wa.me/5493435344597?text=Hola,%20quiero%20contratar%20el%20Plan%20Estudio%20de%20FiscoIA" target="_blank" style="display:inline-flex; align-items:center; gap:8px; background:var(--green); color:#1F2937; padding:12px 24px; border-radius:8px; font-weight:700; text-decoration:none; font-size:14px;">
-        💬 Contratar Plan Estudio
-      </a>
+      <div style="display:flex; flex-direction:column; gap:10px; align-items:center;">
+        <a id="mp-pay-link" href="https://mpago.la/TU_LINK_DE_PAGO_MENSUAL" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%; background:#009ee3; color:#ffffff; padding:12px 20px; border-radius:8px; font-weight:700; text-decoration:none; font-size:14px;">
+          💳 Pagar Plan Mensual con Mercado Pago (USD 80/mes)
+        </a>
+        <div style="font-size:11.5px; color:var(--text-dim); line-height:1.45;">
+          Al pagar en Mercado Pago usá tu <strong>mismo email de Google</strong> para habilitar tu cuenta automáticamente en minutos.
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; width:100%; margin-top:4px;">
+          <button type="button" onclick="revalidarUsuario(true)" style="flex:1; min-width:140px; background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:9px 12px; font-weight:600; font-size:12.5px; cursor:pointer; font-family:var(--sans);">
+            🔄 Ya pagué, verificar ahora
+          </button>
+          <a href="https://wa.me/5493435344597?text=Hola,%20quiero%20activar%20o%20renovar%20el%20Plan%20Estudio%20de%20FiscoIA" target="_blank" rel="noopener" style="flex:1; min-width:140px; display:inline-flex; align-items:center; justify-content:center; gap:6px; background:var(--green); color:#1F2937; padding:9px 12px; border-radius:8px; font-weight:700; text-decoration:none; font-size:12.5px;">
+            💬 Soporte WhatsApp
+          </a>
+        </div>
+      </div>
 
       <div style="margin-top:20px; padding-top:18px; border-top:1px solid var(--border); text-align:left;">
-        <div style="font-size:12px; color:var(--text-dim); margin-bottom:8px; text-align:center;">¿Ya tenés tu código de acceso? Ingresalo acá</div>
+        <div style="font-size:12px; color:var(--text-dim); margin-bottom:8px; text-align:center;">¿Ya tenés tu clave personal de FiscoIA? Ingresala acá</div>
         <div style="display:flex; gap:8px;">
-          <input type="text" id="access-code-input" placeholder="Código de acceso" autocomplete="off" style="flex:1; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:10px 12px; color:var(--text); font-size:13px; font-family:var(--sans);" onkeydown="if(event.key==='Enter') validarCodigoAcceso()">
+          <input type="text" id="access-code-input" placeholder="FIA-XXXX-XXXX-XXXX-XXXX" autocomplete="off" style="flex:1; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:10px 12px; color:var(--text); font-size:13px; font-family:var(--mono); text-transform:uppercase;" onkeydown="if(event.key==='Enter') validarCodigoAcceso()">
           <button onclick="validarCodigoAcceso()" id="access-code-btn" style="background:var(--teal); color:#0B1220; border:none; border-radius:8px; padding:10px 16px; font-weight:700; font-size:13px; cursor:pointer; white-space:nowrap;">Desbloquear</button>
         </div>
         <div id="access-code-status" style="font-size:12px; margin-top:8px; text-align:center;"></div>
@@ -1527,25 +1540,25 @@ function leerExcelYActualizarGraficos(file) {
 
     <div id="paso-2-container">
       <div id="trial-restante-banner" style="display:none; background:var(--teal-dim); border:1px solid rgba(20,184,166,0.3); border-radius:8px; padding:8px 12px; margin-bottom:14px; text-align:center; font-size:12px; color:var(--teal);"></div>
-      <div class="key-label">Paso 2 — Tu API Key de Anthropic</div>
+      <div class="key-label">Paso 2 — Tu Clave Personal de FiscoIA</div>
       <div class="key-input-wrap">
-        <input class="key-input" type="password" id="api-key-input" placeholder="sk-ant-api03-..." onkeydown="if(event.key==='Enter') tryEnter()" oninput="clearError()">
-        <button class="key-toggle" onclick="toggleKeyVisibility()" id="key-toggle-btn">👁️</button>
+        <input class="key-input" type="text" id="api-key-input" placeholder="FIA-XXXX-XXXX-XXXX-XXXX" autocomplete="off" style="font-family:var(--mono); text-transform:uppercase;" onkeydown="if(event.key==='Enter') tryEnter()" oninput="clearError()">
+        <button class="key-toggle" type="button" onclick="toggleKeyVisibility()" id="key-toggle-btn" title="Mostrar u ocultar clave">👁️</button>
       </div>
       <div class="key-hint">
-        Obtené tu key gratis en <a href="https://console.anthropic.com/settings/keys" target="_blank">console.anthropic.com</a> →<br>
-        <strong>⚠️ Ahora con Claude Haiku (90% más barato que Sonnet)</strong>
+        <strong>Sin API key de Anthropic:</strong> al entrar con Google generamos y enviamos tu clave personal a tu Gmail.<br>
+        Tu clave queda vinculada exclusivamente a tu correo · 5 días gratis (50 consultas) · Plan Estudio USD 80/mes (1.000 consultas).
       </div>
 
-      <div class="key-error" id="key-error">⚠️ La key no parece válida. Verificá que empiece con <code>sk-ant-</code> y que tenga crédito disponible.</div>
+      <div class="key-error" id="key-error">⚠️ Verificá haber iniciado sesión con Google y que tu clave personal (<code>FIA-XXXX-...</code>) corresponda a tu correo.</div>
 
       <button class="enter-btn" id="enter-btn" onclick="tryEnter()">
-        <span id="enter-text">Ingresar al agente →</span>
+        <span id="enter-text">Validar clave e ingresar →</span>
       </button>
     </div>
 
     <div class="privacy-note">
-      🔒 <strong>Tu privacidad:</strong> la API key se almacena únicamente en <code>sessionStorage</code> de tu navegador. Al cerrar la pestaña se borra automáticamente. Este sitio no tiene backend ni registra datos.
+      🔒 <strong>Tu privacidad:</strong> tus facturas pasan cifradas por nuestro proxy privado hacia Anthropic <strong>sin almacenarse en logs ni en el servidor</strong>. Tu historial y cartera viven localmente en tu navegador.
     </div>
   </div>
 </div>
@@ -1563,8 +1576,8 @@ function leerExcelYActualizarGraficos(file) {
     <div class="status-dot"></div>
     <span class="status-text">Agente activo</span>
     <button id="theme-toggle" onclick="toggleTheme()" title="Cambiar tema claro/oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" style="vertical-align:-3px"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
-    <div class="key-indicator" onclick="changeKey()" title="Cambiar API Key">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" style="vertical-align:-3px"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg><span id="key-display">sk-ant-···</span>
+    <div class="key-indicator" onclick="changeKey()" title="Cuenta, clave personal y cupo mensual">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" style="vertical-align:-3px"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg><span id="key-display">Cuenta FiscoIA</span>
     </div>
   </div>
 </header>  
@@ -2788,8 +2801,29 @@ function verificarTrial() {
   verificarTrial();
 })();
 
-// === API KEY & ONBOARDING ===
-let USER_API_KEY = '';
+// === CLAVE PERSONAL VINCULADA + PROXY REAL DE ANTHROPIC ===
+// ⚙️ EDITÁ ACÁ TU LINK DE PAGO MENSUAL DE MERCADO PAGO (USD 80 en ARS):
+const FISCOIA_MP_LINK = 'https://mpago.la/TU_LINK_DE_PAGO_MENSUAL';
+let USER_API_KEY = ''; // Almacena la clave personal FIA-XXXX-... (nunca una API key de Anthropic)
+
+function obtenerSesionFiscoIA() {
+  try {
+    return JSON.parse(localStorage.getItem('fiscoia_user') || 'null');
+  } catch (_) {
+    return null;
+  }
+}
+
+function actualizarIndicadorCuenta(u) {
+  const disp = document.getElementById('key-display');
+  if (!disp || !u) return;
+  const planTxt = (u.plan === 'trial' || u.plan === 'gratis')
+    ? 'Trial'
+    : (u.plan ? u.plan.charAt(0).toUpperCase() + u.plan.slice(1) : 'Plan');
+  const usadas = Number(u.usadasMesActual ?? 0);
+  const limite = Number(u.limiteMensual ?? ((u.plan === 'trial' || u.plan === 'gratis') ? 50 : 1000));
+  disp.textContent = `${planTxt} · ${usadas}/${limite}`;
+}
 
 function toggleKeyVisibility() {
   const input = document.getElementById('api-key-input');
@@ -2804,27 +2838,103 @@ function toggleKeyVisibility() {
 }
 
 function clearError() {
-  document.getElementById('key-error').style.display = 'none';
+  const err = document.getElementById('key-error');
+  if (err) err.style.display = 'none';
+}
+
+function mostrarErrorClave(msg) {
+  const err = document.getElementById('key-error');
+  if (!err) return;
+  err.textContent = '⚠️ ' + msg;
+  err.style.display = 'block';
 }
 
 async function tryEnter() {
   const input = document.getElementById('api-key-input');
-  const key = input.value.trim();
-  if (!key.startsWith('sk-ant-') || key.length < 30) {
-    document.getElementById('key-error').style.display = 'block';
+  const btn = document.getElementById('enter-btn');
+  const txt = document.getElementById('enter-text');
+  const key = (input?.value || '').trim().toUpperCase();
+  const sesion = obtenerSesionFiscoIA();
+
+  if (!sesion || !sesion.email) {
+    mostrarErrorClave('Primero iniciá sesión con tu cuenta de Google en el Paso 1.');
+    return;
+  }
+  if (!key || key.length < 10) {
+    mostrarErrorClave('Ingresá tu clave personal de FiscoIA (formato FIA-XXXX-XXXX-XXXX-XXXX).');
     return;
   }
 
-  USER_API_KEY = key;
-  sessionStorage.setItem('fiscoia_key', key);
-  document.getElementById('key-display').textContent = key.slice(0,10) + '···' + key.slice(-4);
-  document.getElementById('onboarding').style.display = 'none';
+  clearError();
+  if (btn) btn.disabled = true;
+  if (txt) txt.textContent = 'Validando clave...';
+
+  try {
+    const res = await fetch(LABSTUDIO_AUTH_PROXY, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: sesion.email,
+        codigoAcceso: key,
+        modo: 'validar',
+        product: 'FiscoIA'
+      })
+    });
+    const data = await res.json();
+
+    if (!res.ok || !data.ok) {
+      if (['trial_vencido', 'pago_vencido', 'limite_mensual_alcanzado', 'cuenta_suspendida'].includes(data.motivo)) {
+        const actualizado = {
+          ...sesion,
+          codigoAcceso: key,
+          acceso: false,
+          motivo: data.motivo,
+          mensaje: data.error,
+          plan: data.plan || sesion.plan,
+          diasRestantes: data.diasRestantes ?? 0,
+          usadasMesActual: data.usadasMesActual ?? sesion.usadasMesActual ?? 0,
+          limiteMensual: data.limiteMensual ?? sesion.limiteMensual ?? 50
+        };
+        localStorage.setItem('fiscoia_user', JSON.stringify(actualizado));
+        aplicarHabilitacion(actualizado);
+      } else {
+        mostrarErrorClave(data.error || 'La clave no corresponde a esta cuenta de Google.');
+      }
+      return;
+    }
+
+    USER_API_KEY = key;
+    const sesionOk = {
+      ...sesion,
+      nombre: data.cliente || sesion.nombre,
+      codigoAcceso: key,
+      plan: data.plan || sesion.plan,
+      acceso: true,
+      motivo: data.motivo,
+      diasRestantes: data.diasRestantes,
+      usadasMesActual: data.usadasMesActual ?? 0,
+      limiteMensual: data.limiteMensual ?? 50,
+      fechaVencimientoPago: data.fechaVencimientoPago || null,
+      verificadoEn: new Date().toISOString()
+    };
+    localStorage.setItem('fiscoia_user', JSON.stringify(sesionOk));
+    localStorage.setItem('labstudio_access_code', key);
+    actualizarIndicadorCuenta(sesionOk);
+    document.getElementById('onboarding').style.display = 'none';
+  } catch (e) {
+    mostrarErrorClave('No pudimos validar tu clave contra el servidor. Intentá nuevamente en unos segundos.');
+  } finally {
+    if (btn) btn.disabled = false;
+    if (txt) txt.textContent = 'Validar clave e ingresar →';
+  }
 }
 
 function changeKey() {
-  USER_API_KEY = '';
-  sessionStorage.removeItem('fiscoia_key');
-  document.getElementById('api-key-input').value = '';
+  const sesion = obtenerSesionFiscoIA();
+  const input = document.getElementById('api-key-input');
+  if (input && sesion && sesion.codigoAcceso) {
+    input.value = sesion.codigoAcceso;
+  }
   document.getElementById('onboarding').style.display = 'flex';
 }
 
@@ -2884,17 +2994,22 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 (function() {
-  const saved = sessionStorage.getItem('fiscoia_key');
-  if (saved && saved.startsWith('sk-ant-')) {
-    USER_API_KEY = saved;
-    document.getElementById('api-key-input').value = saved;
-    document.getElementById('key-display').textContent = saved.slice(0,10) + '···' + saved.slice(-4);
-    document.getElementById('onboarding').style.display = 'none';
+  const mpBtn = document.getElementById('mp-pay-link');
+  if (mpBtn && typeof FISCOIA_MP_LINK === 'string') mpBtn.href = FISCOIA_MP_LINK;
+  const sesion = obtenerSesionFiscoIA();
+  if (sesion && sesion.email && sesion.codigoAcceso) {
+    USER_API_KEY = sesion.codigoAcceso;
+    const inp = document.getElementById('api-key-input');
+    if (inp) inp.value = sesion.codigoAcceso;
+    actualizarIndicadorCuenta(sesion);
+    if (sesion.acceso !== false) {
+      document.getElementById('onboarding').style.display = 'none';
+    }
   }
 })();
 
 // === STATE ===
-const ANTHROPIC_API_URL = "https://api.anthropic.com/v1/messages";
+const ANTHROPIC_API_URL = "https://vps-6064485-x.dattaweb.com/webhook/labstudio-auth-proxy";
 let conversationHistory = [];
 let attachedFile = null;
 let attachedFileBase64 = null;
@@ -3184,38 +3299,81 @@ async function sendMessage() {
   const typingId = appendTyping();
 
   try {
+    const sesionActual = obtenerSesionFiscoIA() || {};
+    const codigoActual = (sesionActual.codigoAcceso || USER_API_KEY || localStorage.getItem('labstudio_access_code') || '').trim().toUpperCase();
+    const emailActual = (sesionActual.email || '').trim().toLowerCase();
+
+    if (!emailActual || !codigoActual) {
+      removeTyping(typingId);
+      appendMsg('ai', '🔒 Iniciá sesión con Google y confirmá tu clave personal de FiscoIA para usar el asistente.');
+      document.getElementById('onboarding').style.display = 'flex';
+      sendBtn.disabled = false;
+      return;
+    }
+
     const response = await fetch(ANTHROPIC_API_URL, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': USER_API_KEY,
-        'anthropic-version': '2023-06-01',
-        'anthropic-dangerous-direct-browser-access': 'true'
+        'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        model: 'claude-haiku-4-5-20251001',
-        max_tokens: 4096,
-        system: SYSTEM_PROMPT + contextoNormativo + getCotizacionesContexto(),
-        messages: conversationHistory
+        email: emailActual,
+        codigoAcceso: codigoActual,
+        product: 'FiscoIA',
+        modo: 'chat',
+        payload: {
+          max_tokens: 4096,
+          system: SYSTEM_PROMPT + contextoNormativo + getCotizacionesContexto(),
+          messages: conversationHistory
+        }
       })
     });
 
     const data = await response.json();
     removeTyping(typingId);
 
-    if (data.content && data.content[0]) {
-      const aiText = data.content[0].text;
+    if (response.ok && data.ok !== false && data.content && data.content[0]) {
+      const aiText = data.texto || data.content.filter(b => b && b.type === 'text').map(b => b.text).join('\n') || data.content[0].text;
       appendMsg('ai', aiText, fileNameDeEsteEnvio);
       conversationHistory.push({ role: 'assistant', content: aiText });
+      if (data.uso) {
+        const actualizado = {
+          ...sesionActual,
+          codigoAcceso: codigoActual,
+          acceso: true,
+          plan: data.uso.plan || sesionActual.plan,
+          diasRestantes: data.uso.diasRestantes ?? sesionActual.diasRestantes,
+          usadasMesActual: data.uso.usadas,
+          limiteMensual: data.uso.limite,
+          fechaVencimientoPago: data.uso.fechaVencimientoPago || sesionActual.fechaVencimientoPago || null
+        };
+        localStorage.setItem('fiscoia_user', JSON.stringify(actualizado));
+        actualizarIndicadorCuenta(actualizado);
+      }
       registrarActividad('Consulta Chat', `Pregunta: ${text || '[archivo adjunto]'} | Respuesta: ${aiText.substring(0, 150)}...`);
+    } else if (data.motivo && ['trial_vencido', 'pago_vencido', 'limite_mensual_alcanzado', 'cuenta_suspendida', 'clave_no_corresponde_al_email', 'email_google_requerido', 'clave_requerida'].includes(data.motivo)) {
+      const msgBloqueo = data.error || 'Tu acceso se encuentra pausado o vencido.';
+      appendMsg('ai', `🔒 **Acceso pausado:** ${msgBloqueo}`);
+      const bloqueado = {
+        ...sesionActual,
+        acceso: false,
+        motivo: data.motivo,
+        mensaje: msgBloqueo,
+        plan: data.plan || sesionActual.plan,
+        diasRestantes: data.diasRestantes ?? 0,
+        usadasMesActual: data.usadasMesActual ?? sesionActual.usadasMesActual ?? 0,
+        limiteMensual: data.limiteMensual ?? sesionActual.limiteMensual ?? 50
+      };
+      localStorage.setItem('fiscoia_user', JSON.stringify(bloqueado));
+      aplicarHabilitacion(bloqueado);
+      document.getElementById('onboarding').style.display = 'flex';
     } else if (data.error) {
-      const tipo = data.error.type || 'desconocido';
-      const mensaje = data.error.message || 'Sin detalle adicional';
-      appendMsg('ai', `⚠️ **Error de la API de Anthropic** (${tipo}):\n\n${mensaje}\n\n💡 Causas comunes: el PDF puede estar dañado, ser un escaneo sin texto (necesitaría OCR previo), ser muy pesado (>32MB), o tu API key puede no tener crédito. Verificá en console.anthropic.com.`);
-      console.error('Error API completo:', data.error);
+      const mensaje = typeof data.error === 'string' ? data.error : (data.error.message || 'Sin detalle adicional');
+      appendMsg('ai', `⚠️ **No se pudo procesar la consulta:**\n\n${mensaje}\n\n💡 Si subiste un PDF, verificá que no esté dañado ni protegido con contraseña y que pese menos de 15 MB.`);
+      console.error('Error Proxy IA:', data);
     } else {
-      appendMsg('ai', `⚠️ Respuesta inesperada de la API (sin contenido ni error). Esto puede pasar si el archivo no pudo procesarse.\n\nDetalle técnico: ${JSON.stringify(data).substring(0, 300)}`);
-      console.error('Respuesta completa sin content ni error:', data);
+      appendMsg('ai', `⚠️ Respuesta inesperada del servicio de IA. Intentá nuevamente en unos segundos.`);
+      console.error('Respuesta inesperada:', data);
     }
   } catch (err) {
     removeTyping(typingId);
@@ -4396,71 +4554,115 @@ async function validarCodigoAcceso() {
   const input = document.getElementById('access-code-input');
   const statusEl = document.getElementById('access-code-status');
   const btn = document.getElementById('access-code-btn');
-  const code = input.value.trim();
-  if (!code) {
-    statusEl.textContent = 'Ingresá tu código de acceso.';
+  const code = (input?.value || '').trim().toUpperCase();
+  const sesion = obtenerSesionFiscoIA();
+
+  if (!sesion || !sesion.email) {
+    statusEl.textContent = 'Primero iniciá sesión con tu cuenta de Google arriba.';
     statusEl.style.color = 'var(--red)';
     return;
   }
+  if (!code) {
+    statusEl.textContent = 'Ingresá tu clave personal (FIA-XXXX-...).';
+    statusEl.style.color = 'var(--red)';
+    return;
+  }
+
   btn.disabled = true;
-  statusEl.textContent = 'Verificando...';
+  statusEl.textContent = 'Verificando clave vinculada...';
   statusEl.style.color = 'var(--text-dim)';
   try {
     const res = await fetch(LABSTUDIO_AUTH_PROXY, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ access_token: code, product: LABSTUDIO_PRODUCT_ID })
+      body: JSON.stringify({
+        email: sesion.email,
+        codigoAcceso: code,
+        modo: 'validar',
+        product: 'FiscoIA'
+      })
     });
     const data = await res.json();
-    if (!res.ok || data.error) {
-      const motivos = {
-        token_invalido: 'Código inválido. Verificalo o contactanos por WhatsApp.',
-        cuenta_suspendida: 'Tu cuenta está suspendida. Contactanos por WhatsApp.',
-        limite_alcanzado: 'Alcanzaste el límite mensual. Contactanos por WhatsApp.'
-      };
-      statusEl.textContent = motivos[data.motivo] || 'Código inválido o vencido.';
+    if (!res.ok || !data.ok) {
+      statusEl.textContent = data.error || 'Clave inválida o suscripción vencida.';
       statusEl.style.color = 'var(--red)';
       btn.disabled = false;
       return;
     }
+
+    USER_API_KEY = code;
+    const sesionOk = {
+      ...sesion,
+      nombre: data.cliente || sesion.nombre,
+      codigoAcceso: code,
+      plan: data.plan,
+      acceso: true,
+      motivo: data.motivo,
+      diasRestantes: data.diasRestantes,
+      usadasMesActual: data.usadasMesActual ?? 0,
+      limiteMensual: data.limiteMensual ?? 1000,
+      fechaVencimientoPago: data.fechaVencimientoPago || null,
+      verificadoEn: new Date().toISOString()
+    };
+    localStorage.setItem('fiscoia_user', JSON.stringify(sesionOk));
     localStorage.setItem('labstudio_access_code', code);
-    statusEl.textContent = '✅ Acceso desbloqueado. ¡Bienvenido!';
+    const keyInp = document.getElementById('api-key-input');
+    if (keyInp) keyInp.value = code;
+    actualizarIndicadorCuenta(sesionOk);
+
+    statusEl.textContent = '✅ Acceso habilitado. ¡Bienvenido!';
     statusEl.style.color = 'var(--green)';
     setTimeout(() => {
-      const pantallaVencida = document.getElementById('trial-expirado-screen');
-      const paso2 = document.getElementById('paso-2-container');
-      if (pantallaVencida) pantallaVencida.style.display = 'none';
-      if (paso2) paso2.style.display = 'block';
-    }, 700);
+      aplicarHabilitacion(sesionOk);
+      document.getElementById('onboarding').style.display = 'none';
+      btn.disabled = false;
+    }, 550);
   } catch (e) {
     statusEl.textContent = '⚠️ No se pudo verificar. Probá de nuevo.';
     statusEl.style.color = 'var(--red)';
     btn.disabled = false;
-    console.error('Error validando código de acceso:', e);
+    console.error('Error validando clave de acceso:', e);
   }
 }
 
 async function verificarCodigoGuardado() {
-  const code = localStorage.getItem('labstudio_access_code');
-  if (!code) return;
+  const sesion = obtenerSesionFiscoIA();
+  const code = (sesion?.codigoAcceso || localStorage.getItem('labstudio_access_code') || '').trim().toUpperCase();
+  if (!code || !sesion?.email) return;
   try {
     const res = await fetch(LABSTUDIO_AUTH_PROXY, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ access_token: code, product: LABSTUDIO_PRODUCT_ID })
+      body: JSON.stringify({
+        email: sesion.email,
+        codigoAcceso: code,
+        modo: 'validar',
+        product: 'FiscoIA'
+      })
     });
     const data = await res.json();
-    if (res.ok && !data.error) {
+    if (res.ok && data.ok) {
+      USER_API_KEY = code;
+      const sesionOk = {
+        ...sesion,
+        codigoAcceso: code,
+        plan: data.plan,
+        acceso: true,
+        motivo: data.motivo,
+        diasRestantes: data.diasRestantes,
+        usadasMesActual: data.usadasMesActual ?? 0,
+        limiteMensual: data.limiteMensual ?? 1000,
+        fechaVencimientoPago: data.fechaVencimientoPago || null,
+        verificadoEn: new Date().toISOString()
+      };
+      localStorage.setItem('fiscoia_user', JSON.stringify(sesionOk));
+      actualizarIndicadorCuenta(sesionOk);
       const pantallaVencida = document.getElementById('trial-expirado-screen');
       const paso2 = document.getElementById('paso-2-container');
       if (pantallaVencida) pantallaVencida.style.display = 'none';
       if (paso2) paso2.style.display = 'block';
-    } else {
-      localStorage.removeItem('labstudio_access_code');
     }
-  } catch (e) {
-    // sin conexión: no bloqueamos ni desbloqueamos, se revalida en el próximo intento
-  }
+  } catch (e) {}
 }
 
 function inicializarGoogleLogin() {
@@ -4480,7 +4682,7 @@ function inicializarGoogleLogin() {
 
 async function manejarLoginGoogle(response) {
   const statusEl = document.getElementById('google-login-status');
-  statusEl.textContent = 'Verificando...';
+  statusEl.textContent = 'Verificando cuenta de Google...';
   statusEl.style.color = 'var(--text-dim)';
   try {
     const res = await fetch(FISCOIA_AUTH_WEBHOOK, {
@@ -4491,12 +4693,33 @@ async function manejarLoginGoogle(response) {
     const data = await res.json();
     if (!res.ok || data.error) throw new Error(data.error || 'Error de verificación');
 
-    localStorage.setItem('fiscoia_user', JSON.stringify({
-      email: data.email, nombre: data.nombre, plan: data.plan,
-      trialExpirado: data.trialExpirado, diasRestantes: data.diasRestantes
-    }));
-    mostrarUsuarioLogueado(data);
-    statusEl.textContent = data.esNuevo ? '✅ ¡Cuenta creada! Tenés 5 días de prueba gratis.' : '✅ ¡Bienvenido de nuevo!';
+    const userObj = {
+      email: data.email,
+      nombre: data.nombre,
+      plan: data.plan,
+      codigoAcceso: data.codigoAcceso || '',
+      acceso: data.acceso !== false,
+      motivo: data.motivo || (data.trialExpirado ? 'trial_vencido' : 'trial_activo'),
+      mensaje: data.mensaje || '',
+      trialExpirado: Boolean(data.trialExpirado),
+      diasRestantes: data.diasRestantes ?? 0,
+      usadasMesActual: data.usadasMesActual ?? 0,
+      limiteMensual: data.limiteMensual ?? ((data.plan === 'trial' || data.plan === 'gratis') ? 50 : 1000),
+      fechaVencimientoPago: data.fechaVencimientoPago || null,
+      verificadoEn: data.verificadoEn || new Date().toISOString()
+    };
+    localStorage.setItem('fiscoia_user', JSON.stringify(userObj));
+    if (userObj.codigoAcceso) {
+      USER_API_KEY = userObj.codigoAcceso;
+      localStorage.setItem('labstudio_access_code', userObj.codigoAcceso);
+      const inp = document.getElementById('api-key-input');
+      if (inp) inp.value = userObj.codigoAcceso;
+    }
+
+    aplicarHabilitacion(userObj);
+    statusEl.textContent = data.esNuevo
+      ? '✅ ¡Cuenta creada! 5 días gratis (50 consultas) y clave enviada a tu Gmail.'
+      : '✅ ¡Bienvenido de nuevo! Tocá "Validar clave e ingresar".';
     statusEl.style.color = 'var(--green)';
   } catch (e) {
     statusEl.textContent = '⚠️ No se pudo verificar el login. Probá de nuevo.';
@@ -4506,52 +4729,29 @@ async function manejarLoginGoogle(response) {
 }
 
 function mostrarUsuarioLogueado(data) {
-  const seccionLogin = document.getElementById('google-login-section');
-  if (seccionLogin) seccionLogin.style.display = 'none';
-  const badge = document.getElementById('user-info-badge');
-  if (badge) {
-    badge.style.display = 'flex';
-    const nombrePlan = data.plan === 'gratis' ? 'Gratis' : data.plan.charAt(0).toUpperCase() + data.plan.slice(1);
-    document.getElementById('user-info-text').textContent = `${data.nombre} · Plan ${nombrePlan}`;
-  }
-
-  const pantallaVencida = document.getElementById('trial-expirado-screen');
-  const paso2 = document.getElementById('paso-2-container');
-  const bannerRestante = document.getElementById('trial-restante-banner');
-
-  if (data.plan === 'gratis' && data.trialExpirado) {
-    // Prueba de 5 días vencida — se bloquea el acceso, no se muestra el campo de API key
-    if (pantallaVencida) pantallaVencida.style.display = 'block';
-    if (paso2) paso2.style.display = 'none';
-    verificarCodigoGuardado();
-  } else {
-    if (pantallaVencida) pantallaVencida.style.display = 'none';
-    if (paso2) paso2.style.display = 'block';
-    if (data.plan === 'gratis' && typeof data.diasRestantes === 'number' && bannerRestante) {
-      bannerRestante.style.display = 'block';
-      bannerRestante.textContent = data.diasRestantes <= 0
-        ? '⏰ Último día de prueba gratuita'
-        : `⏰ Te quedan ${data.diasRestantes} día${data.diasRestantes === 1 ? '' : 's'} de prueba gratuita`;
-    } else if (bannerRestante) {
-      bannerRestante.style.display = 'none';
-    }
-  }
+  aplicarHabilitacion(data);
 }
 
 function cargarUsuarioGuardado() {
-  const saved = localStorage.getItem('fiscoia_user');
-  if (saved) {
-    try { mostrarUsuarioLogueado(JSON.parse(saved)); } catch(e) {}
-  }
+  revalidarUsuario();
 }
 
 function cerrarSesionGoogle() {
   if (!confirm('¿Cerrar sesión? Vas a tener que identificarte de nuevo con Google.')) return;
+  USER_API_KEY = '';
   localStorage.removeItem('fiscoia_user');
+  localStorage.removeItem('labstudio_access_code');
+  const inp = document.getElementById('api-key-input');
+  if (inp) inp.value = '';
   document.getElementById('user-info-badge').style.display = 'none';
   const seccionLogin = document.getElementById('google-login-section');
   if (seccionLogin) seccionLogin.style.display = 'block';
+  const pantallaVencida = document.getElementById('trial-expirado-screen');
+  if (pantallaVencida) pantallaVencida.style.display = 'none';
+  const paso2 = document.getElementById('paso-2-container');
+  if (paso2) paso2.style.display = 'block';
   document.getElementById('google-login-status').textContent = '';
+  document.getElementById('onboarding').style.display = 'flex';
 }
 
 function conectarGoogleSheets() {
@@ -5561,18 +5761,17 @@ window.addEventListener('load', () => {
   initPreTrialChatbot();
 });
 
-// === CHATBOT PRE-TRIAL (sin API key) ===
+// === CHATBOT PRE-TRIAL (preguntas frecuentes) ===
 const preTrialFAQ = {
-  '¿Qué es una API key?': 'Es una clave personal para usar la IA de Anthropic. Creás cuenta gratis en console.anthropic.com, cargás crédito y generás tu key. Costo: ~USD 0.002 por consulta — USD 5 te dan unas 2.500 consultas.',
-  '¿Mis datos y facturas son privados?': 'Sí. FiscoIA no tiene backend propio. Tu API key y los archivos van directo de tu navegador a Anthropic. Al cerrar la pestaña, todo se borra.',
-  '¿La información impositiva está actualizada?': 'El agente tiene entrenamiento actualizado en legislación argentina. Con el Plan Estudio además te avisamos proactivamente cuando hay cambios normativos que te puedan afectar.',
-  '¿Reemplaza al contador?': 'No. Es una herramienta de apoyo para contadores. Acelera consultas técnicas y reduce tiempo de búsqueda. La firma y responsabilidad siempre es del profesional.',
-  '¿Funciona en el celular?': 'Sí, completamente responsive. Funciona perfecto en smartphone y tablet sin instalar ninguna app.',
-  '¿Cuál es la diferencia entre Prueba Gratis y Plan Estudio?': 'Prueba Gratis: acceso 5 días a todas las features. Plan Estudio (USD 80/mes): sin límite de tiempo, onboarding 1 a 1, soporte 24/7 WhatsApp, alertas de cambios normativos.',
+  '¿Necesito una API key de Anthropic?': 'No. La IA ya está incluida en FiscoIA. Solo ingresás con tu cuenta de Google y recibís automáticamente por Gmail tu clave personal (FIA-XXXX-...) vinculada a tu correo.',
+  '¿Mis datos y facturas son privados?': 'Sí. Tus comprobantes pasan cifrados por nuestro proxy privado sin guardarse en logs ni en el servidor. Tu historial y clientes viven localmente en tu navegador.',
+  '¿La información impositiva está actualizada?': 'Sí. Monitoreamos diariamente 27 fuentes oficiales (Boletín Oficial, ARCA, Comisión Arbitral, ATER, ARBA, AGIP y rentas provinciales) y te enviamos un digesto semanal por email.',
+  '¿Reemplaza al contador?': 'No. Es una herramienta de apoyo para contadores. Acelera el análisis de facturas y consultas técnicas. La firma y responsabilidad siempre es del profesional.',
+  '¿Cómo funciona el pago mensual?': 'Empezás con 5 días gratis (50 consultas). Luego el Plan Estudio es USD 80/mes abonados en pesos por link de Mercado Pago (1.000 consultas/mes). Sin débito automático: si no renovás, se pausa el día 31.',
 };
 
 function initPreTrialChatbot() {
-  const apiKeyInput = document.getElementById('apiKeyInput');
+  const apiKeyInput = document.getElementById('api-key-input');
   if (!apiKeyInput) return;
 
   // Mostrar chatbot solo si NO hay API key
@@ -6751,13 +6950,13 @@ console.log('Escribí estadoFiscoIA() para ver cómo está tu cartera.');
 const FISCOIA_ESTADO_WEBHOOK = 'https://vps-6064485-x.dattaweb.com/webhook/fiscoia-estado';
 const HORAS_DE_GRACIA_SIN_SERVIDOR = 72;
 
-async function consultarHabilitacion(email) {
+async function consultarHabilitacion(email, codigoAcceso) {
   if (!email) return { ok: false, motivo: 'sin_email' };
   try {
     const resp = await fetch(FISCOIA_ESTADO_WEBHOOK, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email })
+      body: JSON.stringify({ email, codigoAcceso: codigoAcceso || '' })
     });
     if (!resp.ok) return { ok: false, motivo: 'servidor_error' };
     const data = await resp.json();
@@ -6775,16 +6974,29 @@ function dentroDeGracia(usuario) {
   return horas < HORAS_DE_GRACIA_SIN_SERVIDOR;
 }
 
-function mensajeSegunMotivo(motivo, plan) {
+function tituloSegunMotivo(motivo) {
+  switch (motivo) {
+    case 'trial_vencido': return 'Tu prueba gratuita de 5 días terminó';
+    case 'pago_vencido': return 'Tu suscripción mensual venció (día 31)';
+    case 'limite_mensual_alcanzado': return 'Alcanzaste tu cupo de consultas IA';
+    case 'cuenta_suspendida': return 'Tu cuenta está pausada';
+    default: return 'Acceso pausado';
+  }
+}
+
+function mensajeSegunMotivo(motivo, plan, mensajeServidor) {
+  if (mensajeServidor) return mensajeServidor;
   switch (motivo) {
     case 'trial_vencido':
-      return 'Se terminaron tus 5 días de prueba. Activá tu cuenta para seguir usando FiscoIA.';
+      return 'Se cumplieron los 5 días de prueba gratuita. Activá el Plan Estudio mensual (USD 80/mes · 1.000 consultas) para seguir usando FiscoIA.';
     case 'pago_vencido':
-      return 'Tu suscripción venció. Renovala para volver a tener acceso.';
+      return 'Tu suscripción mensual venció. Pagá el nuevo mes por Mercado Pago y tu acceso se reactiva automáticamente con 30 días y 1.000 consultas.';
+    case 'limite_mensual_alcanzado':
+      return 'Llegaste al límite de consultas IA de tu período actual. Activá o renová tu Plan Estudio (1.000 consultas/mes) para continuar.';
     case 'usuario_no_encontrado':
       return 'No encontramos tu cuenta. Volvé a entrar con Google.';
     default:
-      return 'Tu cuenta no está habilitada en este momento.';
+      return 'Tu cuenta no está habilitada en este momento. Renovalo o escribinos por WhatsApp.';
   }
 }
 
@@ -6794,43 +7006,56 @@ function aplicarHabilitacion(datos) {
   const banner = document.getElementById('trial-restante-banner');
   const badge = document.getElementById('user-info-badge');
   const seccionLogin = document.getElementById('google-login-section');
+  const mpBtn = document.getElementById('mp-pay-link');
+  if (mpBtn && typeof FISCOIA_MP_LINK === 'string') mpBtn.href = FISCOIA_MP_LINK;
 
   if (seccionLogin) seccionLogin.style.display = 'none';
-  if (badge && datos.nombre) {
+  if (badge && (datos.nombre || datos.email)) {
     badge.style.display = 'flex';
-    const plan = datos.plan || 'gratis';
-    const nombrePlan = plan === 'gratis' ? 'Gratis' : plan.charAt(0).toUpperCase() + plan.slice(1);
+    const plan = datos.plan || 'trial';
+    const nombrePlan = (plan === 'gratis' || plan === 'trial') ? 'Prueba 5 días' : plan.charAt(0).toUpperCase() + plan.slice(1);
+    const usadas = Number(datos.usadasMesActual ?? 0);
+    const limite = Number(datos.limiteMensual ?? ((plan === 'gratis' || plan === 'trial') ? 50 : 1000));
     const txt = document.getElementById('user-info-text');
-    if (txt) txt.textContent = `${datos.nombre} · Plan ${nombrePlan}`;
+    if (txt) txt.textContent = `${datos.nombre || datos.email} · ${nombrePlan} (${usadas}/${limite})`;
   }
+  actualizarIndicadorCuenta(datos);
 
   if (datos.acceso === false) {
     if (pantallaVencida) {
       pantallaVencida.style.display = 'block';
+      const tit = document.getElementById('paywall-titulo');
+      if (tit) tit.textContent = tituloSegunMotivo(datos.motivo);
       const detalle = pantallaVencida.querySelector('[data-motivo-habilitacion]');
-      if (detalle) detalle.textContent = mensajeSegunMotivo(datos.motivo, datos.plan);
+      if (detalle) detalle.textContent = mensajeSegunMotivo(datos.motivo, datos.plan, datos.mensaje);
     }
     if (paso2) paso2.style.display = 'none';
     if (banner) banner.style.display = 'none';
-    if (typeof verificarCodigoGuardado === 'function') verificarCodigoGuardado();
+    const ob = document.getElementById('onboarding');
+    if (ob) ob.style.display = 'flex';
     return;
   }
 
   if (pantallaVencida) pantallaVencida.style.display = 'none';
   if (paso2) paso2.style.display = 'block';
 
+  if (datos.codigoAcceso) {
+    USER_API_KEY = datos.codigoAcceso;
+    const inp = document.getElementById('api-key-input');
+    if (inp && !inp.value) inp.value = datos.codigoAcceso;
+  }
+
   if (banner) {
     const d = datos.diasRestantes;
+    const usadas = Number(datos.usadasMesActual ?? 0);
+    const limite = Number(datos.limiteMensual ?? 50);
+    const restantes = Math.max(0, limite - usadas);
     if (typeof d === 'number' && d <= 7 && d >= 0) {
       banner.style.display = 'block';
-      if (datos.motivo === 'trial_activo') {
-        banner.textContent = d <= 0
-          ? 'Último día de prueba gratuita'
-          : `Te quedan ${d} día${d === 1 ? '' : 's'} de prueba gratuita`;
+      if (datos.motivo === 'trial_activo' || datos.plan === 'trial' || datos.plan === 'gratis') {
+        banner.textContent = `⏰ Prueba gratuita: ${d} día${d === 1 ? '' : 's'} y ${restantes} consultas disponibles`;
       } else {
-        banner.textContent = d <= 0
-          ? 'Tu suscripción vence hoy'
-          : `Tu suscripción vence en ${d} día${d === 1 ? '' : 's'}`;
+        banner.textContent = `⏰ Tu plan vence en ${d} día${d === 1 ? '' : 's'} · ${restantes} consultas disponibles`;
       }
     } else {
       banner.style.display = 'none';
@@ -6838,7 +7063,7 @@ function aplicarHabilitacion(datos) {
   }
 }
 
-async function revalidarUsuario() {
+async function revalidarUsuario(esBotonManual = false) {
   const guardado = localStorage.getItem('fiscoia_user');
   if (!guardado) return;
 
@@ -6848,12 +7073,23 @@ async function revalidarUsuario() {
 
   aplicarHabilitacion(usuario);
 
-  const consulta = await consultarHabilitacion(usuario.email);
+  const consulta = await consultarHabilitacion(usuario.email, usuario.codigoAcceso || '');
 
   if (consulta.ok) {
-    const fresco = { ...usuario, ...consulta.datos, verificadoEn: new Date().toISOString() };
+    const fresco = {
+      ...usuario,
+      ...consulta.datos,
+      codigoAcceso: usuario.codigoAcceso || consulta.datos.codigoAcceso || '',
+      verificadoEn: new Date().toISOString()
+    };
     localStorage.setItem('fiscoia_user', JSON.stringify(fresco));
     aplicarHabilitacion(fresco);
+    if (fresco.acceso && fresco.codigoAcceso) {
+      USER_API_KEY = fresco.codigoAcceso;
+      if (esBotonManual) {
+        document.getElementById('onboarding').style.display = 'none';
+      }
+    }
     return;
   }
 

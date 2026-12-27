@@ -503,27 +503,14 @@
         <div class="step">
           <div class="step-num">2</div>
           <div class="step-content">
-            <h4>Configurar tu API Key</h4>
-            <ol>
-              <li>Entrá a <strong>https://console.anthropic.com</strong></li>
-              <li>Hacé click en <strong>"API Keys"</strong> (izquierda del sidebar)</li>
-              <li>Copía tu clave (empieza con <code>sk-ant-</code>)</li>
-              <li>Volvé a FiscoIA y pegá en el campo <strong>"TU API KEY DE ANTHROPIC"</strong></li>
-            </ol>
-          </div>
-        </div>
-
-        <div class="step">
-          <div class="step-num">3</div>
-          <div class="step-content">
-            <h4>Elige tu Tarea</h4>
+            <h4>Subí documentos</h4>
             <p><strong>Opción A:</strong> Analizar facturas → Arrastra un PDF a FiscoIA</p>
             <p><strong>Opción B:</strong> Subir datos → Descarga plantilla, completa, sube archivo</p>
           </div>
         </div>
 
         <div class="step">
-          <div class="step-num">4</div>
+          <div class="step-num">3</div>
           <div class="step-content">
             <h4>Descarga Resultados</h4>
             <p>Después del análisis verás botones para descargar en 4 formatos: PDF, Excel, TXT, ARCA.</p>
@@ -532,7 +519,7 @@
       </div>
 
       <div class="highlight">
-        <strong>⚠️ Importante:</strong> El login con Google identifica tu cuenta y tu plan — para que la IA funcione, además necesitás tu propia API Key de Anthropic (son dos cosas separadas). Necesitás método de pago cargado en Anthropic Console. Cada análisis cuesta ~$0.01 USD con Claude Haiku.
+        <strong>✅ Importante:</strong> El login con Google identifica tu cuenta y tu plan — la API de Anthropic está incluida en la suscripción. No necesitás configurar nada más.
       </div>
     </section>
 
@@ -542,7 +529,7 @@
       <p>Un instructivo detallado para cada función. Si algo no está desarrollado todavía, escribinos y lo priorizamos.</p>
 
       <h3>💬 Tu cuadro de ayuda: el Chat</h3>
-      <p>El Chat (primera pestaña) <strong>es</strong> tu cuadro de ayuda con IA — preguntale lo que necesites sobre impuestos argentinos, ARCA, IVA, retenciones, o pedile que analice una factura. No hace falta ir a ningún otro lado a "pedir ayuda": es la misma IA, siempre disponible mientras tengas tu API key cargada.</p>
+      <p>El Chat (primera pestaña) <strong>es</strong> tu cuadro de ayuda con IA — preguntale lo que necesites sobre impuestos argentinos, ARCA, IVA, retenciones, o pedile que analice una factura. No hace falta ir a ningún otro lado a "pedir ayuda": es la misma IA, siempre disponible.</p>
 
       <h3>📄 Cómo analizar una factura o comprobante</h3>
       <ol>
@@ -715,14 +702,7 @@
           <span class="faq-toggle">▼</span>
         </div>
         <div class="faq-answer">
-          <p><strong>Los primeros 5 días son gratis</strong> (además de tu propia API Key de Anthropic). Después, para seguir usando FiscoIA necesitás el Plan Estudio (USD 80/mes).</p>
-          <p style="margin-top: 12px;">Claude Haiku (el modelo usado) cuesta aproximadamente:</p>
-          <ul style="margin: 8px 0 0 20px;">
-            <li>$0.80 USD por 1,000,000 tokens</li>
-            <li>Analizar 1 PDF factura ≈ $0.01-0.02</li>
-            <li>Analizar 1 Excel de 100 facturas ≈ $0.05</li>
-            <li><strong>Con $5 USD hacés 250+ análisis</strong></li>
-          </ul>
+          <p><strong>Los primeros 5 días son gratis</strong>. Después, el Plan Estudio es USD 80/mes — incluye el uso de la API de Anthropic. No tenés que pagar nada aparte por la IA.</p>
         </div>
       </div>
 
@@ -732,10 +712,10 @@
           <span class="faq-toggle">▼</span>
         </div>
         <div class="faq-answer">
-          <p><strong>Sí, son 100% privados.</strong> FiscoIA no tiene backend centralizado.</p>
+          <p><strong>Sí, son 100% privados.</strong> Los archivos que analizás se envían a Anthropic para procesarlos, pero FiscoIA no los almacena. Tu historial se guarda en <strong>localStorage de tu navegador</strong> (solo vos podés verlo). Al cerrar la pestaña, los archivos se borran.</p>
           <ul style="margin: 8px 0 0 20px;">
-            <li>Historial se guarda en <strong>localStorage de tu navegador</strong> (solo vos podés ver)</li>
-            <li>PDFs que analizás se envían a Claude pero no se almacenan</li>
+            <li>Historial en <strong>localStorage</strong> (solo vos podés ver)</li>
+            <li>PDFs se envían a Anthropic para análisis, no se guardan</li>
             <li>Si borras cookies → se pierde el historial (es local)</li>
             <li><strong>Recomendación:</strong> Descargá ZIP regularmente para backup</li>
           </ul>
@@ -876,7 +856,7 @@
       <h3>Cómo funciona el acceso</h3>
       <ol>
         <li>Entrás con tu cuenta de Google — no hay que crear ninguna contraseña</li>
-        <li>Arrancás con <strong>5 días de prueba gratis</strong></li>
+        <li>Arrancás con <strong>5 días de prueba gratis (hasta 50 consultas IA)</strong> y recibís tu clave personal por Gmail</li>
         <li>Cuando se terminan, activás tu suscripción para seguir</li>
       </ol>
 
@@ -885,13 +865,13 @@
 
       <h3>Cuándo vence</h3>
       <p>La suscripción dura según el plan que pagues: mensual (30 días), trimestral (90) o anual (365). Desde 7 días antes del vencimiento vas a ver un aviso arriba de la pantalla contándote cuántos días te quedan.</p>
-      <p>Si no renovás, el acceso se corta solo al día siguiente del vencimiento. Los datos <strong>no se borran</strong>: tu cartera, tus análisis y tus respaldos quedan donde están, y vuelven a estar disponibles apenas renovás.</p>
+      <p>No hay débito automático: si renovás antes de vencer, los 30 días nuevos se suman a tu fecha vigente; si no renovás, el acceso se pausa automáticamente el día 31. Tus datos locales <strong>nunca se borran</strong> y vuelven a estar disponibles apenas renovás.</p>
 
       <h3>Si trabajás sin internet</h3>
       <p>FiscoIA revisa tu habilitación cada vez que abrís la página. Si en ese momento no hay conexión con el servidor, podés seguir trabajando hasta 72 horas con la última verificación válida. Pasado ese plazo pide reconectarse.</p>
 
-      <h3>Tu API Key de Anthropic</h3>
-      <p>Aparte de la suscripción a FiscoIA, necesitás tu propia API Key de Anthropic — es lo que hace funcionar la IA. La cargás una sola vez y queda guardada en tu navegador. Cada análisis cuesta centavos de dólar y lo pagás directo a Anthropic, no a nosotros.</p>
+      <h3>Tu Clave Personal y Cupo Mensual (sin API key)</h3>
+      <p><strong>No necesitás cuenta ni API key de Anthropic.</strong> Al entrar con Google recibís automáticamente por correo tu clave personal (<code style="font-family:'IBM Plex Mono',monospace">FIA-XXXX-XXXX-XXXX-XXXX</code>), vinculada exclusivamente a tu email de Google. La prueba gratuita de 5 días incluye hasta <strong>50 consultas IA</strong> y el Plan Estudio (USD 80/mes) incluye hasta <strong>1.000 consultas IA por mes</strong> con procesamiento privado (sin almacenamiento de facturas en el servidor).</p>
 
       <div class="highlight">
         <strong>Nunca te bloqueamos los datos.</strong> Aunque venza tu suscripción, todo lo que cargaste sigue siendo tuyo y podés exportarlo. Lo que se corta es el acceso a las funciones, no a tu información.
