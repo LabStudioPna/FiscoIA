@@ -1603,6 +1603,14 @@ function leerExcelYActualizarGraficos(file) {
   </button>
 </div>
 
+<div id="upsell-80-banner" style="display:none; background:rgba(245,158,11,0.14); border-bottom:1px solid rgba(245,158,11,0.45); padding:9px 20px; font-size:13px; color:var(--text); align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+  <span id="upsell-80-text">⚡ Ya utilizaste más del 80% de tus consultas IA de este período.</span>
+  <div style="display:flex; gap:8px; align-items:center;">
+    <a href="https://wa.me/5493435344597?text=Hola,%20llegu%C3%A9%20al%2080%25%20de%20mi%20cupo%20en%20FiscoIA%20y%20quiero%20ampliar%20consultas%20o%20pasar%20a%20Plan%20Estudio%20Multi-usuario" target="_blank" rel="noopener" style="background:#F59E0B; color:#1F2937; padding:5px 12px; border-radius:6px; font-weight:700; text-decoration:none; font-size:12px;">Ampliar cupo / Multi-usuario →</a>
+    <button type="button" onclick="document.getElementById('upsell-80-banner').style.display='none'" style="background:none; border:none; color:var(--text-dim); cursor:pointer; font-size:15px;">✕</button>
+  </div>
+</div>
+
 <div class="main">
 
   <!-- CHAT -->
@@ -1620,10 +1628,17 @@ function leerExcelYActualizarGraficos(file) {
             <li>Detectar inconsistencias en declaraciones juradas</li>
             <li>Generar reportes visuales de tu cartera de clientes</li>
           </ul>
+          <div style="margin:14px 0 10px; display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" onclick="probarFacturaEjemplo()" style="background:linear-gradient(135deg,#10B981,#14B8A6); color:#052016; border:none; border-radius:8px; padding:9px 14px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:var(--sans);">✨ Probar con factura de ejemplo (1 clic)</button>
+            <button type="button" onclick="accionRapidaEstudio('whatsapp_iva')" style="background:var(--surface2); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:8px 12px; font-size:12px; font-weight:600; cursor:pointer; font-family:var(--sans);">💬 Redactar WhatsApp de saldo IVA</button>
+            <button type="button" onclick="accionRapidaEstudio('iibb_convenio')" style="background:var(--surface2); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:8px 12px; font-size:12px; font-weight:600; cursor:pointer; font-family:var(--sans);">🗺️ Chequear alícuota IIBB / Convenio</button>
+            <button type="button" onclick="accionRapidaEstudio('mono_vs_ri')" style="background:var(--surface2); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:8px 12px; font-size:12px; font-weight:600; cursor:pointer; font-family:var(--sans);">⚖️ Simular Monotributo vs. RI</button>
+            <button type="button" onclick="accionRapidaEstudio('descargo_arca')" style="background:var(--surface2); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:8px 12px; font-size:12px; font-weight:600; cursor:pointer; font-family:var(--sans);">📝 Borrador descargo ARCA / ATER</button>
+          </div>
           <div class="chips">
             <span class="chip" onclick="sendChip('¿Cómo calculo el IVA de una factura de exportación?')">IVA exportación</span>
-            <span class="chip" onclick="sendChip('Explicame las retenciones de Ganancias para monotributistas')">Retenciones Ganancias</span>
-            <span class="chip" onclick="sendChip('¿Cuáles son los vencimientos de IVA para julio 2026?')">Vencimientos IVA</span>
+            <span class="chip" onclick="sendChip('Explicame las retenciones de Ganancias RG 830 paso a paso')">Retenciones Ganancias RG 830</span>
+            <span class="chip" onclick="sendChip('¿Cuáles son los vencimientos de IVA y Monotributo de este mes?')">Vencimientos del mes</span>
             <span class="chip" onclick="sendChip('¿Qué diferencia hay entre factura A y factura B en Argentina?')">Fact. A vs B</span>
             <span class="chip" onclick="sendChip('Ayudame a armar un flujo de caja simple para un cliente')">Flujo de caja</span>
           </div>
@@ -1706,6 +1721,84 @@ function leerExcelYActualizarGraficos(file) {
           <button class="analyze-btn" style="background:var(--surface2); color:var(--text); border:1px solid var(--border);" onclick="switchTab('graficos')">Ver en gráficos →</button>
         </div>
       </div>
+    </div>
+
+    <!-- === CARGA POR LOTE (20-50 FACTURAS) + EXPORTACIÓN PUENTE XUBIO/COLPPY/TANGO/ARCA === -->
+    <div style="margin-top:24px; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+        <div>
+          <div style="font-size:16px; font-weight:700; color:var(--text);">📦 Carga por Lote de Facturas (hasta 50 PDFs o fotos a la vez)</div>
+          <div style="font-size:12.5px; color:var(--text-dim); margin-top:4px;">Arrastrá todas las facturas del mes de un cliente → FiscoIA las procesa en cola automática → descargás 1 solo archivo listo para Libro IVA Digital, Xubio, Colppy o Tango.</div>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <select id="batch-cliente-select" style="background:var(--surface2); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:12.5px; font-family:var(--sans);">
+            <option value="">— Cliente opcional —</option>
+          </select>
+          <button type="button" onclick="document.getElementById('batch-files-input').click()" style="background:var(--navy); color:#fff; border:none; border-radius:8px; padding:9px 14px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:var(--sans);">+ Elegir lote (PDF/Foto)</button>
+          <input type="file" id="batch-files-input" multiple accept=".pdf,.png,.jpg,.jpeg,.webp" style="display:none" onchange="cargarArchivosLote(event)">
+        </div>
+      </div>
+
+      <div id="batch-dropzone" onclick="document.getElementById('batch-files-input').click()" ondragover="event.preventDefault(); this.style.borderColor='var(--green)';" ondragleave="this.style.borderColor='var(--border)';" ondrop="handleBatchDrop(event)" style="border:2px dashed var(--border); border-radius:10px; padding:22px; text-align:center; cursor:pointer; background:var(--surface2); transition:border-color .15s;">
+        <div style="font-size:13.5px; font-weight:600; color:var(--text);" id="batch-queue-label">Arrastrá acá 5, 20 o 50 facturas (PDF / JPG / PNG) para procesarlas en serie</div>
+        <div style="font-size:12px; color:var(--text-dim); margin-top:4px;">Privacidad garantizada: se procesan en memoria sin guardarse en el servidor.</div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; align-items:center;">
+        <button type="button" id="btn-batch-run" onclick="procesarLoteFacturas()" disabled style="background:var(--green); color:#052016; border:none; border-radius:8px; padding:9px 16px; font-size:13px; font-weight:700; cursor:pointer; font-family:var(--sans);">▶ Procesar lote con IA</button>
+        <button type="button" id="btn-batch-stop" onclick="detenerLoteFacturas()" style="display:none; background:var(--red); color:#fff; border:none; border-radius:8px; padding:9px 14px; font-size:12.5px; font-weight:600; cursor:pointer; font-family:var(--sans);">⏹ Detener cola</button>
+        <button type="button" onclick="limpiarLoteFacturas()" style="background:var(--surface2); color:var(--text-dim); border:1px solid var(--border); border-radius:8px; padding:9px 12px; font-size:12px; cursor:pointer; font-family:var(--sans);">Limpiar lote</button>
+        <span id="batch-progress-text" style="font-size:12.5px; color:var(--teal); font-weight:600;"></span>
+      </div>
+
+      <div id="batch-progress-bar-wrap" style="display:none; margin-top:10px; height:8px; background:var(--surface2); border-radius:999px; overflow:hidden;">
+        <div id="batch-progress-bar" style="height:100%; width:0%; background:linear-gradient(90deg,#1B3A6B,#10B981); transition:width .25s;"></div>
+      </div>
+
+      <div id="batch-results-wrap" style="display:none; margin-top:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <div id="batch-totals-strip" style="font-size:13px; font-weight:600; color:var(--text);"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" onclick="exportarLoteExcel()" style="background:#10B981; color:#fff; border:none; border-radius:7px; padding:7px 12px; font-size:12px; font-weight:700; cursor:pointer;">📊 Excel Lote (.xlsx)</button>
+            <button type="button" onclick="exportarLotePuente('arca')" style="background:#2563EB; color:#fff; border:none; border-radius:7px; padding:7px 12px; font-size:12px; font-weight:700; cursor:pointer;">📤 Libro IVA Digital (CSV)</button>
+            <button type="button" onclick="exportarLotePuente('xubio')" style="background:#1B3A6B; color:#fff; border:none; border-radius:7px; padding:7px 12px; font-size:12px; font-weight:700; cursor:pointer;">🔗 Puente Xubio / Colppy</button>
+            <button type="button" onclick="exportarLotePuente('tango')" style="background:#0F766E; color:#fff; border:none; border-radius:7px; padding:7px 12px; font-size:12px; font-weight:700; cursor:pointer;">🔗 Puente Tango</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto; border:1px solid var(--border); border-radius:10px;">
+          <table style="width:100%; border-collapse:collapse; font-size:12.5px;">
+            <thead>
+              <tr style="background:var(--surface2); color:var(--text-dim); text-align:left;">
+                <th style="padding:8px 10px;">Fecha</th>
+                <th style="padding:8px 10px;">Tipo / Nro</th>
+                <th style="padding:8px 10px;">Emisor &amp; CUIT</th>
+                <th style="padding:8px 10px;">Neto</th>
+                <th style="padding:8px 10px;">IVA</th>
+                <th style="padding:8px 10px;">Perc./Ret.</th>
+                <th style="padding:8px 10px;">Total</th>
+                <th style="padding:8px 10px;">Estado</th>
+              </tr>
+            </thead>
+            <tbody id="batch-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- === CRUCE AUTOMÁTICO CON "MIS COMPROBANTES" DE ARCA (CSV / EXCEL) === -->
+    <div style="margin-top:20px; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+        <div>
+          <div style="font-size:16px; font-weight:700; color:var(--text);">🔍 Cruce Automático con "Mis Comprobantes" de ARCA</div>
+          <div style="font-size:12.5px; color:var(--text-dim); margin-top:4px;">Subí el CSV o Excel bajado de ARCA (Mis Comprobantes Recibidos o Emitidos). FiscoIA cruza al instante contra tus facturas del lote sin gastar consultas IA y detecta faltantes, sobrantes, duplicados y diferencias de IVA.</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" onclick="document.getElementById('arca-csv-input').click()" style="background:#2563EB; color:#fff; border:none; border-radius:8px; padding:9px 14px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:var(--sans);">📂 Subir CSV/Excel de ARCA</button>
+          <input type="file" id="arca-csv-input" accept=".csv,.xlsx,.xls" style="display:none" onchange="procesarMisComprobantesARCA(event)">
+          <button type="button" id="btn-auditar-cruce-ia" onclick="auditarCruceConIA()" style="display:none; background:var(--green); color:#052016; border:none; border-radius:8px; padding:9px 14px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:var(--sans);">🤖 Auditar diferencias con IA</button>
+        </div>
+      </div>
+      <div id="arca-cruce-resumen" style="display:none; margin-top:12px;"></div>
     </div>
   </div>
 
@@ -1816,6 +1909,54 @@ function leerExcelYActualizarGraficos(file) {
     <div style="margin-top:24px; padding-top:24px; border-top:1px solid var(--border);">
       <div style="font-size:13px; font-weight:600; color:var(--text); margin-bottom:16px;">📋 Detalle de cada vencimiento:</div>
       <div class="venc-list" id="venc-list"></div>
+    </div>
+
+    <!-- === SEMÁFORO DE RECATEGORIZACIÓN MONOTRIBUTO + COMPARATIVA VS RI === -->
+    <div style="margin-top:28px; padding:20px; background:var(--surface); border:1px solid var(--border); border-radius:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div>
+          <div style="font-size:16px; font-weight:700; color:var(--text);">🚦 Semáforo de Recategorización de Monotributo (y Comparativa vs. RI)</div>
+          <div style="font-size:12.5px; color:var(--text-dim); margin-top:3px;">Controlá en segundos qué porcentaje del tope consumió tu cliente en los últimos 12 meses y si corre riesgo de recategorización o exclusión a Responsable Inscripto.</div>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px;">
+        <div>
+          <label style="display:block; font-size:11.5px; font-weight:600; color:var(--text-dim); margin-bottom:5px;">Facturación últimos 12 meses (ARS)</label>
+          <input id="mono-facturacion" type="number" min="0" step="10000" placeholder="Ej: 42000000" oninput="calcularSemaforoMonotributo()" style="width:100%; background:var(--surface2); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:9px 11px; font-size:13.5px; font-family:var(--mono);">
+        </div>
+        <div>
+          <label style="display:block; font-size:11.5px; font-weight:600; color:var(--text-dim); margin-bottom:5px;">Actividad principal</label>
+          <select id="mono-actividad" onchange="calcularSemaforoMonotributo()" style="width:100%; background:var(--surface2); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:9px 11px; font-size:13px; font-family:var(--sans);">
+            <option value="servicios">Prestación de Servicios</option>
+            <option value="bienes">Venta de Cosas Muebles</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:block; font-size:11.5px; font-weight:600; color:var(--text-dim); margin-bottom:5px;">Categoría actual (ARCA)</label>
+          <select id="mono-cat-actual" onchange="calcularSemaforoMonotributo()" style="width:100%; background:var(--surface2); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:9px 11px; font-size:13px; font-family:var(--sans);">
+            <option value="A">Categoría A</option>
+            <option value="B">Categoría B</option>
+            <option value="C">Categoría C</option>
+            <option value="D">Categoría D</option>
+            <option value="E">Categoría E</option>
+            <option value="F">Categoría F</option>
+            <option value="G">Categoría G</option>
+            <option value="H">Categoría H</option>
+            <option value="I">Categoría I</option>
+            <option value="J">Categoría J</option>
+            <option value="K">Categoría K</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:block; font-size:11.5px; font-weight:600; color:var(--text-dim); margin-bottom:5px;">% Compras con IVA 21% (para sim. RI)</label>
+          <input id="mono-pct-compras" type="number" min="0" max="95" value="45" oninput="calcularSemaforoMonotributo()" style="width:100%; background:var(--surface2); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:9px 11px; font-size:13.5px; font-family:var(--mono);">
+        </div>
+      </div>
+
+      <div id="mono-resultado" style="margin-top:16px; padding:16px; border-radius:10px; background:var(--surface2); border:1px solid var(--border); font-size:13px; color:var(--text-dim);">
+        Ingresá la facturación acumulada de los últimos 12 meses para calcular el semáforo de categoría y la comparativa Monotributo vs. Responsable Inscripto.
+      </div>
     </div>
   </div>
 
@@ -2011,6 +2152,18 @@ function leerExcelYActualizarGraficos(file) {
         </div>
       </div>
 
+    </div>
+
+    <!-- SINCRONIZACIÓN MULTI-PC / EQUIPO (SIEMPRE VISIBLE EN CLIENTES) -->
+    <div style="margin-top:8px; padding:14px 16px; background:var(--surface); border:1px solid var(--border); border-radius:12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <div style="font-size:12.5px; color:var(--text-dim);">
+        <strong style="color:var(--text);">☁️ Trabajo en equipo / Multi-PC:</strong> exportá toda tu cartera, análisis e historial en 1 archivo para abrirlo en otra computadora o compartirlo con tu asistente.
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" onclick="exportarEstudioCompleto()" style="background:var(--navy); color:#fff; border:none; border-radius:8px; padding:8px 13px; font-size:12px; font-weight:700; cursor:pointer; font-family:var(--sans);">📤 Exportar Estudio (.json)</button>
+        <button type="button" onclick="document.getElementById('import-estudio-input').click()" style="background:var(--surface2); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:8px 13px; font-size:12px; font-weight:600; cursor:pointer; font-family:var(--sans);">📥 Importar Estudio</button>
+        <input type="file" id="import-estudio-input" accept=".json" style="display:none" onchange="importarEstudioCompleto(event)">
+      </div>
     </div>
 
   </div>
@@ -2384,7 +2537,647 @@ function reporteMensual() {
       <p style="margin-top:30px; font-size:11px; color:#999; text-align:center;">
         Generado automáticamente por FiscoIA desde tu propia hoja de Google — no pasó por servidores de LABStudio.
       </p>
-      <script src="tracker.js" defer></script>
+      
+<script>
+// ============================================================================
+// FISCOIA v2.5 — MÓDULO ESENCIAL SAAS:
+// 1) Factura de ejemplo + Acciones en 1 clic
+// 2) Carga por Lote (20-50 facturas -> Excel / Libro IVA / Xubio / Colppy / Tango)
+// 3) Cruce automático con "Mis Comprobantes" de ARCA
+// 4) Semáforo Monotributo + Comparativa vs Responsable Inscripto
+// 5) Exportar / Importar Estudio Completo (Multi-PC / Equipo)
+// ============================================================================
+
+// --- 1) FACTURA DE EJEMPLO + ACCIONES EN 1 CLIC ---
+function probarFacturaEjemplo() {
+  const promptEjemplo = `Analizá esta FACTURA A DE EJEMPLO (como si fuera un PDF recién subido) y devolveme el desglose completo listo para Libro IVA Compras y verificación fiscal:
+
+Emisor: DISTRIBUIDORA LITORAL SRL · CUIT: 30-71548291-4 · Condición: Responsable Inscripto
+Comprobante: Factura A Nro 0004-00018452 · Fecha: 15/12/2026 · CAE: 76501234987654 (Vto. 25/12/2026)
+Receptor: ESTUDIO MODELO SAS · CUIT: 30-71688412-9 · Responsable Inscripto
+Detalle:
+- Insumos de oficina y equipamiento: Neto Gravado 21% $ 245.000,00 | IVA 21% $ 51.450,00
+- Servicios técnicos informáticos: Neto Gravado 21% $ 80.000,00 | IVA 21% $ 16.800,00
+- Percepción IIBB Entre Ríos (ATER 3%): $ 9.750,00
+- Percepción IVA RG 2408 (3%): $ 9.750,00
+TOTAL COMPROBANTE: $ 412.750,00
+
+Indicame: 1) Tabla resumen para Libro IVA Digital, 2) Control aritmético de alícuotas, 3) Qué verificar en ARCA / ATER antes de computar el crédito fiscal.`;
+  sendChip(promptEjemplo);
+}
+
+function accionRapidaEstudio(tipo) {
+  const prompts = {
+    whatsapp_iva: 'Redactá un mensaje claro, amable y profesional para enviar por WhatsApp a un cliente pyme explicándole su saldo mensual de IVA a pagar (dejame marcadores entre corchetes para completar Débito Fiscal, Crédito Fiscal, Retenciones/Percepciones, Saldo final y fecha de vencimiento ARCA).',
+    iibb_convenio: 'Necesito una guía práctica rápida para chequear alícuotas de Ingresos Brutos y Convenio Multilateral (Entre Ríos ATER, Santa Fe API, Córdoba, Buenos Aires ARBA y CABA AGIP): qué verificar para no sufrir retenciones SIRCREB/SIRCUPA de más y cómo conciliar saldos a favor.',
+    mono_vs_ri: 'Armame una comparativa práctica para explicarle a un cliente Monotributista próximo a recategorizarse o quedar excluido qué implica pasar a Responsable Inscripto (IVA, Ganancias, Autónomos, Crédito Fiscal recuperable y pasos clave en ARCA para evitar multas).',
+    descargo_arca: 'Armame un borrador formal de Presentación Digital / descargo ante ARCA o renta provincial (ATER/ARBA/AGIP) para responder una intimación por inconsistencia de crédito fiscal o percepciones. Dejame los campos de CUIT, razón social y número de notificación entre corchetes.'
+  };
+  if (prompts[tipo]) sendChip(prompts[tipo]);
+}
+
+// --- 2) CARGA POR LOTE DE FACTURAS (20-50 ARCHIVOS) ---
+let fiscoBatchQueue = [];
+let fiscoBatchResults = [];
+let fiscoBatchCancel = false;
+let fiscoArcaRows = [];
+let fiscoUltimoCruce = null;
+
+function poblarSelectClienteLote() {
+  const sel = document.getElementById('batch-cliente-select');
+  if (!sel) return;
+  let clientes = [];
+  try {
+    if (typeof obtenerClientes === 'function') clientes = obtenerClientes() || [];
+    else clientes = JSON.parse(localStorage.getItem('fiscoIA_clientes') || '[]');
+  } catch (_) {}
+  const prev = sel.value;
+  sel.innerHTML = '<option value="">— Cliente opcional —</option>' +
+    clientes.map((c) => `<option value="${String(c.id || '').replace(/"/g, '&quot;')}">${String(c.nombre || '').replace(/</g, '&lt;')} ${c.cuit ? '(' + String(c.cuit).replace(/</g, '&lt;') + ')' : ''}</option>`).join('');
+  sel.value = prev;
+}
+
+function handleBatchDrop(e) {
+  e.preventDefault();
+  const dz = document.getElementById('batch-dropzone');
+  if (dz) dz.style.borderColor = 'var(--border)';
+  if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+    agregarArchivosAColaLote(Array.from(e.dataTransfer.files));
+  }
+}
+
+function cargarArchivosLote(e) {
+  const files = Array.from((e.target && e.target.files) || []);
+  if (files.length) agregarArchivosAColaLote(files);
+}
+
+function agregarArchivosAColaLote(files) {
+  const validos = files.filter((f) => f.size <= 10 * 1024 * 1024).slice(0, 50);
+  fiscoBatchQueue = fiscoBatchQueue.concat(validos);
+  const lbl = document.getElementById('batch-queue-label');
+  const btn = document.getElementById('btn-batch-run');
+  if (lbl) lbl.textContent = `📦 ${fiscoBatchQueue.length} comprobante${fiscoBatchQueue.length === 1 ? '' : 's'} en cola listos para analizar (máx. 50 por lote)`;
+  if (btn) btn.disabled = fiscoBatchQueue.length === 0;
+  poblarSelectClienteLote();
+}
+
+function detenerLoteFacturas() {
+  fiscoBatchCancel = true;
+}
+
+function limpiarLoteFacturas() {
+  fiscoBatchCancel = true;
+  fiscoBatchQueue = [];
+  fiscoBatchResults = [];
+  const inp = document.getElementById('batch-files-input');
+  if (inp) inp.value = '';
+  const lbl = document.getElementById('batch-queue-label');
+  if (lbl) lbl.textContent = 'Arrastrá acá 5, 20 o 50 facturas (PDF / JPG / PNG) para procesarlas en serie';
+  const btn = document.getElementById('btn-batch-run');
+  if (btn) btn.disabled = true;
+  const wrap = document.getElementById('batch-results-wrap');
+  if (wrap) wrap.style.display = 'none';
+  const prog = document.getElementById('batch-progress-text');
+  if (prog) prog.textContent = '';
+  const barW = document.getElementById('batch-progress-bar-wrap');
+  if (barW) barW.style.display = 'none';
+}
+
+function archivoABase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const s = String(reader.result || '');
+      resolve(s.includes(',') ? s.split(',')[1] : s);
+    };
+    reader.onerror = () => reject(new Error('No se pudo leer el archivo'));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function procesarLoteFacturas() {
+  if (!fiscoBatchQueue.length) return;
+  const sesion = typeof obtenerSesionFiscoIA === 'function' ? obtenerSesionFiscoIA() : null;
+  const email = (sesion?.email || '').trim().toLowerCase();
+  const codigoAcceso = (sesion?.codigoAcceso || (typeof USER_API_KEY !== 'undefined' ? USER_API_KEY : '') || localStorage.getItem('labstudio_access_code') || '').trim().toUpperCase();
+
+  if (!email || !codigoAcceso) {
+    alert('Primero iniciá sesión con Google y validá tu clave personal de FiscoIA.');
+    return;
+  }
+
+  fiscoBatchCancel = false;
+  const btnRun = document.getElementById('btn-batch-run');
+  const btnStop = document.getElementById('btn-batch-stop');
+  const progTxt = document.getElementById('batch-progress-text');
+  const barWrap = document.getElementById('batch-progress-bar-wrap');
+  const bar = document.getElementById('batch-progress-bar');
+  const resWrap = document.getElementById('batch-results-wrap');
+
+  btnRun.disabled = true;
+  btnStop.style.display = 'inline-block';
+  barWrap.style.display = 'block';
+  resWrap.style.display = 'block';
+
+  const totalCola = fiscoBatchQueue.length;
+  const systemBatch = `Sos un extractor contable argentino de comprobantes ARCA/AFIP.
+Devolvé ÚNICAMENTE un JSON válido (sin markdown, sin texto extra) con estas claves exactas:
+{"fecha":"DD/MM/YYYY","tipo":"Factura A","puntoVenta":"0001","numero":"00000001","emisor":"Razon Social","cuit":"30-00000000-0","concepto":"Descripcion breve","neto":0,"iva":0,"percepciones":0,"retenciones":0,"total":0,"observaciones":""}
+Usá números con punto decimal. Si falta un dato numérico poné 0.`;
+
+  for (let idx = 0; idx < totalCola; idx++) {
+    if (fiscoBatchCancel) {
+      progTxt.textContent = `Cola detenida en ${idx} de ${totalCola}.`;
+      break;
+    }
+    const file = fiscoBatchQueue[idx];
+    progTxt.textContent = `Procesando ${idx + 1} de ${totalCola}: ${file.name}...`;
+    bar.style.width = Math.round(((idx) / totalCola) * 100) + '%';
+
+    try {
+      const b64 = await archivoABase64(file);
+      const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+      const mediaBlock = isPdf
+        ? { type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: b64 } }
+        : { type: 'image', source: { type: 'base64', media_type: file.type || 'image/jpeg', data: b64 } };
+
+      const resp = await fetch(LABSTUDIO_AUTH_PROXY, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email,
+          codigoAcceso,
+          product: 'FiscoIA',
+          modo: 'chat',
+          payload: {
+            system: systemBatch,
+            max_tokens: 900,
+            temperature: 0,
+            messages: [{ role: 'user', content: [mediaBlock, { type: 'text', text: 'Extraé los datos fiscales de este comprobante en JSON estricto.' }] }]
+          }
+        })
+      });
+      const data = await resp.json();
+
+      if (!resp.ok || data.ok === false) {
+        if (['trial_vencido', 'pago_vencido', 'limite_mensual_alcanzado', 'cuenta_suspendida'].includes(data.motivo)) {
+          progTxt.textContent = `⚠️ Cola pausada: ${data.error || 'Cupo o vencimiento alcanzado.'}`;
+          if (typeof aplicarHabilitacion === 'function') {
+            aplicarHabilitacion({ ...sesion, acceso: false, motivo: data.motivo, mensaje: data.error });
+          }
+          break;
+        }
+        fiscoBatchResults.push({ archivo: file.name, error: data.error || 'Error al analizar', neto: 0, iva: 0, percepciones: 0, retenciones: 0, total: 0 });
+      } else {
+        if (data.uso) {
+          const upd = { ...sesion, usadasMesActual: data.uso.usadas, limiteMensual: data.uso.limite, plan: data.uso.plan || sesion.plan, diasRestantes: data.uso.diasRestantes ?? sesion.diasRestantes };
+          localStorage.setItem('fiscoia_user', JSON.stringify(upd));
+          if (typeof actualizarIndicadorCuenta === 'function') actualizarIndicadorCuenta(upd);
+        }
+        const raw = data.texto || (data.content && data.content[0] && data.content[0].text) || '';
+        const m = raw.match(/\{[\s\S]*\}/);
+        if (!m) throw new Error('Respuesta sin JSON legible');
+        const p = JSON.parse(m[0]);
+        fiscoBatchResults.push({
+          archivo: file.name,
+          fecha: p.fecha || new Date().toLocaleDateString('es-AR'),
+          tipo: p.tipo || 'Comprobante',
+          puntoVenta: String(p.puntoVenta || '').padStart(4, '0'),
+          numero: String(p.numero || '').padStart(8, '0'),
+          emisor: p.emisor || file.name,
+          cuit: p.cuit || '',
+          concepto: p.concepto || '',
+          neto: Number(p.neto || 0),
+          iva: Number(p.iva || 0),
+          percepciones: Number(p.percepciones || 0),
+          retenciones: Number(p.retenciones || 0),
+          total: Number(p.total || 0),
+          observaciones: p.observaciones || '',
+          error: null
+        });
+      }
+    } catch (err) {
+      fiscoBatchResults.push({ archivo: file.name, error: err.message, neto: 0, iva: 0, percepciones: 0, retenciones: 0, total: 0 });
+    }
+
+    renderTablaLote();
+    bar.style.width = Math.round(((idx + 1) / totalCola) * 100) + '%';
+  }
+
+  fiscoBatchQueue = [];
+  const inp = document.getElementById('batch-files-input');
+  if (inp) inp.value = '';
+  btnStop.style.display = 'none';
+  btnRun.disabled = true;
+  if (!fiscoBatchCancel) {
+    progTxt.textContent = `✅ Lote finalizado: ${fiscoBatchResults.length} comprobantes procesados.`;
+  }
+  const lbl = document.getElementById('batch-queue-label');
+  if (lbl) lbl.textContent = 'Podés arrastrar más facturas para sumar al mismo lote o descargar el resultado abajo';
+}
+
+function renderTablaLote() {
+  const tbody = document.getElementById('batch-tbody');
+  const totalsEl = document.getElementById('batch-totals-strip');
+  if (!tbody) return;
+  const escH = (s) => String(s ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+  const fmt = (n) => Number(n || 0).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  const sumNeto = fiscoBatchResults.reduce((a, r) => a + Number(r.neto || 0), 0);
+  const sumIva = fiscoBatchResults.reduce((a, r) => a + Number(r.iva || 0), 0);
+  const sumTotal = fiscoBatchResults.reduce((a, r) => a + Number(r.total || 0), 0);
+  if (totalsEl) {
+    totalsEl.innerHTML = `Total Lote (${fiscoBatchResults.length}): Neto <code>$ ${fmt(sumNeto)}</code> · IVA <code>$ ${fmt(sumIva)}</code> · Total <code>$ ${fmt(sumTotal)}</code>`;
+  }
+
+  tbody.innerHTML = fiscoBatchResults.map((r) => {
+    const pvNro = r.puntoVenta && r.numero ? `${r.puntoVenta}-${r.numero}` : '';
+    const extra = Number(r.percepciones || 0) + Number(r.retenciones || 0);
+    return `<tr style="border-top:1px solid var(--border);">
+      <td style="padding:8px 10px;">${escH(r.fecha || '—')}</td>
+      <td style="padding:8px 10px;"><strong>${escH(r.tipo || '')}</strong><br><span style="font-size:11px;color:var(--text-dim);font-family:var(--mono);">${escH(pvNro)}</span></td>
+      <td style="padding:8px 10px;">${escH(r.emisor || r.archivo)}<br><span style="font-size:11px;color:var(--text-dim);font-family:var(--mono);">${escH(r.cuit || '')}</span></td>
+      <td style="padding:8px 10px;font-family:var(--mono);">$ ${fmt(r.neto)}</td>
+      <td style="padding:8px 10px;font-family:var(--mono);">$ ${fmt(r.iva)}</td>
+      <td style="padding:8px 10px;font-family:var(--mono);">$ ${fmt(extra)}</td>
+      <td style="padding:8px 10px;font-family:var(--mono);font-weight:700;">$ ${fmt(r.total)}</td>
+      <td style="padding:8px 10px;">${r.error ? `<span style="color:var(--red);">❌ ${escH(r.error)}</span>` : '<span style="color:var(--green);">✓ OK</span>'}</td>
+    </tr>`;
+  }).join('');
+}
+
+function exportarLoteExcel() {
+  if (!fiscoBatchResults.length) return;
+  if (typeof XLSX === 'undefined') { exportarLotePuente('arca'); return; }
+  const rows = fiscoBatchResults.map((r) => ({
+    Fecha: r.fecha || '',
+    Tipo: r.tipo || '',
+    PuntoVenta: r.puntoVenta || '',
+    Numero: r.numero || '',
+    Emisor: r.emisor || '',
+    CUIT: r.cuit || '',
+    Concepto: r.concepto || '',
+    NetoGravado: Number(r.neto || 0),
+    IVA: Number(r.iva || 0),
+    Percepciones: Number(r.percepciones || 0),
+    Retenciones: Number(r.retenciones || 0),
+    Total: Number(r.total || 0),
+    Observaciones: r.observaciones || r.error || '',
+    Archivo: r.archivo || ''
+  }));
+  const wb = XLSX.utils.book_new();
+  const ws = XLSX.utils.json_to_sheet(rows);
+  XLSX.utils.book_append_sheet(wb, ws, 'Lote_Facturas');
+  XLSX.writeFile(wb, `FiscoIA_Lote_${new Date().toISOString().slice(0, 10)}.xlsx`);
+}
+
+function exportarLotePuente(formato) {
+  if (!fiscoBatchResults.length) return;
+  const okRows = fiscoBatchResults.filter((r) => !r.error);
+  let headers, mapRow, nombre;
+  if (formato === 'xubio') {
+    headers = ['Fecha', 'Tipo Comprobante', 'Punto de Venta', 'Numero', 'Proveedor', 'CUIT', 'Concepto', 'Neto Gravado', 'IVA', 'Percepciones', 'Total'];
+    mapRow = (r) => [r.fecha, r.tipo, r.puntoVenta, r.numero, r.emisor, (r.cuit || '').replace(/\D/g, ''), r.concepto || 'Compras', r.neto, r.iva, r.percepciones, r.total];
+    nombre = `FiscoIA_Puente_Xubio_Colppy_${new Date().toISOString().slice(0, 10)}.csv`;
+  } else if (formato === 'tango') {
+    headers = ['FECHA_EMIS', 'T_COMP', 'N_COMP', 'CUIT_PROV', 'RAZON_SOC', 'IMP_GRAV', 'IMP_IVA', 'OTROS_TRIB', 'IMP_TOTAL'];
+    mapRow = (r) => [r.fecha, r.tipo, `${r.puntoVenta}-${r.numero}`, (r.cuit || '').replace(/\D/g, ''), r.emisor, r.neto, r.iva, Number(r.percepciones || 0) + Number(r.retenciones || 0), r.total];
+    nombre = `FiscoIA_Puente_Tango_${new Date().toISOString().slice(0, 10)}.csv`;
+  } else {
+    headers = ['Fecha', 'Tipo', 'Punto de Venta', 'Numero Desde', 'Nro. Doc. Emisor', 'Denominacion Emisor', 'Imp. Neto Gravado', 'IVA', 'Otros Tributos', 'Imp. Total'];
+    mapRow = (r) => [r.fecha, r.tipo, r.puntoVenta, r.numero, (r.cuit || '').replace(/\D/g, ''), r.emisor, r.neto, r.iva, Number(r.percepciones || 0) + Number(r.retenciones || 0), r.total];
+    nombre = `FiscoIA_Libro_IVA_Digital_${new Date().toISOString().slice(0, 10)}.csv`;
+  }
+
+  const lines = [headers.join(';')];
+  okRows.forEach((r) => {
+    lines.push(mapRow(r).map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';'));
+  });
+  const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = nombre;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+// --- 3) CRUCE AUTOMÁTICO CON "MIS COMPROBANTES" DE ARCA ---
+function parsearNumeroAR(val) {
+  if (typeof val === 'number') return val;
+  let s = String(val ?? '').trim().replace(/\$/g, '').replace(/\s/g, '');
+  if (!s) return 0;
+  if (s.includes(',') && s.includes('.')) {
+    if (s.lastIndexOf(',') > s.lastIndexOf('.')) s = s.replace(/\./g, '').replace(',', '.');
+    else s = s.replace(/,/g, '');
+  } else if (s.includes(',')) {
+    s = s.replace(',', '.');
+  }
+  const n = Number(s);
+  return isNaN(n) ? 0 : n;
+}
+
+function claveComprobante(cuit, pv, nro) {
+  const c = String(cuit || '').replace(/\D/g, '');
+  const p = String(pv || '').replace(/\D/g, '').replace(/^0+/, '') || '0';
+  const n = String(nro || '').replace(/\D/g, '').replace(/^0+/, '') || '0';
+  return `${c}|${p}|${n}`;
+}
+
+async function procesarMisComprobantesARCA(e) {
+  const file = e.target && e.target.files && e.target.files[0];
+  if (!file) return;
+  const out = document.getElementById('arca-cruce-resumen');
+  out.style.display = 'block';
+  out.innerHTML = '<div style="color:var(--text-dim);font-size:13px;">Leyendo archivo de ARCA...</div>';
+
+  try {
+    let rawRows = [];
+    if (file.name.toLowerCase().endsWith('.csv') || file.type === 'text/csv') {
+      const text = await file.text();
+      const sep = (text.split('\n')[0] || '').includes(';') ? ';' : ',';
+      const lines = text.split(/\r?\n/).filter((l) => l.trim());
+      const parseLine = (line) => line.split(sep).map((c) => c.replace(/^"|"$/g, '').trim());
+      const hdr = parseLine(lines[0]).map((h) => h.toLowerCase());
+      for (let i = 1; i < lines.length; i++) {
+        const cols = parseLine(lines[i]);
+        const obj = {};
+        hdr.forEach((h, j) => { obj[h] = cols[j] ?? ''; });
+        rawRows.push(obj);
+      }
+    } else if (typeof XLSX !== 'undefined') {
+      const buf = await file.arrayBuffer();
+      const wb = XLSX.read(new Uint8Array(buf), { type: 'array' });
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const arr = XLSX.utils.sheet_to_json(ws, { defval: '' });
+      rawRows = arr.map((r) => {
+        const low = {};
+        Object.keys(r).forEach((k) => { low[k.toLowerCase().trim()] = r[k]; });
+        return low;
+      });
+    }
+
+    const pick = (r, keys) => {
+      for (const k of Object.keys(r)) {
+        if (keys.some((pat) => k.includes(pat))) return r[k];
+      }
+      return '';
+    };
+
+    fiscoArcaRows = rawRows.map((r) => ({
+      fecha: String(pick(r, ['fecha']) || ''),
+      tipo: String(pick(r, ['tipo']) || ''),
+      pv: String(pick(r, ['punto de venta', 'pto', 'pv']) || ''),
+      nro: String(pick(r, ['número desde', 'numero desde', 'nro', 'numero']) || ''),
+      cuit: String(pick(r, ['nro. doc', 'cuit', 'documento']) || '').replace(/\D/g, ''),
+      emisor: String(pick(r, ['denominación', 'denominacion', 'razon', 'emisor', 'proveedor']) || ''),
+      neto: parsearNumeroAR(pick(r, ['neto gravado', 'neto'])),
+      iva: parsearNumeroAR(pick(r, ['iva'])),
+      total: parsearNumeroAR(pick(r, ['imp. total', 'total']))
+    })).filter((r) => r.cuit || r.total > 0);
+
+    // Cruzar contra el lote actual (y duplicados dentro de ARCA)
+    const mapaArca = new Map();
+    const dupArca = [];
+    fiscoArcaRows.forEach((r) => {
+      const k = claveComprobante(r.cuit, r.pv, r.nro);
+      if (mapaArca.has(k) && r.nro) dupArca.push(r);
+      mapaArca.set(k, r);
+    });
+
+    const mapaLote = new Map();
+    fiscoBatchResults.filter((r) => !r.error).forEach((r) => {
+      mapaLote.set(claveComprobante(r.cuit, r.puntoVenta, r.numero), r);
+    });
+
+    const coinciden = [];
+    const diferencias = [];
+    const faltantesEnCarga = [];
+    const sobrantesEnCarga = [];
+
+    mapaArca.forEach((a, k) => {
+      const l = mapaLote.get(k);
+      if (!l) {
+        faltantesEnCarga.push(a);
+      } else {
+        const diffTotal = Math.abs(a.total - l.total);
+        const diffIva = Math.abs(a.iva - l.iva);
+        if (diffTotal > 1 || diffIva > 1) {
+          diferencias.push({ arca: a, lote: l, diffTotal, diffIva });
+        } else {
+          coinciden.push(a);
+        }
+      }
+    });
+
+    mapaLote.forEach((l, k) => {
+      if (!mapaArca.has(k)) sobrantesEnCarga.push(l);
+    });
+
+    fiscoUltimoCruce = { totalArca: fiscoArcaRows.length, totalLote: mapaLote.size, coinciden, diferencias, faltantesEnCarga, sobrantesEnCarga, dupArca };
+
+    const sumArcaIva = fiscoArcaRows.reduce((s, r) => s + r.iva, 0);
+    const sumArcaTotal = fiscoArcaRows.reduce((s, r) => s + r.total, 0);
+    const fmt = (n) => Number(n || 0).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    out.innerHTML = `
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:12px;">
+        <div style="padding:10px 12px; border-radius:8px; background:var(--surface2); border:1px solid var(--border);"><div style="font-size:11px;color:var(--text-dim);">ARCA leídos</div><div style="font-size:18px;font-weight:700;">${fiscoArcaRows.length}</div><div style="font-size:11px;color:var(--text-dim);">IVA $ ${fmt(sumArcaIva)}</div></div>
+        <div style="padding:10px 12px; border-radius:8px; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.35);"><div style="font-size:11px;color:var(--green);">✅ Coinciden</div><div style="font-size:18px;font-weight:700;color:var(--green);">${coinciden.length}</div></div>
+        <div style="padding:10px 12px; border-radius:8px; background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.35);"><div style="font-size:11px;color:#D97706;">⚠️ Dif. IVA/Total</div><div style="font-size:18px;font-weight:700;color:#D97706;">${diferencias.length}</div></div>
+        <div style="padding:10px 12px; border-radius:8px; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.35);"><div style="font-size:11px;color:var(--red);">❌ Faltan cargar</div><div style="font-size:18px;font-weight:700;color:var(--red);">${faltantesEnCarga.length}</div></div>
+        <div style="padding:10px 12px; border-radius:8px; background:var(--surface2); border:1px solid var(--border);"><div style="font-size:11px;color:var(--text-dim);">🟠 No en ARCA</div><div style="font-size:18px;font-weight:700;">${sobrantesEnCarga.length}</div></div>
+      </div>
+      <div style="font-size:12.5px; color:var(--text-dim);">
+        Total ARCA: <strong>$ ${fmt(sumArcaTotal)}</strong> · Duplicados detectados: <strong>${dupArca.length}</strong>.
+        ${mapaLote.size === 0 ? 'Tip: procesá facturas en la Carga por Lote arriba para cruzarlas 1 a 1 contra este CSV, o tocá "Auditar diferencias con IA".' : ''}
+      </div>`;
+
+    document.getElementById('btn-auditar-cruce-ia').style.display = 'inline-block';
+  } catch (err) {
+    out.innerHTML = `<div style="color:var(--red);font-size:13px;">❌ Error leyendo el archivo de ARCA: ${err.message}</div>`;
+  }
+}
+
+function auditarCruceConIA() {
+  if (!fiscoUltimoCruce) return;
+  const c = fiscoUltimoCruce;
+  const muestraFalt = c.faltantesEnCarga.slice(0, 10).map((f) => `- ${f.fecha} | ${f.emisor} (CUIT ${f.cuit}) | ${f.pv}-${f.nro} | IVA $${f.iva} | Total $${f.total}`).join('\n');
+  const muestraDif = c.diferencias.slice(0, 10).map((d) => `- ${d.arca.emisor} (${d.arca.pv}-${d.arca.nro}): ARCA Total $${d.arca.total} vs Lote $${d.lote.total} (dif IVA $${d.diffIva.toFixed(2)})`).join('\n');
+  const prompt = `Hacé una auditoría rápida de este cruce contra "Mis Comprobantes" de ARCA:
+- Total comprobantes en ARCA: ${c.totalArca}
+- Coincidencias exactas con mi lote: ${c.coinciden.length}
+- Diferencias de IVA/Total: ${c.diferencias.length}
+- Faltantes en mi carga (figuran en ARCA pero no los tengo): ${c.faltantesEnCarga.length}
+- Cargados en FiscoIA pero ausentes en ARCA: ${c.sobrantesEnCarga.length}
+
+Muestra de faltantes:
+${muestraFalt || 'Ninguno'}
+
+Muestra de diferencias:
+${muestraDif || 'Ninguna'}
+
+Dame: 1) Prioridades de revisión antes de presentar Libro IVA Digital, 2) Posibles causas fiscales de las diferencias, 3) Checklist breve para pedirle al cliente los comprobantes faltantes.`;
+  switchTab('chat');
+  sendChip(prompt);
+}
+
+// --- 4) SEMÁFORO DE RECATEGORIZACIÓN MONOTRIBUTO + COMPARATIVA VS RI ---
+// Escalas referenciales vigentes (editables/actualizables con actualización semestral IPC ARCA)
+const ESCALAS_MONOTRIBUTO_2026 = [
+  { cat: 'A', tope: 8992597, cuotaServ: 37085, cuotaBien: 37085 },
+  { cat: 'B', tope: 13175201, cuotaServ: 42216, cuotaBien: 42216 },
+  { cat: 'C', tope: 18473166, cuotaServ: 49435, cuotaBien: 48320 },
+  { cat: 'D', tope: 22934610, cuotaServ: 63357, cuotaBien: 61824 },
+  { cat: 'E', tope: 26977793, cuotaServ: 89714, cuotaBien: 81070 },
+  { cat: 'F', tope: 33809379, cuotaServ: 112906, cuotaBien: 97291 },
+  { cat: 'G', tope: 40431835, cuotaServ: 172457, cuotaBien: 118920 },
+  { cat: 'H', tope: 61344853, cuotaServ: 391400, cuotaBien: 238038 },
+  { cat: 'I', tope: 68664410, cuotaServ: 721650, cuotaBien: 355672 },
+  { cat: 'J', tope: 78632948, cuotaServ: 874069, cuotaBien: 434895 },
+  { cat: 'K', tope: 94805682, cuotaServ: 1208890, cuotaBien: 525732 }
+];
+
+function calcularSemaforoMonotributo() {
+  const fact12 = Number(document.getElementById('mono-facturacion')?.value || 0);
+  const act = document.getElementById('mono-actividad')?.value || 'servicios';
+  const catActual = document.getElementById('mono-cat-actual')?.value || 'A';
+  const pctCompras = Math.min(95, Math.max(0, Number(document.getElementById('mono-pct-compras')?.value || 45)));
+  const out = document.getElementById('mono-resultado');
+  if (!out) return;
+
+  if (fact12 <= 0) {
+    out.innerHTML = 'Ingresá la facturación acumulada de los últimos 12 meses para calcular el semáforo de categoría y la comparativa Monotributo vs. Responsable Inscripto.';
+    return;
+  }
+
+  const infoActual = ESCALAS_MONOTRIBUTO_2026.find((e) => e.cat === catActual) || ESCALAS_MONOTRIBUTO_2026[0];
+  const topeMax = ESCALAS_MONOTRIBUTO_2026[ESCALAS_MONOTRIBUTO_2026.length - 1].tope;
+  const sugerida = ESCALAS_MONOTRIBUTO_2026.find((e) => fact12 <= e.tope) || null;
+
+  const pctCatActual = Math.round((fact12 / infoActual.tope) * 100);
+  const pctTopeMax = Math.round((fact12 / topeMax) * 100);
+  const cuotaMonoMes = sugerida ? (act === 'servicios' ? sugerida.cuotaServ : sugerida.cuotaBien) : 0;
+
+  // Estimación orientativa mensual como Responsable Inscripto
+  const factMes = fact12 / 12;
+  const netoVentaMes = factMes / 1.21;
+  const debitoIvaMes = factMes - netoVentaMes;
+  const creditoIvaMes = debitoIvaMes * (pctCompras / 100);
+  const saldoIvaMes = Math.max(0, debitoIvaMes - creditoIvaMes);
+  const autonomosMes = 95000;
+  const gananciasEstMes = Math.max(0, (netoVentaMes * (1 - pctCompras / 100) - autonomosMes) * 0.18);
+  const costoRiMes = saldoIvaMes + autonomosMes + gananciasEstMes;
+
+  let color = 'var(--green)', bg = 'rgba(16,185,129,0.1)', estadoTxt = '🟢 SEGURO — Dentro de la categoría';
+  if (!sugerida || pctTopeMax >= 90) {
+    color = 'var(--red)'; bg = 'rgba(239,68,68,0.12)';
+    estadoTxt = !sugerida ? '🔴 EXCLUIDO DEL MONOTRIBUTO — Supera tope Categoría K' : '🔴 ALERTA EXCLUSIÓN — Supera el 90% del tope máximo (Cat. K)';
+  } else if (pctCatActual >= 100) {
+    color = '#D97706'; bg = 'rgba(245,158,11,0.14)';
+    estadoTxt = `🟡 DEBE RECATEGORIZAR — Corresponde subir de Cat. ${catActual} a Cat. ${sugerida.cat}`;
+  } else if (pctCatActual >= 80) {
+    color = '#D97706'; bg = 'rgba(245,158,11,0.14)';
+    estadoTxt = `🟡 ALERTA 80%+ — Consumió ${pctCatActual}% del tope de Categoría ${catActual}`;
+  }
+
+  const fmt = (n) => Math.round(n).toLocaleString('es-AR');
+  out.style.background = bg;
+  out.style.borderColor = color;
+  out.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+      <strong style="color:${color}; font-size:14.5px;">${estadoTxt}</strong>
+      <button type="button" onclick="pedirEstrategiaMonoIA(${fact12}, '${act}', '${catActual}', '${sugerida ? sugerida.cat : 'RI'}')" style="background:var(--navy); color:#fff; border:none; border-radius:7px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer;">🤖 Pedir estrategia a FiscoIA →</button>
+    </div>
+    <div style="height:9px; background:rgba(148,163,184,0.25); border-radius:999px; overflow:hidden; margin-bottom:12px;">
+      <div style="height:100%; width:${Math.min(100, pctCatActual)}%; background:${color};"></div>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; font-size:12.5px; color:var(--text);">
+      <div style="background:var(--surface); padding:10px 12px; border-radius:8px; border:1px solid var(--border);">
+        <div style="color:var(--text-dim); font-size:11px;">Tope Cat. ${catActual} vs. Tope K</div>
+        <div><strong>${pctCatActual}%</strong> de Cat. ${catActual} ($ ${fmt(infoActual.tope)})</div>
+        <div style="color:var(--text-dim);"><strong>${pctTopeMax}%</strong> del tope máximo K ($ ${fmt(topeMax)})</div>
+      </div>
+      <div style="background:var(--surface); padding:10px 12px; border-radius:8px; border:1px solid var(--border);">
+        <div style="color:var(--text-dim); font-size:11px;">Monotributo (${sugerida ? 'Cat. ' + sugerida.cat : 'Excluido'})</div>
+        <div style="font-size:15px; font-weight:700; color:var(--green);">${sugerida ? '$ ' + fmt(cuotaMonoMes) + ' / mes' : 'No aplica (pasa a RI)'}</div>
+        <div style="color:var(--text-dim);">Cuota integrada referencial</div>
+      </div>
+      <div style="background:var(--surface); padding:10px 12px; border-radius:8px; border:1px solid var(--border);">
+        <div style="color:var(--text-dim); font-size:11px;">Estimación Responsable Inscripto</div>
+        <div style="font-size:15px; font-weight:700; color:#D97706;">~ $ ${fmt(costoRiMes)} / mes</div>
+        <div style="color:var(--text-dim);">IVA $ ${fmt(saldoIvaMes)} + Autón. + Gan. est.</div>
+      </div>
+    </div>
+    <div style="font-size:11px; color:var(--text-dim); margin-top:8px;">* Valores referenciales orientativos (verificar escalas actualizadas por IPC en ARCA antes de recategorizar).</div>`;
+}
+
+function pedirEstrategiaMonoIA(fact12, act, catActual, catSug) {
+  switchTab('chat');
+  sendChip(`Tengo un cliente Monotributista (${act === 'servicios' ? 'Servicios' : 'Venta de bienes'}) actualmente en Categoría ${catActual} con facturación acumulada de 12 meses de $ ${Math.round(fact12).toLocaleString('es-AR')} (categoría proyectada: ${catSug}). Dame recomendaciones concretas para planificar su recategorización o eventual traspaso ordenado a Responsable Inscripto (Régimen Puente / crédito fiscal).`);
+}
+
+// --- 5) EXPORTAR / IMPORTAR ESTUDIO COMPLETO (MULTI-PC / EQUIPO) ---
+function exportarEstudioCompleto() {
+  const backup = {
+    version: 'fiscoia-estudio-v1',
+    exportadoEn: new Date().toISOString(),
+    datos: {}
+  };
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (!k) continue;
+    // No exportamos credenciales sensibles ni sesiones de otro usuario
+    if (k === 'fiscoia_user' || k === 'labstudio_access_code' || k === 'fiscoia_key') continue;
+    if (k.toLowerCase().includes('fisco')) {
+      backup.datos[k] = localStorage.getItem(k);
+    }
+  }
+  backup.loteActual = fiscoBatchResults;
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `FiscoIA_Estudio_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+async function importarEstudioCompleto(e) {
+  const file = e.target && e.target.files && e.target.files[0];
+  if (!file) return;
+  try {
+    const data = JSON.parse(await file.text());
+    if (!data || !data.datos || typeof data.datos !== 'object') {
+      alert('El archivo no tiene un formato válido de respaldo FiscoIA.');
+      return;
+    }
+    let count = 0;
+    Object.entries(data.datos).forEach(([k, v]) => {
+      if (k === 'fiscoia_user' || k === 'labstudio_access_code') return;
+      if (typeof v === 'string') {
+        localStorage.setItem(k, v);
+        count++;
+      }
+    });
+    if (Array.isArray(data.loteActual) && data.loteActual.length) {
+      fiscoBatchResults = data.loteActual;
+      const rw = document.getElementById('batch-results-wrap');
+      if (rw) rw.style.display = 'block';
+      renderTablaLote();
+    }
+    if (typeof mostrarPanelClientes === 'function') mostrarPanelClientes();
+    poblarSelectClienteLote();
+    alert(`✅ Estudio importado correctamente (${count} bloques sincronizados). Recargá la página si querés refrescar todos los gráficos.`);
+  } catch (err) {
+    alert('❌ No se pudo importar el archivo: ' + err.message);
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(poblarSelectClienteLote, 400);
+});
+</script>
+
+<script src="tracker.js" defer></script>
     </body>
     </html>`;
 
@@ -2823,6 +3616,13 @@ function actualizarIndicadorCuenta(u) {
   const usadas = Number(u.usadasMesActual ?? 0);
   const limite = Number(u.limiteMensual ?? ((u.plan === 'trial' || u.plan === 'gratis') ? 50 : 1000));
   disp.textContent = `${planTxt} · ${usadas}/${limite}`;
+  const upBanner = document.getElementById('upsell-80-banner');
+  const upText = document.getElementById('upsell-80-text');
+  const pct = limite > 0 ? Math.round((usadas / limite) * 100) : 0;
+  if (upBanner && u.plan !== 'fundador' && u.plan !== 'admin' && pct >= 80 && usadas < limite) {
+    upText.innerHTML = `⚡ <strong>Cupo al ${pct}%:</strong> llevás ${usadas.toLocaleString('es-AR')} de ${limite.toLocaleString('es-AR')} consultas IA en este período. Podés sumar un pack extra antes del cierre de IVA.`;
+    upBanner.style.display = 'flex';
+  }
 }
 
 function toggleKeyVisibility() {

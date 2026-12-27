@@ -512,7 +512,7 @@
       <p>Paso a paso pensado para contadores, asistentes y estudios en Argentina que nunca usaron la herramienta. Sin tecnicismos, sin API keys y con ejercicios prácticos reales.</p>
       <div class="search-wrap">
         <span class="search-ico">🔎</span>
-        <input id="help-search" class="search-input" type="search" placeholder="Buscá en la guía: factura, clave, IVA, Drive, Mercado Pago, CUIT..." oninput="filtrarGuia(this.value)">
+        <input id="help-search" class="search-input" type="search" placeholder="Buscá en la guía: lote, ARCA, Monotributo, Xubio, clave, Drive, Multi-PC..." oninput="filtrarGuia(this.value)">
       </div>
       <div class="hero-ctas">
         <a href="#roadmap" class="btn btn-hero-green">🗺️ Empezar el Roadmap de 5 días</a>
@@ -542,7 +542,7 @@
           <span id="prog-pct">0%</span>
         </div>
         <div class="prog-track"><div id="prog-fill" class="prog-fill"></div></div>
-        <div id="prog-count" style="font-size:12px;color:var(--muted)">0 de 18 pasos completados</div>
+        <div id="prog-count" style="font-size:12px;color:var(--muted)">0 de 19 pasos completados</div>
         <button type="button" onclick="resetRoadmap()" style="margin-top:8px;background:none;border:none;color:var(--muted);font-size:11.5px;text-decoration:underline;cursor:pointer">Reiniciar checklist</button>
       </div>
     </aside>
@@ -634,7 +634,7 @@
           </div>
           <ul class="task-list">
             <li class="task-item"><label><input type="checkbox" data-task="d1_1"><span><strong>Ingresá con Google y guardá tu clave personal</strong><span class="task-meta">Revisá tu Gmail: guardá el mail de bienvenida con tu clave <code>FIA-...</code> como favorito.</span></span></label></li>
-            <li class="task-item"><label><input type="checkbox" data-task="d1_2"><span><strong>Hacé tu primera consulta técnica en la pestaña Chat IA</strong><span class="task-meta">Probá copiar cualquiera de los prompts de la Sección 5 (ej. recategorización de Monotributo o RG 830).</span></span></label></li>
+            <li class="task-item"><label><input type="checkbox" data-task="d1_2"><span><strong>Tocá "✨ Probar con factura de ejemplo" o una Acción en 1 clic</strong><span class="task-meta">En el mensaje de bienvenida de <strong>Chat IA</strong> podés probar una Factura A completa en 1 clic (sin buscar un PDF) o redactar un WhatsApp de saldo IVA.</span></span></label></li>
             <li class="task-item"><label><input type="checkbox" data-task="d1_3"><span><strong>Subí una factura real (PDF o foto) en el Chat IA</strong><span class="task-meta">Tocá el clip 📎, elegí una factura A, B o C y pedile: "Extraé CUIT, neto, IVA, percepciones y verificá consistencia".</span></span></label></li>
             <li class="task-item"><label><input type="checkbox" data-task="d1_4"><span><strong>Comprobá el lector QR / CAE y el contador de consultas</strong><span class="task-meta">Verificá que arriba a la derecha tu contador pasó a <code>2/50</code> y que el enlace oficial de ARCA coincide con la factura.</span></span></label></li>
           </ul>
@@ -668,7 +668,8 @@
           </div>
           <ul class="task-list">
             <li class="task-item"><label><input type="checkbox" data-task="d3_1"><span><strong>Explorá la pestaña Archivos y probá un Excel o plantilla</strong><span class="task-meta">Podés descargar <a href="FiscoIA-Plantilla-Movimientos.xlsx" download>FiscoIA-Plantilla-Movimientos.xlsx</a> y cargarla para ver el formato exacto de movimientos.</span></span></label></li>
-            <li class="task-item"><label><input type="checkbox" data-task="d3_2"><span><strong>Exportá en los 3 formatos profesionales</strong><span class="task-meta">Probá <strong>Exportar a Excel (3 hojas)</strong>, <strong>Exportar TXT pipe-delimited</strong> y <strong>Exportar para ARCA</strong>.</span></span></label></li>
+            <li class="task-item"><label><input type="checkbox" data-task="d3_2"><span><strong>Probá la Carga por Lote (hasta 50 facturas) + Puentes contables</strong><span class="task-meta">En <strong>Archivos → Carga por Lote</strong> arrastrá varios PDFs/fotos juntos y descargá 1 solo archivo listo para <strong>Excel</strong>, <strong>Libro IVA Digital</strong>, <strong>Xubio/Colppy</strong> o <strong>Tango</strong>.</span></span></label></li>
+            <li class="task-item"><label><input type="checkbox" data-task="d3_4"><span><strong>Hacé tu primer Cruce con "Mis Comprobantes" de ARCA</strong><span class="task-meta">En <strong>Archivos</strong> subí el CSV/Excel bajado de ARCA: FiscoIA cruza sin gastar consultas IA y marca faltantes, sobrantes, duplicados y diferencias de IVA.</span></span></label></li>
             <li class="task-item"><label><input type="checkbox" data-task="d3_3"><span><strong>Revisá la pestaña Gráficos (IVA dinámico y tendencias)</strong><span class="task-meta">Visualizá cómo se suman débito/crédito fiscal y probá <strong>Comparación Período vs Período</strong> para detectar desvíos ≥15%.</span></span></label></li>
           </ul>
         </div>
@@ -683,7 +684,7 @@
             <span class="level-time">⏱️ 15 minutos</span>
           </div>
           <ul class="task-list">
-            <li class="task-item"><label><input type="checkbox" data-task="d4_1"><span><strong>Configurá tu terminación de CUIT en Vencimientos ARCA</strong><span class="task-meta">El calendario calcula automáticamente días restantes y colorea en rojo (≤7 días), ámbar (8–15 días) y verde (vigente).</span></span></label></li>
+            <li class="task-item"><label><input type="checkbox" data-task="d4_1"><span><strong>Configurá tu CUIT y probá el Semáforo de Monotributo en Vencimientos ARCA</strong><span class="task-meta">Activá el calendario por terminación de CUIT y abajo cargá la facturación de 12 meses de un cliente para ver su % de tope, riesgo de exclusión y comparativa Monotributo vs. RI.</span></span></label></li>
             <li class="task-item"><label><input type="checkbox" data-task="d4_2"><span><strong>Usá el Convertidor de Moneda en la pestaña Cotizaciones</strong><span class="task-meta">Convertí una factura en USD, EUR, BRL, UYU o CLP a pesos con cotizaciones en tiempo real (Oficial, Blue, MEP, CCL).</span></span></label></li>
             <li class="task-item"><label><input type="checkbox" data-task="d4_3"><span><strong>Consultá la tabla de Ingresos Brutos por Provincia (2026)</strong><span class="task-meta">Al final de <strong>Cotizaciones</strong> tenés las alícuotas referenciales de las 24 provincias + CABA (ATER, ARBA, AGIP, etc.).</span></span></label></li>
           </ul>
@@ -700,7 +701,7 @@
           </div>
           <ul class="task-list">
             <li class="task-item"><label><input type="checkbox" data-task="d5_1"><span><strong>Conectá tu propia hoja de Google Sheets (opcional)</strong><span class="task-meta">En <strong>Clientes → Conectá tu propia hoja de Google Sheets</strong>, autorizá tu Drive para guardar análisis y actividad en tu cuenta personal.</span></span></label></li>
-            <li class="task-item"><label><input type="checkbox" data-task="d5_2"><span><strong>Guardá un respaldo local de tu cartera</strong><span class="task-meta">Desde <strong>Clientes</strong> exportá tu respaldo periódicamente para poder restaurar todo si cambiás de computadora.</span></span></label></li>
+            <li class="task-item"><label><input type="checkbox" data-task="d5_2"><span><strong>Probá "Exportar / Importar Estudio (.json)" para Multi-PC o asistentes</strong><span class="task-meta">Al pie de <strong>Clientes</strong> podés bajar toda tu cartera e historial en 1 archivo y abrirlo en otra compu en segundos.</span></span></label></li>
             <li class="task-item"><label><input type="checkbox" data-task="d5_3"><span><strong>Revisá tu Digesto Semanal de los lunes</strong><span class="task-meta">Cada lunes a las 8 AM recibís en tu Gmail un resumen con los cambios normativos detectados en las 27 jurisdicciones.</span></span></label></li>
             <li class="task-item"><label><input type="checkbox" data-task="d5_4"><span><strong>Activá el Plan Estudio Mensual antes del día 6</strong><span class="task-meta">Abonando por Mercado Pago con tu mismo email de Google pasás automáticamente a 30 días y 1.000 consultas/mes conservando tu misma clave.</span></span></label></li>
           </ul>
@@ -719,20 +720,20 @@
             <h3>Tu escritorio principal</h3>
             <ul>
               <li>Chat técnico entrenado en normativa argentina (ARCA, IVA, Ganancias, Monotributo, IIBB, Convenio Multilateral).</li>
-              <li>Adjuntá facturas en <strong>PDF, JPG, PNG o Excel</strong> con el botón de clip.</li>
-              <li>Lectura automática de <strong>QR/CAE oficial</strong> con link de verificación en ARCA.</li>
+              <li><strong>✨ Factura de ejemplo en 1 clic</strong> + 4 botones rápidos (WhatsApp saldo IVA, IIBB/Convenio, Monotributo vs. RI y borrador de descargo ARCA/ATER).</li>
+              <li>Adjuntá facturas en <strong>PDF, JPG, PNG o Excel</strong> con lectura automática de <strong>QR/CAE oficial</strong>.</li>
               <li>Selector de cliente para guardar cada análisis directamente en su ficha.</li>
             </ul>
           </article>
 
           <article class="tab-guide-card">
             <span class="tab-pill">2 · Archivos</span>
-            <h3>Carga masiva y exportaciones</h3>
+            <h3>Carga por Lote, Cruce ARCA y Puentes</h3>
             <ul>
-              <li>Lista de todos los comprobantes y planillas cargados en tu sesión.</li>
-              <li>Botón <strong>Exportar a Excel (3 hojas)</strong>: resumen ejecutivo, detalle y base de cálculo.</li>
-              <li>Botón <strong>Exportar TXT pipe-delimited</strong> y <strong>Exportar para ARCA</strong> (Libro IVA Digital).</li>
-              <li>Compatible con <a href="FiscoIA-Plantilla-Movimientos.xlsx" download>Plantilla de Movimientos Excel</a>.</li>
+              <li><strong>📦 Carga por Lote (hasta 50 facturas):</strong> arrastrá decenas de PDFs/fotos juntos y procesalos en cola automática con barra de progreso.</li>
+              <li><strong>🔗 Exportación puente en 1 clic:</strong> Excel (<code>.xlsx</code>), <strong>Libro IVA Digital (ARCA)</strong>, <strong>Xubio / Colppy</strong> y <strong>Tango</strong>.</li>
+              <li><strong>🔍 Cruce "Mis Comprobantes" de ARCA:</strong> subí el CSV/Excel de ARCA y detectá faltantes, sobrantes, duplicados y diferencias de IVA sin gastar consultas IA (+ botón <em>Auditar con IA</em>).</li>
+              <li>Compatible con <a href="FiscoIA-Plantilla-Movimientos.xlsx" download>Plantilla de Movimientos Excel</a> y Excel 3 hojas.</li>
             </ul>
           </article>
 
@@ -748,11 +749,11 @@
 
           <article class="tab-guide-card">
             <span class="tab-pill">4 · Vencimientos ARCA</span>
-            <h3>Calendario inteligente con semáforo</h3>
+            <h3>Calendario + Semáforo Monotributo</h3>
             <ul>
-              <li>Se actualiza dinámicamente según el mes actual y la <strong>terminación de CUIT</strong>.</li>
-              <li>Cubre IVA, Ganancias, Monotributo, Autónomos, IIBB, Cargas Sociales y más.</li>
-              <li>Semáforo visual: 🔴 Vencido / Urgente (≤7 días) · 🟡 Próximo (8–15 días) · 🟢 Vigente.</li>
+              <li>Se actualiza dinámicamente según el mes actual y la <strong>terminación de CUIT</strong> (IVA, Ganancias, Monotributo, Autónomos, IIBB, Cargas Sociales).</li>
+              <li>Semáforo de vencimientos: 🔴 Vencido/Urgente (≤7d) · 🟡 Próximo (8–15d) · 🟢 Vigente.</li>
+              <li><strong>🚦 Semáforo de Monotributo:</strong> calcula el % consumido de la categoría actual y tope K, alerta recategorización/exclusión y compara el costo estimado <strong>Monotributo vs. Responsable Inscripto</strong>.</li>
             </ul>
           </article>
 
@@ -768,11 +769,12 @@
 
           <article class="tab-guide-card">
             <span class="tab-pill">6 · Clientes</span>
-            <h3>CRM de cartera y Google Sheets</h3>
+            <h3>CRM, Google Sheets y Multi-PC</h3>
             <ul>
               <li>Alta y gestión de clientes con CUIT, teléfono, email, categoría y puntaje de salud.</li>
               <li>Detalle individual, <strong>Exportar Excel</strong>, <strong>Exportar PDF</strong> y <strong>Reporte Consolidado</strong>.</li>
-              <li>Conexión opcional a tu propia <strong>Google Sheet</strong> y respaldos locales.</li>
+              <li><strong>☁️ Trabajo en equipo / Multi-PC:</strong> botones <em>Exportar Estudio (.json)</em> e <em>Importar Estudio</em> para llevar toda tu cartera a otra compu o compartir con un asistente.</li>
+              <li>Conexión opcional en 1 clic a tu propia <strong>Google Sheet</strong>.</li>
             </ul>
           </article>
         </div>
@@ -888,9 +890,9 @@
                 <td>Los 30 días nuevos se <strong>suman a tu fecha vigente</strong> (no perdés días)</td>
               </tr>
               <tr>
-                <td><strong>Avisos por email</strong></td>
-                <td>Recordatorio el día 5 + aviso el día 6</td>
-                <td>Recordatorios faltando 3 días y 1 día + aviso de corte el día 31</td>
+                <td><strong>Avisos y alerta 80%</strong></td>
+                <td>Recordatorio el día 5 + aviso el día 6 + aviso en pantalla al 80% (40/50)</td>
+                <td>Recordatorios a 3 días y 1 día, aviso de corte el día 31 + <strong>alerta automática al 80% (800/1.000)</strong> para ampliar cupo antes del cierre de IVA</td>
               </tr>
             </tbody>
           </table>
@@ -945,9 +947,9 @@
           </details>
 
           <details class="faq">
-            <summary>Quiero usar FiscoIA en otra computadora sin perder mi cartera de clientes</summary>
+            <summary>Quiero usar FiscoIA en otra computadora o con un asistente sin perder mi cartera</summary>
             <div class="faq-body">
-              Entrá a la pestaña <strong>Clientes</strong> en tu PC actual, descargá el respaldo local (o conectá tu hoja de Google Sheets) e importalo en la nueva PC después de iniciar sesión con el mismo Gmail y tu clave <code>FIA-...</code>.
+              Al pie de la pestaña <strong>Clientes</strong> tocá <strong>📤 Exportar Estudio (.json)</strong>. Eso baja en 1 archivo toda tu cartera, análisis y lote actual (sin incluir tu clave ni sesión). En la otra PC, entrá con tu cuenta y tocá <strong>📥 Importar Estudio</strong> para restaurar todo al instante.
             </div>
           </details>
 
