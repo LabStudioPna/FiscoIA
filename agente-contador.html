@@ -7897,24 +7897,29 @@ async function revalidarUsuario(esBotonManual = false) {
   try { usuario = JSON.parse(guardado); } catch (e) { return; }
   if (!usuario || !usuario.email) return;
 
+  const codigoGuardado = String(usuario.codigoAcceso || localStorage.getItem('labstudio_access_code') || '').trim().toUpperCase();
+  if (codigoGuardado && !usuario.codigoAcceso) {
+    usuario.codigoAcceso = codigoGuardado;
+  }
+
   aplicarHabilitacion(usuario);
 
-  const consulta = await consultarHabilitacion(usuario.email, usuario.codigoAcceso || '');
+  const consulta = await consultarHabilitacion(usuario.email, codigoGuardado);
 
   if (consulta.ok) {
     const fresco = {
       ...usuario,
       ...consulta.datos,
-      codigoAcceso: usuario.codigoAcceso || consulta.datos.codigoAcceso || '',
+      codigoAcceso: codigoGuardado || consulta.datos.codigoAcceso || '',
       verificadoEn: new Date().toISOString()
     };
     localStorage.setItem('fiscoia_user', JSON.stringify(fresco));
+    if (fresco.codigoAcceso) localStorage.setItem('labstudio_access_code', fresco.codigoAcceso);
     aplicarHabilitacion(fresco);
     if (fresco.acceso && fresco.codigoAcceso) {
       USER_API_KEY = fresco.codigoAcceso;
-      if (esBotonManual) {
-        document.getElementById('onboarding').style.display = 'none';
-      }
+      const ob = document.getElementById('onboarding');
+      if (ob) ob.style.display = 'none';
     }
     return;
   }
