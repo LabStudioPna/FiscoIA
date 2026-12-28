@@ -113,8 +113,9 @@
   // =========================================================================
   const style = document.createElement('style');
   style.textContent = `
+    #preTrialChatbot{display:none!important;visibility:hidden!important;pointer-events:none!important}
     #fia-bot-launcher{
-      position:fixed;right:20px;bottom:22px;z-index:9990;
+      position:fixed;right:20px;bottom:22px;z-index:10050;
       display:inline-flex;align-items:center;gap:9px;
       padding:11px 16px;border-radius:999px;cursor:pointer;
       background:linear-gradient(135deg,#10B981,#059669);
@@ -129,7 +130,7 @@
       box-shadow:0 0 0 3px rgba(3,21,14,.22);
     }
     #fia-bot-panel{
-      position:fixed;right:20px;bottom:80px;z-index:9995;
+      position:fixed;right:20px;bottom:80px;z-index:10060;
       width:376px;max-width:calc(100vw - 24px);height:520px;max-height:calc(100dvh - 110px);
       background:rgba(10,16,29,.97);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
       border:1px solid rgba(52,211,153,.32);border-radius:20px;
@@ -207,7 +208,7 @@
     }
     /* PWA MODAL */
     #fia-pwa-modal{
-      position:fixed;inset:0;z-index:10020;display:grid;place-items:center;padding:16px;
+      position:fixed;inset:0;z-index:10080;display:grid;place-items:center;padding:16px;
       opacity:0;visibility:hidden;transition:opacity .2s ease,visibility .2s;
     }
     #fia-pwa-modal.open{opacity:1;visibility:visible}
