@@ -1,0 +1,94 @@
+name: FiscoIA QA Robot Navegador (Playwright)
+
+on:
+  schedule:
+    # Corre automaticamente todos los dias a las 08:30 hora Argentina (11:30 UTC)
+    - cron: '30 11 * * *'
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  qa-navegador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Instalar Playwright + Chromium
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install chromium
+
+      - name: Ejecutar pruebas reales de navegador (PC + Celular)
+        run: |
+          cat << 'EOF' > qa_fiscoia.mjs
+          import { chromium } from 'playwright';
+
+          const URL_BASE = 'https://fiscoia.com.ar';
+          const errores = [];
+
+          async function probarVista(nombre, viewport) {
+            const browser = await chromium.launch();
+            const context = await browser.newContext({ viewport });
+            const page = await context.newPage();
+
+            const jsErrors = [];
+            page.on('pageerror', err => jsErrors.push(err.message));
+
+            // 1. Landing principal
+            const resp = await page.goto(URL_BASE + '/', { waitUntil: 'networkidle', timeout: 30000 });
+            if (!resp || resp.status() !== 200) {
+              errores.push(`[${nombre}] Landing devolvio HTTP ${resp?.status()}`);
+            }
+
+            const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+            if (overflow > 4) {
+              errores.push(`[${nombre}] Desborde horizontal detectado en landing: ${overflow}px`);
+            }
+
+            const textoLanding = await page.evaluate(() => document.body.innerText);
+            if (!/USD\s*60/i.test(textoLanding)) {
+              errores.push(`[${nombre}] No aparece el precio USD 60 en la landing`);
+            }
+            if (/USD\s*80/i.test(textoLanding)) {
+              errores.push(`[${nombre}] Aparecio precio viejo USD 80 en la landing`);
+            }
+
+            // 2. Probar Boton Flotante Soluciones 24/7
+            const btnBot = page.locator('#fia-bot-fab, button:has-text("Soluciones 24/7")').first();
+            if (await btnBot.isVisible()) {
+              await btnBot.click();
+              await page.waitForTimeout(500);
+            } else {
+              errores.push(`[${nombre}] Boton flotante Soluciones 24/7 no visible`);
+            }
+
+            // 3. App Agente Contador
+            const respApp = await page.goto(URL_BASE + '/agente-contador.html', { waitUntil: 'networkidle', timeout: 30000 });
+            if (!respApp || respApp.status() !== 200) {
+              errores.push(`[${nombre}] agente-contador.html devolvio HTTP ${respApp?.status()}`);
+            }
+
+            const appOverflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+            if (appOverflow > 4) {
+              errores.push(`[${nombre}] Desborde horizontal en agente-contador.html: ${appOverflow}px`);
+            }
+
+            if (jsErrors.length > 0) {
+              errores.push(`[${nombre}] Errores JS en consola: ${jsErrors.join(' | ')}`);
+            }
+
+            console.log(`✅ Vista ${nombre} verificada (overflow landing=${overflow}px, app=${appOverflow}px, jsErrors=${jsErrors.length})`);
+            await browser.close();
+          }
+
+          await probarVista('Desktop-1440', { width: 1440, height: 900 });
+          await probarVista('Mobile-390', { width: 390, height: 844 });
+
+          if (errores.length > 0) {
+            console.error('❌ FALLAS DETECTADAS:\n' + errores.map(e => ' - ' + e).join('\n'));
+            process.exit(1);
+          }
+          console.log('🎉 TODAS LAS PRUEBAS DE NAVEGADOR PASARON 100%');
+          EOF
+          node qa_fiscoia.mjs
