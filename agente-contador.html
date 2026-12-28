@@ -6,7 +6,7 @@
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' blob: https://vps-6064485-x.dattaweb.com https://accounts.google.com https://sheets.googleapis.com https://www.googleapis.com https://api.argentinadatos.com https://dolarapi.com https://open.er-api.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; frame-src 'self' https://accounts.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; base-uri 'self'; object-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' https: blob:; connect-src 'self' blob: https://vps-6064485-x.dattaweb.com https://accounts.google.com https://sheets.googleapis.com https://www.googleapis.com https://api.argentinadatos.com https://dolarapi.com https://open.er-api.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; frame-src 'self' https://accounts.google.com https://www.youtube.com https://www.youtube-nocookie.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; base-uri 'self'; object-src 'none'; manifest-src 'self'">
 <title>FiscoIA — Agente Contable Inteligente</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -158,18 +158,19 @@ function leerExcelYActualizarGraficos(file) {
 
   :root {
     --bg: #FFFFFF;
-    --surface: #F8F9FA;
-    --surface2: #F0F1F3;
-    --border: #E5E7EB;
-    --green: #10B981;
-    --green-dim: rgba(16,185,129,0.12);
-    --teal: #059669;
-    --teal-dim: rgba(5,150,105,0.12);
+    --surface: #F8FAFC;
+    --surface2: #EEF2F6;
+    --border: #CBD5E1;
+    --border-strong: #64748B;
+    --green: #059669;
+    --green-dim: rgba(5,150,105,0.14);
+    --teal: #047857;
+    --teal-dim: rgba(4,120,87,0.14);
     --red: #DC2626;
     --red-dim: rgba(220,38,38,0.12);
-    --blue: #2563EB;
-    --text: #1F2937;
-    --text-dim: #6B7280;
+    --blue: #1D4ED8;
+    --text: #0F172A;
+    --text-dim: #334155;
     --mono: 'IBM Plex Mono', monospace;
     --sans: 'Inter', sans-serif;
     --serif: 'Playfair Display', Georgia, serif;
@@ -180,16 +181,17 @@ function leerExcelYActualizarGraficos(file) {
     --bg: #0A101C;
     --surface: #111A2A;
     --surface2: #182338;
-    --border: #1F2C40;
+    --border: #385074;
+    --border-strong: #6482AD;
     --green: #10B981;
-    --green-dim: rgba(16,185,129,0.15);
+    --green-dim: rgba(16,185,129,0.18);
     --teal: #34D399;
-    --teal-dim: rgba(52,211,153,0.15);
+    --teal-dim: rgba(52,211,153,0.18);
     --red: #F87171;
-    --red-dim: rgba(248,113,113,0.15);
+    --red-dim: rgba(248,113,113,0.18);
     --blue: #60A5FA;
-    --text: #EAF0F8;
-    --text-dim: #93A2B8;
+    --text: #F8FAFC;
+    --text-dim: #CBD5E1;
   }
 
   #theme-toggle {
@@ -1469,14 +1471,83 @@ function leerExcelYActualizarGraficos(file) {
   }
 
 
-  /* Pulido identidad 2.0 */
-  .analysis-card, .chart-card, .venc-item, .cotiz-card, .file-item, .onboarding-card { box-shadow: 0 2px 6px rgba(27,58,107,.05), 0 12px 28px rgba(27,58,107,.07); }
-  [data-theme="dark"] .analysis-card, [data-theme="dark"] .chart-card, [data-theme="dark"] .venc-item, [data-theme="dark"] .cotiz-card, [data-theme="dark"] .file-item, [data-theme="dark"] .onboarding-card { box-shadow: 0 2px 6px rgba(0,0,0,.3), 0 12px 28px rgba(0,0,0,.35); }
-  .tab.active { font-weight: 600; }
-  .onboarding-title { color: var(--navy); }
-  [data-theme="dark"] .onboarding-title { color: #E5E7EB; }
-  .logo-text { color: var(--navy); }
-  [data-theme="dark"] .logo-text { color: #E5E7EB; }
+  /* Pulido identidad 2.0 + Legibilidad y Bordes Remarcados (v2.10, 100% responsive-safe) */
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  .analysis-card, .chart-card, .venc-item, .cotiz-card, .file-item, .onboarding-card {
+    border: 1.5px solid var(--border);
+    box-shadow: 0 2px 6px rgba(27,58,107,.06), 0 12px 28px rgba(27,58,107,.08);
+  }
+  [data-theme="dark"] .analysis-card, [data-theme="dark"] .chart-card, [data-theme="dark"] .venc-item, [data-theme="dark"] .cotiz-card, [data-theme="dark"] .file-item, [data-theme="dark"] .onboarding-card {
+    border: 1.5px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,.35), 0 12px 28px rgba(0,0,0,.4);
+  }
+  /* Bordes bien marcados y texto nítido en todos los botones y controles */
+  button:not(.key-toggle):not(#fia-bot-launcher):not(.fia-close-btn):not(.tab),
+  .btn, .enter-btn, .key-indicator, #theme-toggle, .feature-pill, .input-attach, .send-btn {
+    border: 1.5px solid var(--border-strong);
+    font-weight: 600;
+  }
+  .enter-btn {
+    border-color: #047857;
+    box-shadow: 0 2px 8px rgba(5,150,105,0.28);
+  }
+  [data-theme="dark"] .enter-btn {
+    border-color: #34D399;
+    box-shadow: 0 2px 10px rgba(16,185,129,0.32);
+  }
+  button:not(.key-toggle):not(#fia-bot-launcher):not(.fia-close-btn):not(.tab):hover,
+  .key-indicator:hover, #theme-toggle:hover {
+    border-color: var(--green);
+    box-shadow: 0 0 0 2px var(--green-dim);
+  }
+  .tab {
+    border: 1.5px solid var(--border);
+    font-weight: 600;
+    color: var(--text-dim);
+  }
+  .tab:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .tab.active {
+    border: 1.5px solid var(--green);
+    font-weight: 700;
+    color: var(--text);
+    box-shadow: 0 0 0 2px var(--green-dim);
+  }
+  .key-input, textarea.chat-input, input[type="text"], input[type="email"], input[type="number"], input[type="date"], select {
+    border: 1.5px solid var(--border-strong);
+    color: var(--text);
+    font-weight: 500;
+  }
+  .key-input:focus, textarea.chat-input:focus, input:focus, select:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 2px var(--green-dim);
+  }
+  .onboarding-sub, .key-label, .key-hint, .privacy-note, .logo-sub, .venc-sub, .msg-bubble, .section-title {
+    font-weight: 500;
+  }
+  .msg-bubble button:not([style*="background:var(--green)"]):not([style*="background: var(--green)"]),
+  .chip, .quick-chip {
+    border: 1.5px solid var(--border-strong) !important;
+    font-weight: 600 !important;
+  }
+  .onboarding-title { color: var(--navy); font-weight: 700; }
+  [data-theme="dark"] .onboarding-title { color: #F8FAFC; }
+  .logo-text { color: var(--navy); font-weight: 700; }
+  [data-theme="dark"] .logo-text { color: #F8FAFC; }
+  @media (max-width: 480px) {
+    #btn-header-pagar-mp {
+      font-size: 10px !important;
+      padding: 5px 8px !important;
+      gap: 4px !important;
+    }
+    .header-right { gap: 5px !important; }
+  }
 </style>
 </head>
 <body>
@@ -1499,6 +1570,12 @@ function leerExcelYActualizarGraficos(file) {
       <div class="feature-pill">🧮 IVA · Ganancias · IIBB</div>
       <div class="feature-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" style="vertical-align:-3px;margin-right:4px;flex-shrink:0"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Gráficos y reportes</div>
       <div class="feature-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" style="vertical-align:-3px;margin-right:4px;flex-shrink:0"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Vencimientos ARCA</div>
+    </div>
+
+    <div style="margin-bottom:18px; text-align:center;">
+      <button type="button" id="btn-onboarding-videos" onclick="window.FiscoVideos && window.FiscoVideos.open(0)" style="width:100%; background:var(--surface2); color:var(--text); border-radius:10px; padding:10px 14px; font-size:13px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:7px; font-family:var(--sans);">
+        🎬 ¿Primera vez? Ver tutoriales rápidos (10 seg)
+      </button>
     </div>
 
     <div id="google-login-section">
@@ -1583,6 +1660,7 @@ function leerExcelYActualizarGraficos(file) {
     <div class="status-dot"></div>
     <span class="status-text">Agente activo</span>
     <button id="theme-toggle" onclick="toggleTheme()" title="Cambiar tema claro/oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" style="vertical-align:-3px"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+    <button type="button" id="btn-header-videos" onclick="window.FiscoVideos && window.FiscoVideos.open(0)" title="Ver videos tutoriales rápidos (10s)" style="background:var(--surface2); color:var(--text); border-radius:8px; padding:6px 10px; font-size:12px; cursor:pointer; display:inline-flex; align-items:center; gap:5px; white-space:nowrap; font-family:var(--sans);">🎬<span class="vid-label"> Videos</span></button>
     <div class="key-indicator" onclick="changeKey()" title="Cuenta, clave personal y cupo mensual">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" style="vertical-align:-3px"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg><span id="key-display">Cuenta FiscoIA</span>
     </div>
@@ -8366,5 +8444,6 @@ window.iniciarPagoInteligenteMP = async function(ev, triggerBtn) {
 </script>
 <script src="carpetas-clientes.js" defer></script>
 <script src="bot-widget.js" defer></script>
+<script src="videos-tutoriales.js" defer></script>
 </body>
 </html>
