@@ -17,7 +17,7 @@ jobs:
         run: |
           npm init -y
           npm install --no-save playwright
-          npx playwright install chromium
+          npx playwright install --with-deps chromium
 
       - name: Ejecutar pruebas reales de navegador (PC + Celular)
         run: |
@@ -54,13 +54,14 @@ jobs:
               errores.push(`[${nombre}] Aparecio precio viejo USD 80 en la landing`);
             }
 
-            // 2. Probar Boton Flotante Soluciones 24/7
-            const btnBot = page.locator('#fia-bot-fab, button:has-text("Soluciones 24/7")').first();
+            // 2. Probar Boton Flotante Asistente / Soluciones 24/7
+            const btnBot = page.locator('#fia-bot-launcher').first();
+            await btnBot.waitFor({ state: 'visible', timeout: 8000 });
             if (await btnBot.isVisible()) {
               await btnBot.click();
               await page.waitForTimeout(500);
             } else {
-              errores.push(`[${nombre}] Boton flotante Soluciones 24/7 no visible`);
+              errores.push(`[${nombre}] Boton flotante #fia-bot-launcher no visible`);
             }
 
             // 3. App Agente Contador
