@@ -16,7 +16,7 @@
       tab: '1. Entrar con Google',
       badge: 'Video 1 · 9 seg',
       titulo: 'Cómo iniciar sesión en 10 segundos',
-      url: '', // <-- PEGÁ ACÁ el link de YouTube Shorts, MP4 (./videos/video1.mp4) o Reel
+      url: '', url: './videos/video1.mp4',// <-- PEGÁ ACÁ el link de YouTube Shorts, MP4 (./videos/video1.mp4) o Reel
       pasos: [
         'Entrás a fiscoia.com.ar y tocás "Probar gratis" o "Agente".',
         'Hacés clic en "Continuar con Google" con tu Gmail habitual.',
@@ -28,7 +28,7 @@
       tab: '2. Subir facturas',
       badge: 'Video 2 · 9 seg',
       titulo: 'Subir hasta 50 facturas PDF o fotos juntas',
-      url: '', // <-- PEGÁ ACÁ el link del Video 2
+      url: '', url: './videos/video2.mp4',
       pasos: [
         'En el Chat tocás el clip 📎 (o entrás a la pestaña "Archivos" para lote de hasta 50 PDFs/fotos).',
         'FiscoIA lee automáticamente Neto, IVA, Percepciones, Retenciones, CUIT y código QR de ARCA.',
@@ -40,7 +40,7 @@
       tab: '3. Carpetas y Excel',
       badge: 'Video 3 · 9 seg',
       titulo: 'Carpetas mensuales y exportación en 1 clic',
-      url: '', // <-- PEGÁ ACÁ el link del Video 3
+      url: '', /url: './videos/video3.mp4',
       pasos: [
         'Elegís el cliente en "📁 Sumar a carpeta" (o en la pestaña Carpetas).',
         'Cada comprobante se acumula por cliente y mes (YYYY-MM) sin duplicados.',
