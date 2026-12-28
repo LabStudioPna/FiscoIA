@@ -1586,6 +1586,7 @@ function leerExcelYActualizarGraficos(file) {
     <div class="key-indicator" onclick="changeKey()" title="Cuenta, clave personal y cupo mensual">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" style="vertical-align:-3px"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg><span id="key-display">Cuenta FiscoIA</span>
     </div>
+    <button type="button" id="btn-header-pagar-mp" onclick="return window.iniciarPagoInteligenteMP(event, this)" title="Contratar o renovar Plan Estudio (USD 60 en pesos al cambio oficial de hoy)" style="background:linear-gradient(135deg,#009ee3,#0077b6); color:#fff; border:none; border-radius:8px; padding:7px 12px; font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px; white-space:nowrap; font-family:var(--sans); box-shadow:0 4px 12px rgba(0,158,227,0.28);">💳 Plan Estudio / Renovar</button>
   </div>
 </header>  
 
@@ -3202,8 +3203,6 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 
 <script src="tracker.js" defer></script>
-    <script src="carpetas-clientes.js" defer></script>
-<script src="bot-widget.js" defer></script>
 </body>
     </html>`;
 
@@ -8282,5 +8281,85 @@ if (document.readyState === 'loading') {
   deduplicarClientes();
 }
 </script>
+
+<script>
+// CHECKOUT INTELIGENTE MERCADO PAGO (Workflow 11: USD 60 en ARS al cambio oficial del día)
+window.iniciarPagoInteligenteMP = async function(ev, triggerBtn) {
+  if (ev && ev.preventDefault) ev.preventDefault();
+  const btn = triggerBtn || document.getElementById('mp-pay-link') || document.getElementById('btn-header-pagar-mp');
+  const origHtml = btn ? btn.innerHTML : '';
+  const sesion = (typeof obtenerSesionFiscoIA === 'function') ? obtenerSesionFiscoIA() : null;
+  let user = sesion;
+  if (!user) {
+    try { user = JSON.parse(localStorage.getItem('fiscoia_user') || 'null'); } catch (_) {}
+  }
+  const email = (user && user.email ? String(user.email).trim().toLowerCase() : '');
+  const nombre = (user && user.nombre ? String(user.nombre).trim() : 'Estudio Contable');
+  if (!email) {
+    alert('Primero iniciá sesión con Google para vincular el pago a tu cuenta de FiscoIA.');
+    return false;
+  }
+  if (btn) {
+    btn.style.pointerEvents = 'none';
+    btn.style.opacity = '0.78';
+    btn.textContent = '⏳ Calculando USD 60 hoy...';
+  }
+  try {
+    const resp = await fetch('https://vps-6064485-x.dattaweb.com/webhook/fiscoia-crear-pago', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, nombre })
+    });
+    const data = await resp.json().catch(() => ({}));
+    if (resp.ok && data && data.ok && data.init_point) {
+      if (btn) btn.textContent = `✓ Abriendo MP ($${Number(data.monto_ars || 0).toLocaleString('es-AR')} ARS)...`;
+      window.open(data.init_point, '_blank', 'noopener');
+      return false;
+    }
+    const msg = (data && data.error) || 'Pago automático temporalmente en configuración.';
+    if (confirm(msg + '\n\n¿Querés abrir WhatsApp para recibir tu link de pago al instante?')) {
+      window.open('https://wa.me/5493435344597?text=' + encodeURIComponent('Hola! Quiero activar el Plan Estudio de FiscoIA (USD 60 en ARS al cambio de hoy) para mi cuenta ' + email), '_blank', 'noopener');
+    }
+  } catch (_) {
+    if (confirm('No pudimos conectar con Mercado Pago en este instante.\n\n¿Querés escribirnos por WhatsApp para recibir tu link de pago al momento?')) {
+      window.open('https://wa.me/5493435344597?text=' + encodeURIComponent('Hola! Quiero activar el Plan Estudio de FiscoIA para ' + email), '_blank', 'noopener');
+    }
+  } finally {
+    if (btn) {
+      setTimeout(() => {
+        btn.style.pointerEvents = '';
+        btn.style.opacity = '';
+        btn.innerHTML = origHtml;
+      }, 1200);
+    }
+  }
+  return false;
+};
+
+// Aviso automatico cuando el contador vuelve de Mercado Pago (?pago=aprobado)
+(function() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const estado = params.get('pago');
+    if (!estado) return;
+    const msg = estado === 'aprobado'
+      ? '✅ ¡Pago aprobado! Tus 30 días y 1.000 consultas IA ya se están acreditando automáticamente (también te enviamos confirmación a tu correo).'
+      : estado === 'pendiente'
+        ? '⏳ Tu pago está pendiente de confirmación en Mercado Pago. Apenas se acredite, tu cuenta se activa sola.'
+        : '⚠️ El pago no se completó. Podés volver a intentar desde "💳 Plan Estudio / Renovar" arriba.';
+    setTimeout(() => {
+      alert(msg);
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+      if (estado === 'aprobado' && typeof verificarHabilitacionUsuario === 'function') {
+        try { verificarHabilitacionUsuario(); } catch (_) {}
+      }
+    }, 600);
+  } catch (_) {}
+})();
+</script>
+<script src="carpetas-clientes.js" defer></script>
+<script src="bot-widget.js" defer></script>
 </body>
 </html>
