@@ -1,0 +1,14 @@
+# robots.txt para FiscoIA (https://fiscoia.com.ar)
+User-agent: *
+Allow: /
+
+# Evitar contenido duplicado de archivos antiguos o auxiliares en el repo
+Disallow: /index-backup.html
+Disallow: /agente-contador-fase5-final.html
+Disallow: /HEAD-snippet.html
+Disallow: /fiscoia-terminos.html
+Disallow: /FiscoIA-Glosario-Features.html
+Disallow: /RESUMEN_GUIA_LANDING.md
+Disallow: /README.md
+
+Sitemap: https://fiscoia.com.ar/sitemap.xml

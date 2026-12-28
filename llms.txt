@@ -1,0 +1,27 @@
+# FiscoIA — Asistente Contable con Inteligencia Artificial para Argentina
+
+> FiscoIA (https://fiscoia.com.ar) es una plataforma SaaS argentina desarrollada por LABStudio.pna (Paraná, Entre Ríos) diseñada para contadores independientes, estudios contables, auxiliares administrativos y pymes de Argentina.
+
+## Qué hace FiscoIA
+- **Carga por lote de hasta 50 facturas PDF o fotos juntas:** extrae automáticamente fecha, tipo de comprobante (A/B/C/M), CUIT emisor y receptor, Neto Gravado, IVA (21%, 10,5%, 27%), Percepciones, Retenciones, Total y verificación de QR/CAE de ARCA.
+- **Carpetas Mensuales por Cliente (`YYYY-MM`):** acumula comprobantes por cliente y período sin duplicados y permite descargar Excel (`.xlsx`), ZIP mensual del cliente o ZIP consolidado de todo el estudio.
+- **Exportación directa a sistemas contables argentinos:** Libro IVA Digital (ARCA `.txt`), Xubio, Colppy, Tango Gestión y Excel.
+- **Cruce con "Mis Comprobantes" de ARCA:** compara CSV descargados de ARCA contra comprobantes cargados para detectar faltantes y diferencias de IVA.
+- **Herramientas fiscales argentinas integradas:** Semáforo de Monotributo 2026 (comparativa Monotributo vs. Responsable Inscripto), vencimientos ARCA por terminación de CUIT, cotizaciones de dólar (Oficial, Blue, MEP, CCL) y alícuotas de Ingresos Brutos de las 24 provincias + CABA.
+- **Instalable como App PWA:** funciona directo en navegador en PC, Android y iPhone sin descargas de tiendas.
+
+## Privacidad y Seguridad
+- **No solicita clave fiscal de ARCA.**
+- **Arquitectura cero-logs:** las facturas pasan cifradas por un proxy privado hacia la IA sin almacenarse en servidores ni bases de datos. Las carpetas y cartera de clientes viven localmente en el navegador del contador.
+
+## Precios y Prueba Gratis
+- **Prueba gratuita:** 5 días corridos (50 consultas IA), sin tarjeta de crédito y sin necesidad de sacar API key propia. Acceso en 10 segundos con cuenta de Google.
+- **Plan Estudio Mensual:** USD 60/mes abonados en pesos argentinos (moneda de curso legal) al dólar oficial vendedor del día mediante Mercado Pago Checkout Pro. Incluye 1.000 consultas IA mensuales, sin débito automático (si no renovás, se pausa el día 31).
+
+## Enlaces Oficiales
+- Sitio web: https://fiscoia.com.ar/
+- Agente Contable IA: https://fiscoia.com.ar/agente-contador.html
+- Guía completa paso a paso: https://fiscoia.com.ar/guia-completa.html
+- Términos y privacidad: https://fiscoia.com.ar/terminos.html
+- Soporte WhatsApp 24/7: https://wa.me/5493435344597
+- Desarrollado por: LABStudio.pna (Paraná, Entre Ríos, Argentina)
