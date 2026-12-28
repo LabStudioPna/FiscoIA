@@ -1516,11 +1516,11 @@ function leerExcelYActualizarGraficos(file) {
       <div id="paywall-icon" style="font-size:32px; margin-bottom:10px;">⏰</div>
       <div id="paywall-titulo" style="font-size:16px; font-weight:700; color:var(--text); margin-bottom:8px;">Tu período de acceso finalizó</div>
       <div data-motivo-habilitacion id="paywall-detalle" style="font-size:13px; color:var(--text-dim); margin-bottom:18px; line-height:1.55;">
-        Activá el Plan Estudio mensual (USD 80/mes · 1.000 consultas IA, sin API key ni débito automático) para seguir usando FiscoIA.
+        Activá el Plan Estudio mensual (USD 60/mes · 1.000 consultas IA, sin API key ni débito automático) para seguir usando FiscoIA.
       </div>
       <div style="display:flex; flex-direction:column; gap:10px; align-items:center;">
-        <a id="mp-pay-link" href="https://mpago.la/TU_LINK_DE_PAGO_MENSUAL" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%; background:#009ee3; color:#ffffff; padding:12px 20px; border-radius:8px; font-weight:700; text-decoration:none; font-size:14px;">
-          💳 Pagar Plan Mensual con Mercado Pago (USD 80/mes)
+        <a id="mp-pay-link" href="#pagar-mp" onclick="return window.iniciarPagoInteligenteMP(event)" style="display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%; background:#009ee3; color:#ffffff; padding:12px 20px; border-radius:8px; font-weight:700; text-decoration:none; font-size:14px;">
+          💳 Pagar Plan Estudio — USD 60 en pesos al cambio de hoy (Mercado Pago)
         </a>
         <div style="font-size:11.5px; color:var(--text-dim); line-height:1.45;">
           Al pagar en Mercado Pago usá tu <strong>mismo email de Google</strong> para habilitar tu cuenta automáticamente en minutos.
@@ -1554,7 +1554,7 @@ function leerExcelYActualizarGraficos(file) {
       </div>
       <div class="key-hint">
         <strong>Sin API key de Anthropic:</strong> al entrar con Google generamos y enviamos tu clave personal a tu Gmail.<br>
-        Tu clave queda vinculada exclusivamente a tu correo · 5 días gratis (50 consultas) · Plan Estudio USD 80/mes (1.000 consultas).
+        Tu clave queda vinculada exclusivamente a tu correo · 5 días gratis (50 consultas) · Plan Estudio USD 60/mes (1.000 consultas).
       </div>
 
       <div class="key-error" id="key-error">⚠️ Verificá haber iniciado sesión con Google y que tu clave personal (<code>FIA-XXXX-...</code>) corresponda a tu correo.</div>
@@ -3621,7 +3621,7 @@ function verificarTrial() {
 })();
 
 // === CLAVE PERSONAL VINCULADA + PROXY REAL DE ANTHROPIC ===
-// ⚙️ EDITÁ ACÁ TU LINK DE PAGO MENSUAL DE MERCADO PAGO (USD 80 en ARS):
+// ⚙️ EDITÁ ACÁ TU LINK DE PAGO MENSUAL DE MERCADO PAGO (USD 60 en ARS al cambio oficial del día):
 const FISCOIA_MP_LINK = 'https://mpago.la/TU_LINK_DE_PAGO_MENSUAL';
 let USER_API_KEY = ''; // Almacena la clave personal FIA-XXXX-... (nunca una API key de Anthropic)
 
@@ -6594,7 +6594,7 @@ const preTrialFAQ = {
   '¿Mis datos y facturas son privados?': 'Sí. Tus comprobantes pasan cifrados por nuestro proxy privado sin guardarse en logs ni en el servidor. Tu historial y clientes viven localmente en tu navegador.',
   '¿La información impositiva está actualizada?': 'Sí. Monitoreamos diariamente 27 fuentes oficiales (Boletín Oficial, ARCA, Comisión Arbitral, ATER, ARBA, AGIP y rentas provinciales) y te enviamos un digesto semanal por email.',
   '¿Reemplaza al contador?': 'No. Es una herramienta de apoyo para contadores. Acelera el análisis de facturas y consultas técnicas. La firma y responsabilidad siempre es del profesional.',
-  '¿Cómo funciona el pago mensual?': 'Empezás con 5 días gratis (50 consultas). Luego el Plan Estudio es USD 80/mes abonados en pesos por link de Mercado Pago (1.000 consultas/mes). Sin débito automático: si no renovás, se pausa el día 31.',
+  '¿Cómo funciona el pago mensual?': 'Empezás con 5 días gratis (50 consultas). Luego el Plan Estudio es USD 60/mes abonados en pesos por link de Mercado Pago (1.000 consultas/mes). Sin débito automático: si no renovás, se pausa el día 31.',
 };
 
 function initPreTrialChatbot() {
@@ -7815,7 +7815,7 @@ function mensajeSegunMotivo(motivo, plan, mensajeServidor) {
   if (mensajeServidor) return mensajeServidor;
   switch (motivo) {
     case 'trial_vencido':
-      return 'Se cumplieron los 5 días de prueba gratuita. Activá el Plan Estudio mensual (USD 80/mes · 1.000 consultas) para seguir usando FiscoIA.';
+      return 'Se cumplieron los 5 días de prueba gratuita. Activá el Plan Estudio mensual (USD 60/mes · 1.000 consultas) para seguir usando FiscoIA.';
     case 'pago_vencido':
       return 'Tu suscripción mensual venció. Pagá el nuevo mes por Mercado Pago y tu acceso se reactiva automáticamente con 30 días y 1.000 consultas.';
     case 'limite_mensual_alcanzado':

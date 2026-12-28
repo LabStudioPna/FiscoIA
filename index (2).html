@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://vps-6064485-x.dattaweb.com https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; manifest-src 'self'; worker-src 'self'">
+<title>FiscoIA — Asistente Contable con IA para Argentina · LABStudio.pna</title>
+<meta name="description" content="Procesá hasta 50 facturas juntas, cruzá Mis Comprobantes de ARCA, verificá QR/CAE en vivo y exportá a Libro IVA Digital, Xubio, Colppy y Tango. 5 días gratis con API incluida.">
+<meta name="keywords" content="software contable IA argentina, libro IVA digital, cruce mis comprobantes ARCA, verificación QR CAE, recategorización monotributo, asistente contable estudios">
+<link rel="canonical" href="https://labstudiopna.github.io/FiscoIA/">
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0A101C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FiscoIA">
+<link rel="shortcut icon" href="favicon.ico">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://labstudiopna.github.io/FiscoIA/">
+<meta property="og:title" content="FiscoIA — Tu escritorio contable con IA para Argentina">
+<meta property="og:description" content="Carga por lote de 50 facturas, cruce con Mis Comprobantes ARCA, QR/CAE en vivo y exportación a Libro IVA Digital, Xubio, Colppy y Tango.">
+<meta property="og:image" content="https://labstudiopna.github.io/FiscoIA/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="FiscoIA">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FiscoIA — Escritorio contable con IA para Argentina">
+<meta name="twitter:description" content="Procesá lotes de facturas, cruzá ARCA y exportá directo a tu sistema contable en segundos.">
+<meta name="twitter:image" content="https://labstudiopna.github.io/FiscoIA/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#070C17;--bg-2:#111A2A;--bg-3:#182338;--bg-soft:#0D1524;
+  --border:#1F2C40;--border-soft:#182233;
+  --text:#EAF0F8;--mid:#94A3B8;--dim:#64748B;
+  --brand:#10B981;--brand-soft:#34D399;--brand-2:#2563EB;--brand-2-soft:#60A5FA;
+  --amber:#F59E0B;--red:#F87171;--ok:#10B981;--ok-soft:#34D399;
+  --display:'Plus Jakarta Sans','Inter',system-ui,sans-serif;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+  --radius:18px;
+}
+</style>
+<link rel="stylesheet" href="bento.css">
+</head>
+<body>
+
+<div class="ambient-bg" aria-hidden="true">
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+</div>
+<div class="ambient-grid" aria-hidden="true"></div>
+
+<!-- FLOATING GLASS NAV -->
+<nav id="main-nav" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <img src="favicon.svg" alt="FiscoIA">
+      <div class="logo-name">Fisco<em>IA</em></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">Herramientas</a></li>
+      <li><a href="#ahorro">Calculadora</a></li>
+      <li><a href="#privacidad">Seguridad</a></li>
+      <li><a href="#pricing">Precios</a></li>
+      <li><a href="guia-completa.html">Guía Completa</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button type="button" class="btn-install-nav" data-pwa-install onclick="window.FiscoPWA && window.FiscoPWA.install()" title="Instalar FiscoIA en tu celular o PC">📲 App</button>
+      <a href="agente-contador.html" class="nav-cta" id="nav-cta-desktop">
+        <span>Abrir Agente</span>
+        <span class="arr">→</span>
+      </a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#features" onclick="closeMobileMenu()">Herramientas v2.5</a>
+  <a href="#ahorro" onclick="closeMobileMenu()">Calculadora de ahorro</a>
+  <a href="#privacidad" onclick="closeMobileMenu()">Seguridad y privacidad</a>
+  <a href="#pricing" onclick="closeMobileMenu()">Precios</a>
+  <a href="#faq" onclick="closeMobileMenu()">Preguntas frecuentes</a>
+  <a href="#contacto" onclick="closeMobileMenu()">Contacto</a>
+  <a href="guia-completa.html">Guía Completa</a>
+  <a href="javascript:void(0)" onclick="closeMobileMenu();window.FiscoPWA && window.FiscoPWA.install()">📲 Instalar como App (Android / iPhone)</a>
+  <a href="agente-contador.html" class="nav-cta">Probar 5 días gratis →</a>
+</div>
+
+<!-- HERO STAGE -->
+<header class="hero-stage">
+  <div class="container">
+    <div class="hero-top">
+      <div class="hero-chip">
+        <span class="hero-chip-badge">v2.5</span>
+        <span>Lotes de 50 facturas · Cruce ARCA · Semáforo Monotributo</span>
+      </div>
+      <h1>Cerrá el mes de tu estudio en <span class="grad-accent">minutos</span>, no en madrugadas.</h1>
+      <p class="hero-lead">
+        Subí hasta <strong>50 PDFs o fotos juntos</strong>, cruzá <strong>Mis Comprobantes de ARCA</strong> al instante, verificá QR/CAE oficial y exportá directo a Libro IVA Digital, Xubio, Colppy o Tango — con API de Anthropic incluida.
+      </p>
+      <div class="hero-cta">
+        <a href="agente-contador.html" class="btn btn-primary">
+          <span>Probar 5 días gratis</span>
+          <span class="arr">→</span>
+        </a>
+        <a href="#ahorro" class="btn btn-glass">
+          <span>Calcular horas ahorradas</span>
+        </a>
+      </div>
+      <div class="hero-trust-row">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          50 consultas gratis sin tarjeta
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Sin API keys ni instalaciones
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          0 facturas guardadas en servidores
+        </span>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE ANIMATED PRODUCT STAGE -->
+    <div class="stage-wrap">
+      <div class="stage-frame">
+        <div class="stage-app">
+          <div class="stage-bar">
+            <div class="win-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="stage-url"><span class="lock-dot"></span>fiscoia · agente-contador.html</div>
+            <button type="button" class="btn-sim" id="btn-sim-lote">
+              <span>▶ Simular lote (32 PDFs)</span>
+            </button>
+          </div>
+
+          <div class="stage-grid">
+            <!-- LEFT: LIVE SCANNING INVOICE -->
+            <div class="scanner-pane">
+              <div class="scanner-label">
+                <span>Extracción en vivo</span>
+                <span class="live-pill">QR/CAE activo</span>
+              </div>
+
+              <div class="invoice-card">
+                <div class="scan-beam" aria-hidden="true"></div>
+                <div class="inv-head">
+                  <div class="inv-type">A</div>
+                  <div class="inv-meta">
+                    <strong>FC 0004-0018294</strong>
+                    CUIT 30-71482910-4
+                  </div>
+                </div>
+                <div class="inv-rows">
+                  <div class="inv-r"><span>Proveedor</span><b>Distr. Paraná SRL</b></div>
+                  <div class="inv-r"><span>Neto gravado</span><b>$877.142,85</b></div>
+                  <div class="inv-r"><span>IVA 21%</span><b>$184.200,00</b></div>
+                  <div class="inv-r"><span>Perc. IIBB ER</span><b>$26.314,29</b></div>
+                  <div class="inv-r total"><span>Total factura</span><b>$1.087.657,14</b></div>
+                </div>
+                <div class="inv-qr-row">
+                  <div class="inv-qr-box" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v6h-6"/></svg>
+                  </div>
+                  <div><strong style="color:#fff">CAE 74491820412981</strong> · Validado ARCA</div>
+                </div>
+              </div>
+
+              <div class="scanner-tags">
+                <span class="stag-chip">PDF / Foto / Excel</span>
+                <span class="stag-chip">IIBB 24 prov.</span>
+                <span class="stag-chip">Link ARCA</span>
+              </div>
+            </div>
+
+            <!-- RIGHT: INTERACTIVE TABS -->
+            <div class="ws-main">
+              <div class="ws-controls">
+                <div class="seg-tabs" role="tablist" aria-label="Módulos interactivos de FiscoIA">
+                  <div class="seg-slider" id="seg-slider" aria-hidden="true"></div>
+                  <button type="button" class="ws-tab active" role="tab" aria-selected="true" data-idx="0" data-tab="lote">Lote IVA (32)</button>
+                  <button type="button" class="ws-tab" role="tab" aria-selected="false" data-idx="1" data-tab="arca">Cruce ARCA</button>
+                  <button type="button" class="ws-tab" role="tab" aria-selected="false" data-idx="2" data-tab="mono">Monotributo</button>
+                </div>
+                <span class="mono" id="sim-status" style="font-size:11.5px;color:#34D399">Listo · 32 comprobantes conciliados</span>
+              </div>
+
+              <div class="sim-bar-wrap" id="sim-bar-wrap" aria-hidden="true">
+                <div class="sim-bar-fill" id="sim-bar-fill"></div>
+              </div>
+
+              <!-- TAB 1: LOTE IVA -->
+              <div class="ws-panel active" id="panel-lote" role="tabpanel">
+                <div class="ws-kpis">
+                  <div class="ws-kpi">
+                    <div class="ws-kpi-label">Comprobantes</div>
+                    <div class="ws-kpi-val" id="kpi-count">32 / 32</div>
+                  </div>
+                  <div class="ws-kpi">
+                    <div class="ws-kpi-label">Crédito Fiscal</div>
+                    <div class="ws-kpi-val ok" id="kpi-iva">$1.482.340</div>
+                  </div>
+                  <div class="ws-kpi">
+                    <div class="ws-kpi-label">Tiempo total</div>
+                    <div class="ws-kpi-val blue" id="kpi-time">28 seg</div>
+                  </div>
+                </div>
+
+                <div class="ws-table-wrap">
+                  <table class="ws-table">
+                    <thead>
+                      <tr>
+                        <th>Proveedor / CUIT</th>
+                        <th>Alícuota</th>
+                        <th class="num">IVA</th>
+                        <th>Estado</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Distribuidora Paraná SRL<span class="ws-sub">30-71482910-4 · FC-A 0004-0018294</span></td>
+                        <td class="mono">21%</td>
+                        <td class="num">$184.200,00</td>
+                        <td><span class="status-chip ok">CAE OK</span></td>
+                      </tr>
+                      <tr>
+                        <td>Transportes del Litoral SA<span class="ws-sub">30-69044112-8 · FC-A 0002-0005411</span></td>
+                        <td class="mono">10,5%</td>
+                        <td class="num">$46.850,00</td>
+                        <td><span class="status-chip ok">CAE OK</span></td>
+                      </tr>
+                      <tr>
+                        <td>Insumos Centro Córdoba<span class="ws-sub">30-71620488-1 · Perc. IIBB 3%</span></td>
+                        <td class="mono">21%</td>
+                        <td class="num">$92.110,00</td>
+                        <td><span class="status-chip info">CM 904</span></td>
+                      </tr>
+                      <tr>
+                        <td>Estudio Jurídico Gómez<span class="ws-sub">20-28419302-7 · FC-C 0001-0000814</span></td>
+                        <td class="mono">Exento</td>
+                        <td class="num">$0,00</td>
+                        <td><span class="status-chip ok">CAE OK</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="ws-foot">
+                  <span>Exportación en 1 clic a tu sistema:</span>
+                  <div class="ws-export-tags">
+                    <span class="ws-export-tag">ARCA .TXT</span>
+                    <span class="ws-export-tag">Xubio / Colppy</span>
+                    <span class="ws-export-tag">Tango .CSV</span>
+                    <span class="ws-export-tag">Excel .XLSX</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TAB 2: CRUCE ARCA -->
+              <div class="ws-panel" id="panel-arca" role="tabpanel">
+                <div class="ws-kpis">
+                  <div class="ws-kpi">
+                    <div class="ws-kpi-label">CSV ARCA</div>
+                    <div class="ws-kpi-val">142 filas</div>
+                  </div>
+                  <div class="ws-kpi">
+                    <div class="ws-kpi-label">Faltantes</div>
+                    <div class="ws-kpi-val warn">3 facturas</div>
+                  </div>
+                  <div class="ws-kpi">
+                    <div class="ws-kpi-label">Dif. IVA</div>
+                    <div class="ws-kpi-val err">$38.420</div>
+                  </div>
+                </div>
+
+                <div class="ws-table-wrap">
+                  <table class="ws-table">
+                    <thead>
+                      <tr>
+                        <th>Hallazgo automático</th>
+                        <th>Comprobante</th>
+                        <th class="num">Acción</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>En ARCA, falta PDF en el estudio<span class="ws-sub">Ferretería Industrial Rosario SA</span></td>
+                        <td class="mono">FC-A 0008-004192</td>
+                        <td class="num"><span class="status-chip warn">Pedir PDF</span></td>
+                      </tr>
+                      <tr>
+                        <td>Diferencia de alícuota IVA<span class="ws-sub">ARCA 21% vs. registrado 10,5%</span></td>
+                        <td class="mono">FC-A 0003-000918</td>
+                        <td class="num"><span class="status-chip err">-$38.420</span></td>
+                      </tr>
+                      <tr>
+                        <td>Nota de crédito sin imputar<span class="ws-sub">Mayorista del Sur SRL</span></td>
+                        <td class="mono">NC-A 0001-000204</td>
+                        <td class="num"><span class="status-chip warn">Revisar</span></td>
+                      </tr>
+                      <tr>
+                        <td>138 comprobantes conciliados<span class="ws-sub">CUIT, neto, IVA y total coinciden</span></td>
+                        <td class="mono">Período vigente</td>
+                        <td class="num"><span class="status-chip ok">100% OK</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="ws-foot">
+                  <span>Cruce instantáneo local + auditoría IA en 1 clic</span>
+                  <span class="ws-export-tag">Redactar WhatsApp al cliente</span>
+                </div>
+              </div>
+
+              <!-- TAB 3: MONOTRIBUTO -->
+              <div class="ws-panel" id="panel-mono" role="tabpanel">
+                <div class="mono-meter-list">
+                  <div class="mono-meter-card">
+                    <div class="mono-meter-head">
+                      <span class="mono-meter-name">Estudio Arq. Méndez</span>
+                      <span class="status-chip err">96% · Riesgo exclusión RI</span>
+                    </div>
+                    <div class="meter-track"><div class="meter-fill err" style="width:96%"></div></div>
+                    <div class="mono-meter-foot">
+                      <span>Cat. H · Servicios</span>
+                      <span>Comparativa Monotributo vs. RI lista</span>
+                    </div>
+                  </div>
+
+                  <div class="mono-meter-card">
+                    <div class="mono-meter-head">
+                      <span class="mono-meter-name">Kiosco Sarmiento</span>
+                      <span class="status-chip warn">84% · Recategorizar</span>
+                    </div>
+                    <div class="meter-track"><div class="meter-fill warn" style="width:84%"></div></div>
+                    <div class="mono-meter-foot">
+                      <span>Cat. F · Venta de cosas muebles</span>
+                      <span>Margen restante: 16% del tope</span>
+                    </div>
+                  </div>
+
+                  <div class="mono-meter-card">
+                    <div class="mono-meter-head">
+                      <span class="mono-meter-name">Consultora Litoral</span>
+                      <span class="status-chip ok">51% · Dentro de categoría</span>
+                    </div>
+                    <div class="meter-track"><div class="meter-fill ok" style="width:51%"></div></div>
+                    <div class="mono-meter-foot">
+                      <span>Cat. D · Servicios</span>
+                      <span>Sin alertas próximos 90 días</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ws-foot">
+                  <span>Alerta preventiva al 80% + proyección contra Responsable Inscripto</span>
+                  <span class="ws-export-tag">Enviar aviso al cliente</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-dock">
+        <div class="dock-pill">
+          <div class="fb-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </div>
+          <div>
+            <strong>Proxy Privado Cero-Logs</strong>
+            <span>0 comprobantes retenidos en VPS</span>
+          </div>
+        </div>
+        <div class="dock-pill">
+          <div class="fb-icon blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div>
+            <strong>27 fuentes normativas</strong>
+            <span>ARCA + 24 jurisdicciones IIBB</span>
+          </div>
+        </div>
+        <div class="dock-pill">
+          <div class="fb-icon amber">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </div>
+          <div>
+            <strong>Exportación puente directa</strong>
+            <span>ARCA .TXT, Xubio, Colppy y Tango</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- INFINITE ECOSYSTEM MARQUEE -->
+<div class="marquee-band" aria-label="Compatibilidad y ecosistema argentino">
+  <div class="marquee-viewport">
+    <div class="marquee-track">
+      <span class="m-pill"><i></i>ARCA · Libro IVA Digital (.TXT)</span>
+      <span class="m-pill blue"><i></i>Xubio &amp; Colppy (.CSV)</span>
+      <span class="m-pill"><i></i>Tango Gestión</span>
+      <span class="m-pill blue"><i></i>Verificación QR / CAE en vivo</span>
+      <span class="m-pill"><i></i>Cruce Mis Comprobantes</span>
+      <span class="m-pill blue"><i></i>IIBB 24 Provincias + CABA</span>
+      <span class="m-pill"><i></i>Convenio Multilateral</span>
+      <span class="m-pill blue"><i></i>Semáforo Monotributo vs. RI</span>
+      <span class="m-pill"><i></i>Google Sheets &amp; Drive</span>
+      <span class="m-pill blue"><i></i>Anthropic IA incluida</span>
+      <!-- Duplicated for seamless infinite loop -->
+      <span class="m-pill" aria-hidden="true"><i></i>ARCA · Libro IVA Digital (.TXT)</span>
+      <span class="m-pill blue" aria-hidden="true"><i></i>Xubio &amp; Colppy (.CSV)</span>
+      <span class="m-pill" aria-hidden="true"><i></i>Tango Gestión</span>
+      <span class="m-pill blue" aria-hidden="true"><i></i>Verificación QR / CAE en vivo</span>
+      <span class="m-pill" aria-hidden="true"><i></i>Cruce Mis Comprobantes</span>
+      <span class="m-pill blue" aria-hidden="true"><i></i>IIBB 24 Provincias + CABA</span>
+      <span class="m-pill" aria-hidden="true"><i></i>Convenio Multilateral</span>
+      <span class="m-pill blue" aria-hidden="true"><i></i>Semáforo Monotributo vs. RI</span>
+      <span class="m-pill" aria-hidden="true"><i></i>Google Sheets &amp; Drive</span>
+      <span class="m-pill blue" aria-hidden="true"><i></i>Anthropic IA incluida</span>
+    </div>
+  </div>
+</div>
+
+<!-- LIVE NORMATIVE MONITOR BAR -->
+<div class="norm-bar" aria-label="Últimas actualizaciones normativas">
+  <div class="container norm-inner">
+    <div class="norm-label">
+      <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+      Monitor diario (27 fuentes)
+    </div>
+    <div class="norm-items" id="norm-feed">
+      <span class="norm-item"><span class="norm-source">ARCA</span> Resoluciones Generales, Libro IVA Digital y vencimientos actualizados cada mañana</span>
+      <span class="norm-item"><span class="norm-source">IIBB</span> Alícuotas 2026 de las 24 jurisdicciones + digesto por email cada lunes</span>
+    </div>
+  </div>
+</div>
+
+<!-- INTERACTIVE TIME-SAVED CALCULATOR -->
+<section id="ahorro" class="band">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Simulador en vivo</span>
+      <h2>Mové el deslizador y calculá cuántas horas te ahorra por mes</h2>
+      <p>Pensado para el volumen real de un estudio contable argentino en cierre de IVA.</p>
+    </div>
+
+    <div class="calc-card reveal">
+      <div>
+        <h3 style="font-family:var(--display);font-size:21px;color:#fff;margin-bottom:6px">¿Cuántas facturas procesa tu estudio por mes?</h3>
+        <p style="font-size:14px;color:var(--mid)">Elegí un tamaño de estudio o mové el deslizador para ver el impacto real.</p>
+
+        <div class="calc-presets" role="group" aria-label="Tamaños de estudio">
+          <button type="button" class="preset-btn" data-val="120">Estudio chico (120)</button>
+          <button type="button" class="preset-btn active" data-val="350">Estudio medio (350)</button>
+          <button type="button" class="preset-btn" data-val="800">Estudio grande (800)</button>
+        </div>
+
+        <div class="range-head">
+          <span>Comprobantes mensuales</span>
+          <strong id="calc-facturas-lbl">350</strong>
+        </div>
+        <input type="range" id="calc-range" class="fisco-range" min="30" max="1000" step="10" value="350" aria-label="Cantidad de facturas mensuales">
+        <div class="range-scale">
+          <span>30</span><span>250</span><span>500</span><span>750</span><span>1.000</span>
+        </div>
+      </div>
+
+      <div class="calc-results">
+        <div class="calc-metric highlight">
+          <small>Tiempo que recuperás cada mes</small>
+          <b id="calc-saved-hrs">21,5 horas</b>
+          <p id="calc-saved-days">Equivale a ~2,7 jornadas laborales completas libres para asesorar clientes.</p>
+          <div class="calc-bars">
+            <div class="cbar-row">
+              <span>Manual</span>
+              <div class="cbar-track"><div class="cbar-fill manual"></div></div>
+              <span id="calc-manual-lbl">24,5 hs</span>
+            </div>
+            <div class="cbar-row">
+              <span style="color:#34D399">FiscoIA</span>
+              <div class="cbar-track"><div class="cbar-fill fisco" id="calc-fisco-bar"></div></div>
+              <span style="color:#34D399" id="calc-fisco-lbl">3,0 hs</span>
+            </div>
+          </div>
+        </div>
+        <div class="calc-metric">
+          <small>Carga manual estimada</small>
+          <b id="calc-manual-big">24,5 hs</b>
+          <p>~4,2 min por factura entre lectura, QR y Excel</p>
+        </div>
+        <div class="calc-metric">
+          <small>Con lotes FiscoIA</small>
+          <b style="color:#60A5FA" id="calc-fisco-big">3,0 hs</b>
+          <p>Cola de hasta 50 PDFs + control rápido</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES BENTO SHOWCASE -->
+<section id="features" class="band band-glass">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Suite completa v2.5</span>
+      <h2>Todo lo que hoy te quita horas, automatizado en un solo lugar</h2>
+      <p>No te obligamos a abandonar Tango, Xubio ni Colppy: FiscoIA acelera el trabajo pesado previo y te entrega los archivos listos para importar.</p>
+    </div>
+
+    <div class="bento-showcase">
+      <!-- 1. WIDE BATCH CARD -->
+      <article class="fcard span-4 reveal">
+        <div>
+          <div class="fcard-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" width="22" height="22"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
+          </div>
+          <h3>Carga por lote: arrastrá hasta 50 facturas juntas</h3>
+          <p>PDFs, fotos de WhatsApp o planillas en una sola cola automática. Extrae CUIT, neto gravado, IVA por alícuota y percepciones, y exporta un único archivo listo para tu sistema contable.</p>
+        </div>
+        <div class="mini-queue">
+          <div class="mq-item"><span>Lote_Cliente_Marzo (32 PDFs)</span><span class="status-chip ok">100% extraído</span></div>
+          <div class="mini-chips">
+            <span class="mini-chip">Libro IVA Digital .TXT</span>
+            <span class="mini-chip">Xubio / Colppy .CSV</span>
+            <span class="mini-chip">Tango .CSV</span>
+            <span class="mini-chip">Excel consolidado</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. QR/CAE -->
+      <article class="fcard reveal reveal-d1">
+        <div>
+          <div class="fcard-icon blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" width="22" height="22"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>
+          </div>
+          <h3>Verificación QR/CAE oficial</h3>
+          <p>Decodifica el QR real de cada factura electrónica y te da el link directo para confirmarla en ARCA sin tipear un dígito.</p>
+        </div>
+        <div class="mini-chips">
+          <span class="mini-chip" style="color:#34D399;border-color:rgba(52,211,153,.35)">✓ CAE verificado</span>
+          <span class="mini-chip">Link directo ARCA</span>
+        </div>
+      </article>
+
+      <!-- 3. CRUCE ARCA -->
+      <article class="fcard span-3 reveal">
+        <div>
+          <div class="fcard-icon blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" width="22" height="22"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><path d="M11 8v6M8 11h6"/></svg>
+          </div>
+          <h3>Cruce automático con Mis Comprobantes de ARCA</h3>
+          <p>Subís el CSV o Excel de ARCA Recibidos/Emitidos y detecta en segundos facturas faltantes en tu estudio, diferencias de IVA y notas de crédito omitidas, con auditoría IA en 1 clic.</p>
+        </div>
+        <div class="mini-chips">
+          <span class="mini-chip" style="color:#FBBF24">3 faltantes detectadas</span>
+          <span class="mini-chip" style="color:#FCA5A5">1 diferencia IVA</span>
+          <span class="mini-chip">Auditoría IA</span>
+        </div>
+      </article>
+
+      <!-- 4. MONOTRIBUTO -->
+      <article class="fcard span-3 reveal reveal-d1">
+        <div>
+          <div class="fcard-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" width="22" height="22"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <h3>Semáforo de Monotributo y comparativa RI</h3>
+          <p>Alerta temprana cuando un cliente supera el 80% del tope de su categoría o se acerca a exclusión, con comparativa automática de carga impositiva frente a Responsable Inscripto.</p>
+        </div>
+        <div class="mini-chips">
+          <span class="mini-chip">Alerta al 80%</span>
+          <span class="mini-chip">Riesgo exclusión</span>
+          <span class="mini-chip">Simulador vs. RI</span>
+        </div>
+      </article>
+
+      <!-- 5. ACCIONES 1 CLIC -->
+      <article class="fcard span-3 reveal">
+        <div>
+          <div class="fcard-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" width="22" height="22"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3>Acciones de estudio en 1 clic</h3>
+          <p>Atajos reales pensados para el contador: redactar el WhatsApp explicándole el saldo de IVA al cliente, chequear alícuotas de IIBB/Convenio o armar un borrador técnico ante una intimación.</p>
+        </div>
+        <div class="mini-chips">
+          <span class="mini-chip">WhatsApp saldo IVA</span>
+          <span class="mini-chip">IIBB 24 provincias</span>
+          <span class="mini-chip">Borrador descargo</span>
+        </div>
+      </article>
+
+      <!-- 6. DEMO + MULTI-PC + SHEETS -->
+      <article class="fcard span-3 reveal reveal-d1">
+        <div>
+          <div class="fcard-icon blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" width="22" height="22"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3>Probá en 1 clic + Cartera Multi-PC y Drive</h3>
+          <p>¿No tenés un PDF a mano al entrar? Probá el análisis completo con nuestra factura de ejemplo en 1 clic. Exportá tu cartera en JSON para usarla en otra PC o sincronizá con tu Google Sheets.</p>
+        </div>
+        <div class="mini-chips">
+          <span class="mini-chip">Factura ejemplo 1 clic</span>
+          <span class="mini-chip">Respaldo JSON Multi-PC</span>
+          <span class="mini-chip">Digesto semanal lunes</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 3-STEP ANIMATED PIPELINE -->
+<section class="band">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Cero fricción</span>
+      <h2>De cero a tu primer lote en menos de 2 minutos</h2>
+      <p>Funciona desde cualquier navegador en PC, notebook, tablet o celular.</p>
+    </div>
+
+    <div class="pipe-grid">
+      <div class="pipe-line" aria-hidden="true"><div class="pipe-pulse"></div></div>
+
+      <div class="pipe-card reveal">
+        <div class="pipe-num">01</div>
+        <h3>Entrás con tu Google</h3>
+        <p>Un clic con tu Gmail activa 5 días gratis (50 consultas IA) y genera tu clave personal vinculada a tu correo. Sin tarjeta ni API keys.</p>
+      </div>
+
+      <div class="pipe-card reveal reveal-d1">
+        <div class="pipe-num">02</div>
+        <h3>Subís lotes o cruzás ARCA</h3>
+        <p>Arrastrá hasta 50 comprobantes, subí tu CSV de Mis Comprobantes o tocá "Probar con factura de ejemplo" para verlo en acción.</p>
+      </div>
+
+      <div class="pipe-card reveal reveal-d2">
+        <div class="pipe-num">03</div>
+        <h3>Exportás a tu sistema</h3>
+        <p>Descargá Libro IVA Digital (.TXT), plantillas para Xubio/Colppy/Tango, Excel consolidado o enviá los datos a tu propio Google Drive.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY & COMPARISON -->
+<section id="privacidad" class="band band-glass">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Secreto profesional y seguridad</span>
+      <h2>Tus facturas nunca quedan guardadas en nuestros servidores</h2>
+      <p>Arquitectura blindada pensada específicamente para proteger la cartera confidencial de tu estudio contable.</p>
+    </div>
+
+    <div class="shield-grid">
+      <div class="shield-card reveal">
+        <span class="shield-tag">0 LOGS EN VPS</span>
+        <h4>Proxy privado sin retención</h4>
+        <p>Las facturas viajan cifradas por HTTPS hacia Anthropic con el registro de ejecuciones desactivado: nada queda guardado en disco.</p>
+      </div>
+      <div class="shield-card reveal reveal-d1">
+        <span class="shield-tag">CLAVE NOMINAL</span>
+        <h4>Google + clave personal</h4>
+        <p>Tu clave única (`FIA-...`) está vinculada exclusivamente a tu correo, con control de origen y protección anti-abuso activa.</p>
+      </div>
+      <div class="shield-card reveal reveal-d2">
+        <span class="shield-tag">TU PROPIEDAD</span>
+        <h4>Datos en tu PC o tu Drive</h4>
+        <p>Tu cartera de clientes y análisis viven en tu navegador (respaldables en JSON) o en tu propia cuenta de Google Drive.</p>
+      </div>
+      <div class="shield-card reveal reveal-d3">
+        <span class="shield-tag">FIRMA HUMANA</span>
+        <h4>Copiloto del contador</h4>
+        <p>Acelera lectura, cruces y borradores técnicos, dejando siempre el criterio tributario y la firma en manos del profesional.</p>
+      </div>
+    </div>
+
+    <div class="compare-wrap reveal">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th>Comparativa real</th>
+            <th>Con FiscoIA v2.5</th>
+            <th>Carga manual tradicional</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Procesar 40 facturas de compra</td>
+            <td><strong>Cola automática por lote</strong> → 1 archivo consolidado</td>
+            <td>Tipeo manual comprobante por comprobante</td>
+          </tr>
+          <tr>
+            <td>Control QR / CAE en ARCA</td>
+            <td><strong>Automático al subir el archivo</strong> con link oficial</td>
+            <td>Validación manual en la web de AFIP/ARCA</td>
+          </tr>
+          <tr>
+            <td>Cruce Mis Comprobantes</td>
+            <td><strong>Detección inmediata</strong> de faltantes y diferencias de IVA</td>
+            <td>Cruce manual en Excel propenso a errores</td>
+          </tr>
+          <tr>
+            <td>Costo de IA (Anthropic)</td>
+            <td><strong>Incluido en el plan mensual</strong> (pagás en pesos)</td>
+            <td>Tarjetas en dólares y APIs por separado</td>
+          </tr>
+          <tr>
+            <td>Tu sistema contable actual</td>
+            <td><strong>Se mantiene intacto</strong> — exporta a ARCA, Xubio, Colppy y Tango</td>
+            <td>Migraciones largas y capacitación costosa</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="band">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Transparente y sin ataduras</span>
+      <h2>Empezá gratis. Renová solo si te ahorra horas.</h2>
+      <p>Sin débito automático ni contratos anuales. Si un mes no renovás, la cuenta simplemente se pausa al día 31.</p>
+    </div>
+
+    <div class="pgrid">
+      <div class="plan reveal">
+        <div class="plan-top">
+          <h3>Prueba gratuita</h3>
+        </div>
+        <div class="price">5 días</div>
+        <div class="period">Hasta 50 consultas IA · Sin tarjeta ni API key</div>
+        <ul>
+          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg></span>Acceso total a los 6 módulos v2.5</li>
+          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg></span>Lotes de facturas + exportación ARCA / Xubio / Colppy / Tango</li>
+          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg></span>Cruce Mis Comprobantes ARCA + Semáforo Monotributo</li>
+          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg></span>Verificación QR/CAE y factura de ejemplo en 1 clic</li>
+          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg></span>API de Anthropic incluida sin configurar nada</li>
+        </ul>
+        <a href="agente-contador.html" class="btn btn-glass">
+          <span>Activar prueba gratis</span>
+          <span class="arr">→</span>
+        </a>
+        <div class="plan-note">Activación inmediata con tu Gmail</div>
+      </div>
+
+      <div class="plan feat reveal reveal-d1">
+        <div class="plan-top">
+          <h3>Plan Estudio Contable</h3>
+          <span class="plan-tag">Recomendado</span>
+        </div>
+        <div class="price">USD 60<small>/mes</small></div>
+        <div class="period">Equivalente en pesos argentinos (moneda de curso legal) al cambio oficial del día de pago vía Mercado Pago</div>
+        <ul>
+          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg></span><span><strong>Hasta 1.000 consultas IA por mes</strong> (API Anthropic incluida)</span></li>
+          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg></span>Todos los módulos v2.5: Lotes, Cruce ARCA, QR/CAE y Monotributo</li>
+          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg></span>Onboarding guiado 1 a 1 y soporte directo por WhatsApp</li>
+          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg></span>Digesto semanal cada lunes con cambios normativos ARCA/IIBB</li>
+          <li><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg></span>Avisos antes de vencer y alerta proactiva al 80% de cupo</li>
+        </ul>
+        <a href="#contacto" class="btn btn-primary">
+          <span>Solicitar Plan Estudio</span>
+          <span class="arr">→</span>
+        </a>
+        <div class="plan-note">Sin débito automático · Renovás mes a mes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="band band-glass">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Dudas frecuentes</span>
+      <h2>Todo claro antes de arrancar</h2>
+    </div>
+
+    <div class="faq-wrap">
+      <div class="faqitem reveal">
+        <button type="button" class="faqq" aria-expanded="false" onclick="toggleFaq(this)">
+          <span>¿Cómo funciona el pago mensual y qué pasa si un mes no renuevo?</span>
+          <span class="faqico">+</span>
+        </button>
+        <div class="faqa-grid"><div class="faqa-inner"><p>Los primeros 5 días son totalmente gratis (hasta 50 consultas IA). Luego, el Plan Estudio sale USD 60/mes abonados en pesos argentinos (moneda de curso legal) al cambio oficial de la fecha de pago mediante un link mensual de Mercado Pago (incluye hasta 1.000 consultas y la API de Anthropic). No tiene débito automático: te avisamos antes del vencimiento y, si decidís no renovar, se pausa el día 31 sin cargos sorpresa.</p></div></div>
+      </div>
+
+      <div class="faqitem reveal">
+        <button type="button" class="faqq" aria-expanded="false" onclick="toggleFaq(this)">
+          <span>¿Las facturas de mis clientes quedan guardadas en algún servidor?</span>
+          <span class="faqico">+</span>
+        </button>
+        <div class="faqa-grid"><div class="faqa-inner"><p>No. Los comprobantes pasan cifrados por HTTPS mediante nuestro proxy privado hacia Anthropic con el guardado de historial desactivado (0 ejecuciones almacenadas). Tu cartera de clientes y análisis quedan en tu computadora (con respaldo en JSON para otra PC) o en tu propio Google Drive si elegís conectarlo.</p></div></div>
+      </div>
+
+      <div class="faqitem reveal">
+        <button type="button" class="faqq" aria-expanded="false" onclick="toggleFaq(this)">
+          <span>¿Funciona junto con Tango, Xubio, Colppy o SOS Contador?</span>
+          <span class="faqico">+</span>
+        </button>
+        <div class="faqa-grid"><div class="faqa-inner"><p>Sí. FiscoIA funciona como acelerador previo a tu sistema contable: procesa lotes de hasta 50 comprobantes, verifica QR/CAE, cruza contra Mis Comprobantes de ARCA y genera archivos listos para importar en Libro IVA Digital (.TXT), Xubio/Colppy, Tango o Excel.</p></div></div>
+      </div>
+
+      <div class="faqitem reveal">
+        <button type="button" class="faqq" aria-expanded="false" onclick="toggleFaq(this)">
+          <span>¿Necesito contratar o pegar una API key de Anthropic?</span>
+          <span class="faqico">+</span>
+        </button>
+        <div class="faqa-grid"><div class="faqa-inner"><p>No. Tanto en la prueba de 5 días como en el Plan Estudio la IA ya viene incluida y lista para usar. Solo ingresás con Google y tu clave personal.</p></div></div>
+      </div>
+
+      <div class="faqitem reveal">
+        <button type="button" class="faqq" aria-expanded="false" onclick="toggleFaq(this)">
+          <span>¿Sirve desde el celular, tablet o varias computadoras?</span>
+          <span class="faqico">+</span>
+        </button>
+        <div class="faqa-grid"><div class="faqa-inner"><p>Sí, se adapta a cualquier pantalla sin instalar nada. Además incluye exportación e importación instantánea de tu cartera en formato JSON para mover clientes entre distintas PCs del estudio en segundos.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT & FINAL CTA -->
+<section id="contacto" class="band">
+  <div class="container contact-split">
+    <div class="cta-panel reveal">
+      <span class="eyebrow">Arrancá hoy</span>
+      <h2>Probalo con una factura real en menos de un minuto</h2>
+      <p>Ingresá con tu Gmail, probá nuestra factura de ejemplo en un clic o subí un lote real de tu estudio. Atención directa desde Paraná, Entre Ríos.</p>
+      <div class="hero-cta" style="justify-content:flex-start;margin-bottom:0">
+        <a href="agente-contador.html" class="btn btn-primary">
+          <span>Abrir FiscoIA gratis</span>
+          <span class="arr">→</span>
+        </a>
+        <a href="guia-completa.html" class="btn btn-glass">Ver guía paso a paso</a>
+      </div>
+
+      <div class="direct-channels">
+        <a class="direct-row" href="https://wa.me/5493435344597?text=Hola,%20quiero%20info%20sobre%20FiscoIA%20para%20mi%20estudio" target="_blank" rel="noopener">
+          <div>
+            <small>WhatsApp directo</small>
+            <strong>+54 9 3435 344597</strong>
+          </div>
+          <span style="color:#34D399;font-weight:600;font-size:13.5px">Escribir →</span>
+        </a>
+        <a class="direct-row" href="mailto:labstudio.pna@gmail.com">
+          <div>
+            <small>Correo electrónico</small>
+            <strong>labstudio.pna@gmail.com</strong>
+          </div>
+          <span style="color:#34D399;font-weight:600;font-size:13.5px">Enviar →</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="form-box reveal reveal-d1">
+      <h3>Consultanos o pedí el Plan Estudio</h3>
+      <p>Dejanos tus datos y te respondemos en menos de 24 horas hábiles.</p>
+      <form class="cform" id="contactForm" action="https://formspree.io/f/xvzjeqaj" method="POST">
+        <div class="cfield">
+          <label for="c-name">Nombre y apellido</label>
+          <input type="text" id="c-name" name="name" required autocomplete="name" placeholder="Ej. Cr. Martín Fernández">
+        </div>
+        <div class="cfield">
+          <label for="c-email">Email de contacto</label>
+          <input type="email" id="c-email" name="email" required autocomplete="email" placeholder="nombre@estudio.com.ar">
+        </div>
+        <div class="cfield">
+          <label for="c-message">¿En qué podemos ayudarte?</label>
+          <textarea id="c-message" name="message" required placeholder="Contanos qué sistema contable usás hoy o qué te gustaría probar..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" id="cform-submit" style="width:100%">
+          <span>Enviar consulta</span>
+          <span class="arr">→</span>
+        </button>
+        <div class="cform-status" id="cform-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo-name">Fisco<em>IA</em></div>
+        <p>Escritorio contable con inteligencia artificial diseñado para Argentina. Privacidad cero-logs y exportación compatible con tu estudio — por LABStudio.pna.</p>
+      </div>
+      <div class="foot-links">
+        <b>Producto</b>
+        <a href="agente-contador.html">Abrir Agente</a>
+        <a href="#features">Herramientas v2.5</a>
+        <a href="#ahorro">Calculadora de ahorro</a>
+        <a href="#pricing">Precios</a>
+      </div>
+      <div class="foot-links">
+        <b>Recursos</b>
+        <a href="guia-completa.html">Guía Completa</a>
+        <a href="#privacidad">Seguridad y privacidad</a>
+        <a href="terminos.html">Términos y Privacidad</a>
+      </div>
+      <div class="foot-links">
+        <b>Contacto</b>
+        <a href="https://wa.me/5493435344597?text=Hola,%20quiero%20info%20sobre%20FiscoIA" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="mailto:labstudio.pna@gmail.com">labstudio.pna@gmail.com</a>
+        <a href="https://labstudiopna.github.io/" target="_blank" rel="noopener">LABStudio.pna</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 FiscoIA · Todos los derechos reservados</span>
+      <span>Desarrollado por <a href="https://labstudiopna.github.io/" target="_blank" rel="noopener">LABStudio.pna</a> · Paraná, Entre Ríos, Argentina</span>
+    </div>
+  </div>
+</footer>
+
+<!-- MOBILE FLOATING CTA BAR -->
+<div class="mobile-sticky-cta" id="mobile-sticky-cta" aria-label="Acceso rápido móvil">
+  <span><strong>FiscoIA v2.5</strong>5 días · 50 consultas gratis</span>
+  <a href="agente-contador.html" class="btn btn-primary">Probar →</a>
+</div>
+
+<script src="tracker.js" defer></script>
+<script>
+// 1. NAVBAR ELEVATION + MOBILE STICKY CTA ON SCROLL
+(function(){
+  const nav = document.getElementById('main-nav');
+  const mobCta = document.getElementById('mobile-sticky-cta');
+  function onScroll(){
+    const y = window.scrollY || 0;
+    if (nav) nav.classList.toggle('scrolled', y > 24);
+    if (mobCta) mobCta.classList.toggle('show', y > 520);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+
+// 2. MOBILE MENU
+function toggleMobileMenu(){
+  const btn = document.getElementById('hamburger');
+  const menu = document.getElementById('mobile-menu');
+  const open = menu.classList.toggle('active');
+  btn.classList.toggle('active', open);
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+function closeMobileMenu(){
+  const btn = document.getElementById('hamburger');
+  const menu = document.getElementById('mobile-menu');
+  menu.classList.remove('active');
+  btn.classList.remove('active');
+  btn.setAttribute('aria-expanded', 'false');
+}
+document.querySelector('.logo').addEventListener('click', closeMobileMenu);
+
+// 3. INTERACTIVE HERO TABS WITH SLIDING PILL + LIVE LOTE SIMULATION
+(function(){
+  const tabs = document.querySelectorAll('.ws-tab');
+  const slider = document.getElementById('seg-slider');
+  const panels = {
+    lote: document.getElementById('panel-lote'),
+    arca: document.getElementById('panel-arca'),
+    mono: document.getElementById('panel-mono')
+  };
+  const simStatus = document.getElementById('sim-status');
+  const statusTexts = {
+    lote: 'Listo · 32 comprobantes conciliados',
+    arca: 'Cruce ARCA · 142 filas auditadas',
+    mono: 'Semáforo · 3 clientes monitoreados'
+  };
+
+  function selectTab(tab){
+    const idx = Number(tab.getAttribute('data-idx') || 0);
+    const key = tab.getAttribute('data-tab');
+    tabs.forEach(t => {
+      const cur = t === tab;
+      t.classList.toggle('active', cur);
+      t.setAttribute('aria-selected', cur ? 'true' : 'false');
+    });
+    if (slider) slider.style.transform = `translateX(${idx * 100}%)`;
+    Object.keys(panels).forEach(k => {
+      if (panels[k]) panels[k].classList.toggle('active', k === key);
+    });
+    if (simStatus && statusTexts[key]) simStatus.textContent = statusTexts[key];
+  }
+  tabs.forEach(t => t.addEventListener('click', () => selectTab(t)));
+
+  // Live animated simulation of 32 PDFs
+  const simBtn = document.getElementById('btn-sim-lote');
+  const barWrap = document.getElementById('sim-bar-wrap');
+  const barFill = document.getElementById('sim-bar-fill');
+  const kpiCount = document.getElementById('kpi-count');
+  const kpiIva = document.getElementById('kpi-iva');
+  const kpiTime = document.getElementById('kpi-time');
+  let simTimer = null;
+
+  if (simBtn) {
+    simBtn.addEventListener('click', () => {
+      selectTab(tabs[0]);
+      if (simTimer) clearInterval(simTimer);
+      simBtn.classList.add('running');
+      simBtn.textContent = 'Analizando cola...';
+      barWrap.classList.add('active');
+      let step = 0;
+      const total = 32;
+      const targetIva = 1482340;
+      simTimer = setInterval(() => {
+        step += 1;
+        const pct = Math.min(100, Math.round((step / total) * 100));
+        barFill.style.width = pct + '%';
+        kpiCount.textContent = `${step} / ${total}`;
+        const curIva = Math.round((targetIva / total) * step);
+        kpiIva.textContent = '$' + curIva.toLocaleString('es-AR');
+        kpiTime.textContent = Math.max(1, Math.round(step * 0.88)) + ' seg';
+        simStatus.textContent = `Procesando factura ${step} de ${total} · QR/CAE ✓`;
+        if (step >= total) {
+          clearInterval(simTimer);
+          simTimer = null;
+          simBtn.classList.remove('running');
+          simBtn.innerHTML = '<span>↻ Repetir simulación</span>';
+          simStatus.textContent = '✓ Lote terminado · 32 comprobantes listos para exportar';
+          setTimeout(() => { barWrap.classList.remove('active'); barFill.style.width = '0%'; }, 900);
+        }
+      }, 65);
+    });
+  }
+})();
+
+// 4. INTERACTIVE TIME-SAVED CALCULATOR
+(function(){
+  const range = document.getElementById('calc-range');
+  const presets = document.querySelectorAll('.preset-btn');
+  const lblFac = document.getElementById('calc-facturas-lbl');
+  const lblSaved = document.getElementById('calc-saved-hrs');
+  const lblDays = document.getElementById('calc-saved-days');
+  const lblMan = document.getElementById('calc-manual-lbl');
+  const lblFis = document.getElementById('calc-fisco-lbl');
+  const bigMan = document.getElementById('calc-manual-big');
+  const bigFis = document.getElementById('calc-fisco-big');
+  const fisBar = document.getElementById('calc-fisco-bar');
+
+  function fmtNum(n){ return n.toFixed(1).replace('.', ','); }
+
+  function updateCalc(val){
+    const n = Number(val) || 350;
+    const min = Number(range.min), max = Number(range.max);
+    const pct = ((n - min) / (max - min)) * 100;
+    range.style.setProperty('--pct', pct + '%');
+    lblFac.textContent = n.toLocaleString('es-AR');
+
+    // Manual: ~4.2 min/factura | FiscoIA lotes + control: ~0.52 min/factura
+    const manualHrs = (n * 4.2) / 60;
+    const fiscoHrs = Math.max(0.3, (n * 0.52) / 60);
+    const savedHrs = Math.max(0.5, manualHrs - fiscoHrs);
+    const days = savedHrs / 8;
+
+    lblSaved.textContent = fmtNum(savedHrs) + ' horas';
+    lblDays.textContent = `Equivale a ~${fmtNum(days)} jornadas laborales completas libres para asesorar clientes.`;
+    lblMan.textContent = fmtNum(manualHrs) + ' hs';
+    lblFis.textContent = fmtNum(fiscoHrs) + ' hs';
+    bigMan.textContent = fmtNum(manualHrs) + ' hs';
+    bigFis.textContent = fmtNum(fiscoHrs) + ' hs';
+    fisBar.style.width = Math.max(10, Math.round((fiscoHrs / manualHrs) * 100)) + '%';
+
+    presets.forEach(p => p.classList.toggle('active', Number(p.dataset.val) === n));
+  }
+
+  if (range) {
+    range.addEventListener('input', () => updateCalc(range.value));
+    presets.forEach(btn => {
+      btn.addEventListener('click', () => {
+        range.value = btn.dataset.val;
+        updateCalc(btn.dataset.val);
+      });
+    });
+    updateCalc(range.value);
+  }
+})();
+
+// 5. CURSOR SPOTLIGHT ON FEATURE CARDS (DESKTOP ONLY)
+(function(){
+  if (!window.matchMedia('(hover: hover)').matches) return;
+  document.querySelectorAll('.fcard').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+})();
+
+// 6. SCROLL REVEAL CHOREOGRAPHY
+(function(){
+  const els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(el => el.classList.add('in'));
+    return;
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+  els.forEach(el => io.observe(el));
+})();
+
+// 7. LIVE NORMATIVE FEED (SAFE FALLBACK)
+(function(){
+  const feedEl = document.getElementById('norm-feed');
+  if (!feedEl) return;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 4500);
+  fetch('https://vps-6064485-x.dattaweb.com/webhook/fiscoia-actualizaciones', { signal: ctrl.signal })
+    .then(r => r.ok ? r.json() : null)
+    .then(data => {
+      clearTimeout(timer);
+      const list = Array.isArray(data) ? data : (data && Array.isArray(data.actualizaciones) ? data.actualizaciones : (data && Array.isArray(data.items) ? data.items : []));
+      if (!list.length) return;
+      feedEl.textContent = '';
+      list.slice(0, 2).forEach(item => {
+        const wrap = document.createElement(item.url ? 'a' : 'span');
+        wrap.className = 'norm-item';
+        if (item.url && /^https?:\/\//i.test(item.url)) {
+          wrap.href = item.url; wrap.target = '_blank'; wrap.rel = 'noopener noreferrer';
+        }
+        const src = document.createElement('span');
+        src.className = 'norm-source';
+        src.textContent = String(item.jurisdiccion || item.organismo || item.fuente || 'ARCA').slice(0, 18);
+        wrap.appendChild(src);
+        wrap.appendChild(document.createTextNode(' ' + String(item.titulo || item.resumen || 'Actualización normativa').slice(0, 92)));
+        feedEl.appendChild(wrap);
+      });
+    })
+    .catch(() => { clearTimeout(timer); });
+})();
+
+// 8. FAQ ACCORDION
+function toggleFaq(btn){
+  const item = btn.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faqitem').forEach(i => {
+    i.classList.remove('open');
+    const b = i.querySelector('.faqq');
+    if (b) b.setAttribute('aria-expanded', 'false');
+  });
+  if (!isOpen) {
+    item.classList.add('open');
+    btn.setAttribute('aria-expanded', 'true');
+  }
+}
+
+// 9. FORMSPREE CONTACT FORM
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('cform-submit');
+    const status = document.getElementById('cform-status');
+    btn.disabled = true;
+    btn.innerHTML = '<span>Enviando...</span>';
+    status.className = 'cform-status show';
+    status.textContent = '';
+    try {
+      const res = await fetch(contactForm.action, {
+        method: 'POST',
+        body: new FormData(contactForm),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        status.className = 'cform-status show ok';
+        status.textContent = '¡Mensaje enviado! Te respondemos en menos de 24 horas hábiles.';
+        contactForm.reset();
+      } else { throw new Error('error'); }
+    } catch (err) {
+      status.className = 'cform-status show err';
+      status.textContent = 'No pudimos enviar el mensaje. Escribinos directo a labstudio.pna@gmail.com o por WhatsApp.';
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '<span>Enviar consulta</span><span class="arr">→</span>';
+    }
+  });
+}
+</script>
+<script src="bot-widget.js" defer></script>
+</body>
+</html>

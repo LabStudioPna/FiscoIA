@@ -342,7 +342,7 @@
       return 'Podés instalar FiscoIA como App gratis en 10 segundos:\n• Android (Chrome): tocá "📲 Instalar como App" abajo o menú ⋮ → Instalar aplicación.\n• iPhone (Safari): tocá Compartir → "Agregar a inicio".';
     }
     if (s.includes('cuesta') || s.includes('precio') || s.includes('pag')) {
-      return '• Prueba gratis: 5 días completos (hasta 50 consultas IA, sin tarjeta ni API key).\n• Plan Estudio: USD 80/mes abonados en pesos por link mensual de Mercado Pago (1.000 consultas/mes + API Anthropic incluida, sin débito automático).';
+      return '• Prueba gratis: 5 días completos (hasta 50 consultas IA, sin tarjeta ni API key).\n• Plan Estudio: USD 60/mes abonados en pesos argentinos (moneda de curso legal) al cambio oficial del día de pago vía Mercado Pago (1.000 consultas/mes + API Anthropic incluida, sin débito automático).';
     }
     if (s.includes('xubio') || s.includes('colppy') || s.includes('tango')) {
       return 'Sí, FiscoIA complementa tu sistema actual: procesás lotes de hasta 50 facturas y exportás directo a Libro IVA Digital (.TXT), Xubio/Colppy (.CSV), Tango (.CSV) o Excel.';
