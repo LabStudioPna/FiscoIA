@@ -1563,14 +1563,22 @@ function leerExcelYActualizarGraficos(file) {
     .header-right { gap: 5px !important; }
   }
 </style>
+<link rel="stylesheet" href="./pwa-glass.css">
 </head>
-<body>
+<body data-panel="chat">
 <script>
   (function() {
-    const savedTheme = localStorage.getItem('fiscoia_theme') || 'light';
+    const savedTheme = localStorage.getItem('fiscoia_theme') || 'dark';
     if (savedTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
   })();
 </script>
+<div class="fia-backdrop-stage" aria-hidden="true">
+  <div class="fia-backdrop-photo"></div>
+  <div class="fia-backdrop-scrim"></div>
+  <div class="fia-ambient fia-ambient--a"></div>
+  <div class="fia-ambient fia-ambient--b"></div>
+  <div class="fia-backdrop-grain"></div>
+</div>
 
 <!-- ONBOARDING -->
 <div id="onboarding">
@@ -3902,7 +3910,7 @@ function toggleTheme() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  const savedTheme = localStorage.getItem('fiscoia_theme') || 'light';
+  const savedTheme = localStorage.getItem('fiscoia_theme') || 'dark';
   applyTheme(savedTheme);
   inicializarGoogleAuth();
   if (fiscoiaSheetId) actualizarUIGoogleConectado();
@@ -3973,6 +3981,8 @@ function switchTab(tabName) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.getElementById('panel-' + tabName).classList.add('active');
   document.querySelector(`[data-panel="${tabName}"]`).classList.add('active');
+  document.body.setAttribute('data-panel', tabName);
+  document.querySelectorAll('.fia-dock-item').forEach(b => b.classList.toggle('is-active', b.dataset.dock === tabName));
 
   if (tabName === 'graficos') initCharts();
   if (tabName === 'cotizaciones') cargarCotizaciones();
@@ -8456,6 +8466,27 @@ window.iniciarPagoInteligenteMP = async function(ev, triggerBtn) {
   } catch (_) {}
 })();
 </script>
+<nav class="fia-mobile-dock" aria-label="Navegación móvil PWA">
+  <button type="button" class="fia-dock-item is-active" data-dock="chat" onclick="switchTab('chat')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>Chat IA</span>
+  </button>
+  <button type="button" class="fia-dock-item" data-dock="archivos" onclick="switchTab('archivos')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+    <span>Facturas</span>
+  </button>
+  <button type="button" class="fia-dock-fab" onclick="switchTab('archivos'); const fi=document.getElementById('file-input'); if(fi) fi.click();" aria-label="Escanear o subir facturas" title="Subir facturas ahora">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+  </button>
+  <button type="button" class="fia-dock-item" data-dock="carpetas" onclick="switchTab('carpetas'); window.FiscoCarpetas && window.FiscoCarpetas.render()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+    <span>Carpetas</span>
+  </button>
+  <button type="button" class="fia-dock-item" data-dock="vencimientos" onclick="switchTab('vencimientos')">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+    <span>ARCA</span>
+  </button>
+</nav>
 <script src="carpetas-clientes.js" defer></script>
 <script src="bot-widget.js" defer></script>
 <script src="videos-tutoriales.js" defer></script>
