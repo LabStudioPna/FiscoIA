@@ -1,0 +1,101 @@
+/* LABStudio Interactive ‹ › Scrollable Tabs Bar (FiscoIA AR / ES / BR) */
+.lab-tabs-shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 100%;
+  background: var(--surface, #0F172A);
+  border-bottom: 1px solid var(--border, rgba(148, 163, 184, 0.2));
+}
+
+.lab-tabs-shell > .tabs {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 4px !important;
+  border-bottom: 0 !important;
+  flex: 1;
+  width: 100%;
+  padding: 6px 12px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.lab-tabs-shell > .tabs::-webkit-scrollbar { display: none; }
+.lab-tabs-shell.can-left > .tabs { padding-left: 42px !important; }
+.lab-tabs-shell.can-right > .tabs { padding-right: 42px !important; }
+
+.lab-tabs-shell > .tabs > .tab {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  white-space: nowrap !important;
+  flex-direction: row !important;
+  padding: 8px 13px !important;
+  border-radius: 9px !important;
+  font-size: 13px !important;
+}
+
+.lab-tabs-shell::before,
+.lab-tabs-shell::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 44px;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.lab-tabs-shell::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--surface, #0F172A) 40%, transparent);
+}
+
+.lab-tabs-shell::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--surface, #0F172A) 40%, transparent);
+}
+
+.lab-tabs-shell.can-left::before { opacity: 1; }
+.lab-tabs-shell.can-right::after { opacity: 1; }
+
+.lab-tab-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong, rgba(148, 163, 184, 0.45));
+  background: var(--surface2, #1E293B);
+  color: var(--text, #F8FAFC);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.15s ease;
+}
+
+.lab-tab-arrow:active { transform: translateY(-50%) scale(0.92); }
+.lab-tab-prev { left: 6px; }
+.lab-tab-next { right: 6px; }
+
+.lab-tabs-shell.can-left .lab-tab-prev,
+.lab-tabs-shell.can-right .lab-tab-next {
+  opacity: 1;
+  pointer-events: auto;
+}

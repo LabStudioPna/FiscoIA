@@ -1,9 +1,11 @@
 /* FiscoIA PWA Service Worker v2.6 — Privacy-First (never caches webhooks/APIs/invoices) */
-const CACHE_NAME = 'fiscoia-static-v2.13';
+const CACHE_NAME = 'fiscoia-ar-tabs-v4';
 const STATIC_ASSETS = [
   './',
   './index.html',
   './agente-contador.html',
+  './tabs-scroll.css',
+  './tabs-scroll.js',
   './pwa-glass.css',
   './pwa-backdrop.jpg',
   './guia-completa.html',
