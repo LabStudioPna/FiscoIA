@@ -99,3 +99,37 @@
   opacity: 1;
   pointer-events: auto;
 }
+
+
+/* Hide Install App buttons 100% automatically when opened as an installed PWA */
+@media (display-mode: standalone), (display-mode: window-controls-overlay), (display-mode: fullscreen) {
+  [data-install-pwa], [data-pwa-install], #appInstallPwaBtn, #installPwaBtn, #landingInstallPwaBtn {
+    display: none !important;
+  }
+}
+.lab-is-standalone [data-install-pwa],
+.lab-is-standalone [data-pwa-install],
+.lab-is-standalone #appInstallPwaBtn,
+.lab-is-standalone #installPwaBtn,
+.lab-is-standalone #landingInstallPwaBtn {
+  display: none !important;
+}
+
+/* Signature Mercado Pago Electric Sky-Blue Pay Buttons */
+.lab-mp-btn,
+a[href="index.html#precios"],
+.plan-pay-btn {
+  background: linear-gradient(135deg, #009EE3, #007EB5) !important;
+  color: #FFFFFF !important;
+  border: 2px solid #FFE600 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 4px 14px rgba(0, 158, 227, 0.32) !important;
+}
+
+/* Highlight Mercado Pago / Plan button in FiscoIA header & paywall */
+header a[href*="#precios"], header button[onclick*="abrirPago"], header button[onclick*="Pago"], #btn-pagar-mp {
+  background: linear-gradient(135deg, #009EE3, #007EB5) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid #FFE600 !important;
+  font-weight: 800 !important;
+}

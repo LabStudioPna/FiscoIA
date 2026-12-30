@@ -1,6 +1,7 @@
 /* LABStudio Interactive ‹ › Scrollable Tabs Enhancer (FiscoIA AR / ES / BR) */
 (function () {
   'use strict';
+  if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) { document.documentElement.classList.add('lab-is-standalone'); }
 
   function boot() {
     const tabs = document.querySelector('.tabs');
