@@ -286,7 +286,7 @@
       <button type="submit" id="fia-bot-send">Enviar</button>
     </form>
     <div class="fia-bot-foot">
-      <button type="button" id="fia-bot-pwa-btn">📲 Instalar como App</button>
+      <button type="button" id="fia-bot-pwa-btn" style="display:inline-flex;align-items:center;gap:5px;"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3" fill="currentColor" fill-opacity="0.16"/><path d="M12 7v7m0 0-3-3m3 3 3-3M9 18h6"/></svg><span>Instalar como App</span></button>
       <a href="${WA_LINK}" target="_blank" rel="noopener">WhatsApp humano →</a>
     </div>
   `;

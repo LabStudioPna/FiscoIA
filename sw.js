@@ -1,5 +1,5 @@
 /* FiscoIA PWA Service Worker v2.6 — Privacy-First (never caches webhooks/APIs/invoices) */
-const CACHE_NAME = 'fiscoia-ar-mp-v5';
+const CACHE_NAME = 'fiscoia-ar-mp-v6';
 const STATIC_ASSETS = [
   './',
   './index.html',
