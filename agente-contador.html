@@ -3212,7 +3212,7 @@ function calcularSemaforoMonotributo() {
   out.innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
       <strong style="color:${color}; font-size:14.5px;">${estadoTxt}</strong>
-      <button type="button" onclick="pedirEstrategiaMonoIA(${fact12}, '${act}', '${catActual}', '${sugerida ? sugerida.cat : 'RI'}')" style="background:var(--navy); color:#fff; border:none; border-radius:7px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer;">🤖 Pedir estrategia a FiscoIA →</button>
+      <button type="button" onclick="pedirEstrategiaMonoIA(${fact12}, '${act}', '${catActual}', '${sugerida ? sugerida.cat : 'RI'}')" style="background:var(--navy); color:#fff; border:none; border-radius:7px; padding:6px 12px; font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:5px;"><svg style="width:14px;height:14px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;" viewBox="0 0 24 24"><path d="M12 3l1.8 4.8L18.6 9.6l-4.8 1.8L12 16.2l-1.8-4.8L5.4 9.6l4.8-1.8L12 3z" fill="currentColor" fill-opacity="0.22"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z" fill="currentColor" fill-opacity="0.28"/></svg>Pedir estrategia a FiscoIA →</button>
     </div>
     <div style="height:9px; background:rgba(148,163,184,0.25); border-radius:999px; overflow:hidden; margin-bottom:12px;">
       <div style="height:100%; width:${Math.min(100, pctCatActual)}%; background:${color};"></div>
